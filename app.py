@@ -10,7 +10,7 @@ from claim_app.pipeline import run_pipeline
 
 st.set_page_config(page_title="Conversation → Claim Draft", layout="wide")
 st.title("Conversation → Claim Draft")
-st.caption("NLP team project · Editor scaffold for a subset of CMS-1500 fields")
+st.caption("NLP team project · Editor scaffold for the CMS-1500 field catalog")
 st.info("This scaffold uses sample data. Model inference, the actual CMS-1500 preview, and PDF export are not implemented yet.")
 
 mode_label = st.radio("Run mode", ["Sample demo", "Model (not implemented)"], horizontal=True)
@@ -42,7 +42,7 @@ if result is not None:
                 st.warning(f"{issue.target}: {issue.message}")
         with right:
             st.subheader("Review and edit form values")
-            st.caption("This editor covers a subset of CMS-1500 fields. The PDF module owner will implement the actual document layout.")
+            st.caption("The catalog includes all numbered form areas except reserved boxes. Signature fields require a separate authorization process. The actual document layout is not implemented.")
             for item in result.fields:
                 value = st.text_input(
                     f"Box {item.box} · {item.label}", value=item.value,

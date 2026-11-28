@@ -4,10 +4,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
-Category = Literal["patient_name", "birth_date", "sex", "service_date", "symptom", "diagnosis", "procedure"]
+# Runtime validation uses SUPPORTED_CATEGORIES in form_fields.py, the shared
+# source of truth for full-form categories plus intermediate clinical facts.
+Category = str
 Assertion = Literal["affirmed", "negated", "uncertain"]
 Timing = Literal["current", "historical", "planned", "unknown"]
-Subject = Literal["patient", "family", "other", "unknown"]
+Subject = Literal["patient", "family", "insured", "other_insured", "provider", "facility", "insurer", "other", "unknown"]
 
 
 @dataclass
@@ -33,6 +35,9 @@ class Finding:
     assertion: Assertion | None = None
     timing: Timing | None = None
     subject: Subject | None = None
+    # Explicit associations prevent unrelated diagnoses/services being merged.
+    service_line: int | None = None
+    diagnosis_slot: str | None = None
 
 
 @dataclass
@@ -53,7 +58,11 @@ class Field:
     label: str
     value: str = ""
     source_ids: list[str] = field(default_factory=list)
-    status: Literal["missing", "suggested", "user_entered"] = "missing"
+    status: Literal["missing", "suggested", "user_entered", "review_required"] = "missing"
+    section: str = ""
+    manual_only: bool = False
+    service_line: int | None = None
+    diagnosis_slot: str | None = None
 
 
 @dataclass

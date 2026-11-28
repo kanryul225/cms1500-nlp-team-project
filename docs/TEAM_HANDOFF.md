@@ -19,12 +19,15 @@ TeamProject/
 ├── claim_app/
 │   ├── __init__.py             Python package marker
 │   ├── schema.py               Shared data structures and allowed attribute values
+│   ├── form_fields.py          Full field catalog and supported extraction categories
+│   ├── form_values.py          Conservative date/value normalization
 │   ├── pipeline.py             Calls processing stages in order
 │   ├── preprocess.py           Splits the transcript into speaker turns
-│   ├── extraction.py           TODO A: model-based candidate extraction
+│   ├── extraction.py           Member A: local BERT candidate extraction
+│   ├── ner_data.py             Span annotations and BIO token alignment
 │   ├── context.py              TODO B: assertion, timing, and subject assessment
 │   ├── validation.py           Existing structural checks; semantic checks to add
-│   ├── mapping.py              Basic mapping to a subset of CMS-1500 fields
+│   ├── mapping.py              Full-catalog mapping with explicit row/slot associations
 │   ├── coding.py               TODO C: optional medical code suggestions
 │   ├── pdf_export.py           TODO E: actual CMS-1500 PDF generation
 │   └── demo.py                 Fixed sample transcript and predefined findings
@@ -81,12 +84,12 @@ The key distinction is: **a Finding describes information in the conversation; a
 | Main files | `claim_app/extraction.py` | `claim_app/context.py`, `claim_app/validation.py` |
 | Input | `list[Turn]` | `list[Turn]` and `list[Finding]` |
 | Output | Candidate `list[Finding]` | Assessed `list[Finding]` and validation `list[Issue]` |
-| Suggested comparison | Zero-shot versus few-shot using the same model | Rule-based versus LLM-based context assessment/verification |
+| Suggested comparison | Standard BERT versus biomedical BERT, fine-tuned on the same data | Rule-based versus LLM-based context assessment/verification |
 | Evaluation ownership | Extraction and evidence metrics | Context and unsupported-candidate detection metrics |
 
 Both members contribute NLP implementation and experimental results. Member B's task includes interpreting the original transcript and checking meaning, rather than only validating JSON syntax.
 
-Suggested comparisons are starting points, not commitments to a particular model or provider. Agree on a model and budget before adding dependencies or API calls.
+Member A now uses local BERT token classification. The default training base is google-bert/bert-base-uncased; it must be fine-tuned on reviewed annotations. See the README for training and inference commands. Member B retains ownership of context/semantic validation.
 
 ### Member A: functions and deliverables
 
@@ -98,17 +101,17 @@ extract_information(turns: list[Turn]) -> list[Finding]
 
 Responsibilities:
 
-- Extract supported patient details, symptoms, diagnoses, procedures, and service dates using the existing categories.
+- Extract documented information across the full form using `form_fields.SUPPORTED_CATEGORIES`, plus intermediate symptoms, diagnoses, and procedures. See the README's full-form extraction contract for field keys, subject labels, and row/slot associations. Do not extract unsupported guesses.
 - Extract relevant mentions even when negated, uncertain, historical, planned, or about a family member. Member B needs these candidates to assess context.
 - Give each candidate a unique ID and exact source evidence. Keep distinct mentions separate when their contexts differ.
-- Parse model responses into the shared dataclasses and validate response types and allowed categories. Dataclasses alone do not validate external JSON.
+- Convert BERT BIO labels and character offsets into source-grounded shared dataclasses; use only categories learned from reviewed training annotations.
 - Omit facts that are absent. Do not derive a birth date from age or invent missing administrative details.
-- Return `[]` for a successful extraction with no supported candidates. Report model/API/parsing failures explicitly.
+- Return `[]` for a successful extraction with no supported candidates. Report local model loading and inference failures explicitly.
 - Keep model configuration and credentials outside committed source code.
 
 Leave `assertion`, `timing`, and `subject` as `None` if not assessed. If extraction already produces context labels, Member B must still independently assess or verify them.
 
-Before the meeting, provide runnable extraction, example outputs on development data, an initial prompt comparison, measured results, and a short error analysis.
+Before the meeting, provide runnable extraction, example outputs on development data, an initial BERT model comparison, measured results, and a short error analysis.
 
 ### Member B: functions and deliverables
 
@@ -122,7 +125,7 @@ Assess each candidate using the source transcript:
 
 - `assertion`: `affirmed`, `negated`, or `uncertain`.
 - `timing`: `current`, `historical`, `planned`, or `unknown`.
-- `subject`: `patient`, `family`, `other`, or `unknown`.
+- `subject`: `patient`, `family`, `insured`, `other_insured`, `provider`, `facility`, `insurer`, `other`, or `unknown`.
 
 Preserve finding IDs and candidate identity. Do not silently drop candidates or create new facts. A negated symptom is a valid mention with a negative assertion, not necessarily an extraction error. Use uncertainty or unknown context when the evidence is insufficient.
 
@@ -166,15 +169,15 @@ Finding(
 
 Member B returns the same finding with `assertion="negated"`, `timing="current"`, and `subject="patient"`.
 
-Use `schema.py` as the shared contract. Agree before changing signatures, categories, or label values. Each member owns separate implementation and test files to reduce editing conflicts.
+Use `schema.py` as the shared contract. Agree before changing signatures, categories, or label values. Each member owns separate implementation and test files to reduce editing conflicts. BERT NER covers only categories represented in its training labels; other form fields remain blank.
 
 ## 6. Shared evaluation work
 
-Before developing prompts, agree on annotation rules and a small pilot set. A practical initial target is 20 synthetic or appropriately de-identified transcripts: 12 development examples and 8 held-out test examples. This is a pilot for integration and error analysis; the final evaluation should be expanded as feasible.
+Before training, agree on span annotation rules and a small pilot set. A practical initial target is 20 synthetic or appropriately de-identified transcripts: 12 development examples and 8 held-out test examples. This is a pilot for integration and error analysis; the final evaluation should be expanded as feasible.
 
 Each member drafts half the examples and reviews the other's labels. Resolve disagreements together. Include ordinary positive mentions, missing information, negation, suspected diagnoses, family history, past conditions, planned procedures, and conflicting facts. Do not assume generated labels are correct.
 
-Store source turns, reference findings, exact evidence, and context labels. Use only development examples for prompt design and few-shot demonstrations. Keep held-out examples fixed until the comparison is ready.
+Store source turns, reference findings, exact evidence, and context labels. Separate training, validation/model-selection, and held-out test data. Do not train on validation or test annotations.
 
 Add separate NLP metric functions to `evaluation/metrics.py`; these do not exist yet. Suggested interfaces are:
 
@@ -195,11 +198,11 @@ Member A owns extraction metrics; Member B owns context metrics. Agree on their 
 
 Document metric denominators and matching rules. For B's isolated evaluation, use the same gold candidate IDs across methods so extraction errors do not distort context accuracy. In the integrated evaluation, match predicted mentions to reference mentions rather than assuming model-generated IDs equal annotation IDs. Report both stages separately.
 
-Add a command-line evaluation runner, for example `scripts/evaluate_nlp.py` (new file, not currently present), so results can be reproduced without the website. Save model settings, prompt variants, results, and representative errors. Keep secrets out of saved outputs.
+Add a command-line evaluation runner, for example `scripts/evaluate_nlp.py` (new file, not currently present), so results can be reproduced without the website. Save checkpoint/training settings, label vocabularies, results, and representative errors. Keep secrets out of saved outputs.
 
 ## 7. What to bring to the next meeting
 
-- **Member A:** extraction implementation, development examples, zero-shot/few-shot results, and representative extraction errors.
+- **Member A:** extraction implementation, development examples, BERT training/evaluation results, and representative extraction errors.
 - **Member B:** context and semantic validation implementations, manually constructed candidate fixtures, baseline/comparison results, and representative context/validation errors.
 - **Both:** reviewed annotations, fixed development/test split, shared evaluation definitions, dependency/configuration instructions, and one successful integrated run.
 
@@ -232,7 +235,7 @@ Once the NLP checkpoint is complete, divide application work as follows:
 | Member B | `mapping.py`: `map_to_form()`; `pdf_export.py`: `export_pdf()` | Expand agreed form mappings and generate PDF bytes from edited values |
 | Both | `app.py`, `evaluation/metrics.py`: `evaluate_fields()` | Integrate document preview, missing-field display, editing, PDF download, and field-level evaluation |
 
-The actual CMS-1500 template must be selected and inspected before PDF implementation. The current mapping covers only a subset of fields and is not complete claim validation.
+The actual CMS-1500 template must be selected and inspected before PDF implementation. The current catalog covers all numbered nonreserved areas, 12 diagnosis slots, and six service rows. It is not complete claim validation. Signature fields remain manual-only. Future work should improve review and document layout rather than treating every blank field as mandatory.
 
 Use `PipelineResult.fields` as the single source of truth for web editing and PDF export. The PDF exporter must use edited values rather than rerunning the NLP pipeline. Enable `PDF_EXPORT_READY` only after implementation and visual verification.
 
