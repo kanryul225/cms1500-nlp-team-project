@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 tmp/
 .pytest_cache/
+NLP_HW2.ipynb
+checkpoints/
+output/pdf/contributions.pdf

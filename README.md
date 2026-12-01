@@ -13,29 +13,38 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Keep the default transcript and select `Sample demo`, then run the pipeline. This mode **returns predefined sample findings** and does not analyze arbitrary conversations. It rejects modified transcripts. After implementing the model pipeline, switch to `Model (not implemented)`. Add model dependencies after the team selects a model.
+Paste a doctor–patient transcript and run the pipeline. Extraction (TODO A) is not implemented yet, so model runs raise `NotImplementedError`. Context resolution (TODO B) is implemented and can be tested on its own.
 
-Check the module connections without installing web dependencies or making API calls:
+Check contracts and context/validation without the web interface:
 
 ```bash
-python3 -m scripts.smoke_demo
 python3 -m unittest discover -s tests -v
+CLAIM_CONTEXT_BACKEND=rules python3 -m scripts.evaluate_nlp
 ```
+
+Fine-tune the NLP_HW2 DistilBERT heads for assertion, timing, and subject (optional; needs the extra packages in `requirements.txt`). Training uses 200 handwritten mentions in `claim_app/context_data.py` (160 development, 40 held-out paraphrases):
+
+```bash
+python3 -m scripts.train_context --training-type all_training --epochs 12
+```
+
+`resolve_context()` uses those checkpoints when `CLAIM_CONTEXT_BACKEND=distilbert` or `auto`. Without checkpoints, `auto` falls back to the rule-based baseline. Set `CLAIM_CONTEXT_BACKEND=rules` to force the baseline.
 
 ## Implementation status
 
 | Feature | Status |
 | --- | --- |
 | Transcript input and speaker splitting | Implemented |
-| Sample end-to-end flow | Implemented; no model inference |
-| Evidence quote checks | Implemented; semantic support checks still needed |
+| Sample end-to-end flow | Removed; pipeline is model-only |
+| Evidence quote checks | Implemented, including semantic value-support checks |
 | Basic field mapping, missing-field display, web editing | Implemented |
 | JSON download reflecting edited values | Implemented |
-| Model extraction and context resolution | TODO A/B |
-| Semantic conflicts, dates, codes, and manual input validation | TODO D extensions |
+| Model extraction | TODO A |
+| Context resolution | Implemented (DistilBERT from NLP_HW2 + rule baseline) |
+| Semantic conflicts, dates, codes, and manual input validation | Semantic support/conflicts implemented; dates/codes/manual input remain TODO D |
 | Actual CMS-1500 document preview and PDF download | TODO E; download button disabled |
 | Medical code suggestions | TODO C; optional and not connected to the pipeline |
-| Quantitative evaluation | TODO F |
+| Quantitative evaluation | Extraction and context metrics implemented; field metrics remain TODO F |
 
 The missing-field list covers **only the 10 currently defined fields**. Official required-field checks and complete claim validation are not implemented. Multiple service lines, multiple diagnoses, and diagnosis pointers will require further schema design.
 
@@ -48,18 +57,22 @@ claim_app/
   pipeline.py               Pipeline orchestration
   preprocess.py             Conversation turn splitting
   extraction.py             TODO A: model-based information extraction
-  context.py                TODO B: contextual interpretation
+  context.py                Context labels via DistilBERT or rules
+  context_data.py           200 handwritten DistilBERT mentions
+  distilbert.py             NLP_HW2 DistilBERT trainer/loader
   coding.py                 TODO C: code suggestions (optional)
-  validation.py             TODO D: validation extensions; evidence checks exist
+  validation.py             Evidence, semantic support, assertion conflicts
   mapping.py                Field definitions and baseline mapping
   pdf_export.py             TODO E: actual document generation
-  demo.py                   Fixed sample for checking module connections
 evaluation/
-  metrics.py                TODO F: evaluation metrics
-scripts/smoke_demo.py        Dependency-free sample pipeline
+  metrics.py                Extraction/context metrics; TODO F field metrics
+scripts/train_context.py     Fine-tune DistilBERT context heads
+scripts/evaluate_nlp.py      Context and unsupported-candidate metrics
 tests/test_contracts.py      Module contract checks
+tests/test_context.py        Context-label checks
+tests/test_validation.py     Semantic validation checks
 docs/TEAM_HANDOFF.md         Task allocation and acceptance criteria
-requirements.txt            Web interface dependencies
+requirements.txt            Web and DistilBERT dependencies
 ```
 
 ## Integration contracts
@@ -67,14 +80,14 @@ requirements.txt            Web interface dependencies
 ```text
 preprocess_transcript(text) → list[Turn]
 extract_information(turns) → list[Finding]        # TODO A
-resolve_context(turns, findings) → list[Finding]  # TODO B
+resolve_context(turns, findings) → list[Finding]  # DistilBERT or rules
 validate_extraction(turns, findings) → list[Issue]
 map_to_form(findings, blocked_ids) → (list[Field], list[Issue])
 Edit result.fields in the web interface
 export_pdf(result.fields) → bytes                # TODO E
 ```
 
-- `run_pipeline(text)` defaults to model mode and explicitly reports unimplemented functions. It never silently substitutes demo findings.
+- `run_pipeline(text)` runs model mode and explicitly reports unimplemented functions. It does not substitute canned findings.
 - The extraction owner must convert model responses into `Finding` objects. Dataclasses do not enforce external JSON types at runtime, so response parsing and schema validation belong to TODO A.
 - Each `Finding` has a unique ID, source turn ID, and exact evidence quote. Findings with invalid evidence are blocked from automatic mapping. A matching quote alone does not prove that the extracted value is supported semantically.
 - Automatic mapping requires assessed assertion, timing, and subject. Symptoms, diagnosis descriptions, and planned procedures are not inserted into code fields.

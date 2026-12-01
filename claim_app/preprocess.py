@@ -11,8 +11,15 @@ def preprocess_transcript(text: str) -> list[Turn]:
         if not line:
             continue
         # Preserve support for Korean speaker aliases using Unicode escapes.
-        match = re.match(r"^(Doctor|Patient|Provider|Clinician|\uC758\uC0AC|\uD658\uC790)\s*:\s*(.*)$", line, re.I)
-        speaker, body = (match.group(1).lower(), match.group(2)) if match else ("unknown", line)
+        match = re.match(
+            r"^(Doctor|Patient|Provider|Clinician|\uC758\uC0AC|\uD658\uC790)\s*:\s*(.*)$",
+            line,
+            re.I,
+        )
+        if match:
+            speaker, body = match.group(1).lower(), match.group(2)
+        else:
+            speaker, body = "unknown", line
         turns.append(Turn(f"t{len(turns) + 1}", speaker, body))
     if not turns:
         raise ValueError("Please enter a conversation transcript.")

@@ -16,6 +16,16 @@ FIELD_DEFINITIONS = [
 ]
 
 
+def _current_patient_fact(item: Finding, key: str, blocked_ids: set[str]) -> bool:
+    return (
+        item.id not in blocked_ids
+        and item.category == key
+        and item.assertion == "affirmed"
+        and item.subject == "patient"
+        and item.timing == "current"
+    )
+
+
 def map_to_form(findings: list[Finding], blocked_ids: set[str]) -> tuple[list[Field], list[Issue]]:
     """Map only supported patient facts; keep code candidates separate.
 
@@ -25,14 +35,12 @@ def map_to_form(findings: list[Finding], blocked_ids: set[str]) -> tuple[list[Fi
     fields = [Field(key, box, label) for key, box, label in FIELD_DEFINITIONS]
     issues: list[Issue] = []
     for target in fields:
-        eligible = [f for f in findings if f.id not in blocked_ids
-                    and f.category == target.key and f.assertion == "affirmed"
-                    and f.subject == "patient" and f.timing == "current"]
-        values = {f.value for f in eligible}
+        eligible = [item for item in findings if _current_patient_fact(item, target.key, blocked_ids)]
+        values = {item.value for item in eligible}
         if len(values) > 1:
             issues.append(Issue(target.key, "conflict", "Conflicting values require manual review."))
         elif len(values) == 1:
             target.value = next(iter(values))
-            target.source_ids = [f.id for f in eligible]
+            target.source_ids = [item.id for item in eligible]
             target.status = "suggested"
     return fields, issues

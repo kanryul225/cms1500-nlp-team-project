@@ -26,20 +26,19 @@ TeamProject/
 │   ├── validation.py           Existing structural checks; semantic checks to add
 │   ├── mapping.py              Basic mapping to a subset of CMS-1500 fields
 │   ├── coding.py               TODO C: optional medical code suggestions
-│   ├── pdf_export.py           TODO E: actual CMS-1500 PDF generation
-│   └── demo.py                 Fixed sample transcript and predefined findings
+│   └── pdf_export.py           TODO E: actual CMS-1500 PDF generation
 ├── evaluation/
 │   ├── __init__.py             Python package marker
 │   └── metrics.py              TODO F: field metrics; add NLP metrics for Phase 1
 ├── tests/
 │   └── test_contracts.py       Existing pipeline and mapping contract checks
 ├── scripts/
-│   └── smoke_demo.py           Runs the fixed demo without the web interface
+│   └── evaluate_nlp.py         Context and unsupported-candidate metrics
 └── docs/
     └── TEAM_HANDOFF.md         This structure, ownership, and implementation plan
 ```
 
-The model, medical code retrieval, actual document preview, and PDF export are not implemented. Sample mode returns predefined findings only for the supplied transcript. It is not model inference or an evaluation dataset.
+The model, medical code retrieval, actual document preview, and PDF export are not implemented. The pipeline is model-only and does not substitute canned findings.
 
 ## 3. Processing flow and shared data
 
@@ -214,11 +213,11 @@ Move to website development after verifying all of the following:
 - [ ] Context assessment preserves IDs and handles negation, uncertainty, subject, and time.
 - [ ] Unsupported candidates produce validation issues and are excluded from automatic mapping.
 - [ ] Extraction, context, and validation have been evaluated with documented rules and initial results.
-- [ ] The integrated pipeline works outside sample mode without requiring the web interface.
+- [ ] The integrated pipeline works without requiring the web interface.
 - [ ] Remaining limitations and failure cases are documented.
 - [ ] Existing contract tests are reviewed and updated appropriately.
 
-In particular, `test_model_mode_does_not_fall_back_to_demo` currently expects an unimplemented extraction error. Replace that expectation with a controlled model stub or failure test after implementation, while preserving the rule that model failures must never silently return demo results.
+In particular, `test_pipeline_does_not_invent_findings` currently expects an unimplemented extraction error. Replace that expectation with a controlled model stub or failure test after implementation. Model failures must never silently invent findings.
 
 There is no arbitrary accuracy threshold at this stage. The checkpoint requires a functioning, evaluated NLP pipeline with understood limitations, not a claim that all errors are solved.
 
@@ -246,7 +245,7 @@ From the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m scripts.smoke_demo
+CLAIM_CONTEXT_BACKEND=rules python3 -m scripts.evaluate_nlp
 ```
 
-The first command checks existing contracts. The second checks sample wiring only. Neither measures actual NLP performance. Each member should add focused tests and reproducible evaluation commands for their implementation.
+The first command checks existing contracts. The second scores context and unsupported-candidate detection. Neither is a complete claim-form evaluation. Each member should add focused tests and reproducible evaluation commands for their implementation.
