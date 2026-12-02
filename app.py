@@ -9,8 +9,8 @@ from claim_app.pipeline import run_pipeline
 
 st.set_page_config(page_title="Conversation → Claim Draft", layout="wide")
 st.title("Conversation → Claim Draft")
-st.caption("NLP team project · Editor scaffold for a subset of CMS-1500 fields")
-st.info("Model extraction, the actual CMS-1500 preview, and PDF export are not implemented yet.")
+st.caption("NLP team project · Local BERT extraction and context review")
+st.info("Extraction requires a trained local BERT checkpoint. Context uses local DistilBERT checkpoints or the rule baseline. Actual CMS-1500 PDF preview/export is not implemented.")
 
 text = st.text_area("Doctor–patient conversation", height=220)
 if st.button("Extract information and create draft", type="primary"):
@@ -18,7 +18,7 @@ if st.button("Extract information and create draft", type="primary"):
     st.session_state.pop("result", None)
     try:
         result = run_pipeline(text)
-    except (ValueError, NotImplementedError) as exc:
+    except (ValueError, NotImplementedError, OSError, ImportError) as exc:
         st.error(str(exc))
     else:
         st.session_state.result = result
@@ -40,7 +40,7 @@ if result is not None:
                 st.warning(f"{issue.target}: {issue.message}")
         with right:
             st.subheader("Review and edit form values")
-            st.caption("This editor covers a subset of CMS-1500 fields. The PDF module owner will implement the actual document layout.")
+            st.caption("Full field catalog excluding reserved boxes. Signature fields need a separate authorization process. The actual document layout is not implemented.")
             for item in result.fields:
                 value = st.text_input(
                     f"Box {item.box} · {item.label}", value=item.value,
