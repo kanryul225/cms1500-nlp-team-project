@@ -1,4 +1,4 @@
-"""TODO B: assertion, temporal context, and subject resolution."""
+"""Member B context models/rules integrated with source spans and full fields."""
 from __future__ import annotations
 
 import os
@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .context_data import format_context_text
+from .form_fields import CLINICAL_CATEGORIES, FIELD_DEFINITIONS
 from .schema import Finding, Turn
 
 ASSERTION_LABELS = ("affirmed", "negated", "uncertain")
@@ -57,7 +58,11 @@ _FAMILY_RE = re.compile(
 _OTHER_RE = re.compile(
     r"(?i)\b(friend|coworker|co-worker|neighbour|neighbor|colleague|roommate)\b"
 )
-_ADMIN_CATEGORIES = {"patient_name", "birth_date", "sex", "service_date"}
+_FORM_SUBJECTS = {d.category: d.subjects for d in FIELD_DEFINITIONS}
+_CLAUSE_BOUNDARY = re.compile(
+    r"(?<=[.!?;])\s+|,\s*|\b(?:but|however|whereas)\b|"
+    r"\band\s+(?=(?:I|we|he|she|my|the patient|they|you)\b)", re.I
+)
 
 
 def resolve_context(turns: list[Turn], findings: list[Finding]) -> list[Finding]:
@@ -86,26 +91,60 @@ def _resolve_with_rules(turns: list[Turn], findings: list[Finding]) -> list[Find
     sources = {turn.id: turn for turn in turns}
     assessed: list[Finding] = []
     for item in findings:
-        if item.category in _ADMIN_CATEGORIES:
-            assertion, timing, subject = "affirmed", "current", "patient"
+        text, speaker = _mention_text(item, sources)
+        if not text:
+            assertion, timing, subject = "uncertain", "unknown", "unknown"
         else:
-            text, speaker = _mention_text(item, sources)
             assertion = _assert_label(text)
             timing = _timing_label(item.category, text, speaker)
             subject = _subject_label(text, speaker)
+            if item.category in _FORM_SUBJECTS:
+                subjects = _FORM_SUBJECTS[item.category]
+                # Organization/insured labels are schema roles, not additional
+                # classes in the existing four-class clinical subject head.
+                if len(subjects) == 1 and subjects[0] != "patient":
+                    subject = subjects[0]
+                if timing == "unknown" and speaker != "unknown":
+                    timing = "current"
         assessed.append(replace(item, assertion=assertion, timing=timing, subject=subject))
     return assessed
 
 
 def _mention_text(item: Finding, sources: dict[str, Turn]) -> tuple[str, str]:
-    quotes = [ev.quote.strip() for ev in item.evidence if ev.quote.strip()]
-    turns = [sources[ev.turn_id] for ev in item.evidence if ev.turn_id in sources]
-    speaker = next((turn.speaker for turn in turns), "")
-    if quotes:
-        return " ".join(quotes), speaker
-    if turns:
-        return " ".join(turn.text for turn in turns), speaker
-    return item.value, speaker
+    scopes = []
+    speaker = "unknown"
+    for ev in item.evidence:
+        source = sources.get(ev.turn_id)
+        if source is None or not ev.quote.strip() or ev.quote not in source.text:
+            continue
+        speaker = source.speaker
+        if ev.start is not None or ev.end is not None:
+            if type(ev.start) is not int or type(ev.end) is not int or not 0 <= ev.start < ev.end <= len(source.text):
+                continue
+            text, start, end = source.text, ev.start, ev.end
+        else:
+            text = ev.quote
+            matches = list(re.finditer(re.escape(item.value), text, re.I))
+            if len(matches) > 1:
+                # Repeated values in a full-turn quote need explicit offsets;
+                # selecting the first occurrence can reverse family/negation.
+                continue
+            if not matches:
+                scopes.append(text)  # Normalized legacy values may differ.
+                continue
+            start, end = matches[0].span()
+        left = 0
+        selected = None
+        for boundary in _CLAUSE_BOUNDARY.finditer(text):
+            if left <= start and end <= boundary.start():
+                selected = text[left:boundary.start()]
+                break
+            left = boundary.end()
+        if selected is None and left <= start and end <= len(text):
+            selected = text[left:]
+        if selected and selected.strip():
+            scopes.append(selected.strip())
+    return " ".join(dict.fromkeys(scopes)), speaker
 
 
 def _assert_label(text: str) -> str:
@@ -125,7 +164,7 @@ def _timing_label(category: str, text: str, speaker: str) -> str:
         return "planned"
     if historical:
         return "historical"
-    if speaker in {"", "unknown"} or category not in {"symptom", "diagnosis", "procedure"}:
+    if speaker in {"", "unknown"} or category not in CLINICAL_CATEGORIES:
         return "unknown"
     return "current"
 
@@ -167,8 +206,8 @@ def _missing_checkpoints() -> FileNotFoundError:
     )
 
 
-@lru_cache(maxsize=1)
-def _load_distilbert_bundle():
+@lru_cache(maxsize=2)
+def _load_distilbert_bundle(checkpoint_root: str):
     if not distilbert_checkpoints_available():
         raise _missing_checkpoints()
     import torch
@@ -178,7 +217,7 @@ def _load_distilbert_bundle():
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     bundle = {}
     for task, labels in _TASK_LABELS:
-        model, tokenizer = DistillBERT(_task_dir(task), num_classes=len(labels)).get_tokenizer_and_model()
+        model, tokenizer = DistillBERT(Path(checkpoint_root) / task, num_classes=len(labels)).get_tokenizer_and_model()
         model.to(device)
         model.eval()
         bundle[task] = (model, tokenizer, labels)
@@ -192,19 +231,30 @@ def _safe_label(labels: tuple[str, ...], index: int, fallback: str) -> str:
 def _resolve_with_distilbert(turns: list[Turn], findings: list[Finding]) -> list[Finding]:
     if not findings:
         return []
+    # Existing trained heads retain their original label order. Route expanded
+    # administrative categories through schema-aware rules instead of silently
+    # resizing heads or interpreting new labels with old checkpoints.
+    clinical = [item for item in findings if item.category in CLINICAL_CATEGORIES]
+    administrative = _resolve_with_rules(turns, [item for item in findings if item.category not in CLINICAL_CATEGORIES])
+    if not clinical:
+        if not distilbert_checkpoints_available():
+            raise _missing_checkpoints()
+        return administrative
+    bundle, device = _load_distilbert_bundle(str(_checkpoint_dir()))
     from .distilbert import predict_label_ids
-
-    bundle, device = _load_distilbert_bundle()
     sources = {turn.id: turn for turn in turns}
     texts = []
-    for item in findings:
+    ambiguous = set()
+    for item in clinical:
         text, speaker = _mention_text(item, sources)
+        if not text:
+            ambiguous.add(item.id)
         texts.append(
             format_context_text(
                 category=item.category,
                 value=item.value,
                 speaker=speaker or "unknown",
-                quote=item.evidence[0].quote if item.evidence else item.value,
+                quote=text,
                 turn=text,
             )
         )
@@ -215,12 +265,14 @@ def _resolve_with_distilbert(turns: list[Turn], findings: list[Finding]) -> list
         ]
         for task, (model, tokenizer, labels) in bundle.items()
     }
-    return [
+    assessed = [
         replace(
             item,
-            assertion=predicted["assertion"][i],
-            timing=predicted["timing"][i],
-            subject=predicted["subject"][i],
+            assertion="uncertain" if item.id in ambiguous else predicted["assertion"][i],
+            timing="unknown" if item.id in ambiguous else predicted["timing"][i],
+            subject="unknown" if item.id in ambiguous else predicted["subject"][i],
         )
-        for i, item in enumerate(findings)
+        for i, item in enumerate(clinical)
     ]
+    by_id = {item.id: item for item in assessed + administrative}
+    return [by_id[item.id] for item in findings]

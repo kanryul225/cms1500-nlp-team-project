@@ -25,14 +25,15 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import replace
+from typing import get_args
 
-from claim_app.schema import Finding, Issue
+from claim_app.schema import Finding, Issue, Subject
 
 _CONTEXT_ATTRS = ("assertion", "timing", "subject")
 _LABELS = {
     "assertion": ("affirmed", "negated", "uncertain"),
     "timing": ("current", "historical", "planned", "unknown"),
-    "subject": ("patient", "family", "other", "unknown"),
+    "subject": get_args(Subject),
 }
 
 def evaluate_fields(predicted: dict[str, str], expected: dict[str, str]) -> dict[str, float]:

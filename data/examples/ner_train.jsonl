@@ -1,0 +1,6 @@
+{"id": "example_train_1", "text": "My name is Alex Sample. I have a cough.", "entities": [{"start": 11, "end": 22, "category": "patient_name"}, {"start": 33, "end": 38, "category": "symptom"}]}
+{"id": "example_train_2", "text": "I am Jamie Example. I do not have a fever.", "entities": [{"start": 5, "end": 18, "category": "patient_name"}, {"start": 36, "end": 41, "category": "symptom"}]}
+{"id": "example_train_3", "text": "My mother has diabetes. I do not have diabetes.", "entities": [{"start": 14, "end": 22, "category": "diagnosis"}, {"start": 38, "end": 46, "category": "diagnosis"}]}
+{"id": "example_train_4", "text": "We suspect bronchitis and may perform a chest X-ray tomorrow.", "entities": [{"start": 11, "end": 21, "category": "diagnosis"}, {"start": 40, "end": 51, "category": "procedure"}]}
+{"id": "example_train_5", "text": "The blood test was performed. I still have a headache.", "entities": [{"start": 4, "end": 14, "category": "procedure"}, {"start": 45, "end": 53, "category": "symptom"}]}
+{"id": "example_train_6", "text": "My name is Casey Demo. I had asthma as a child.", "entities": [{"start": 11, "end": 21, "category": "patient_name"}, {"start": 29, "end": 35, "category": "diagnosis"}]}

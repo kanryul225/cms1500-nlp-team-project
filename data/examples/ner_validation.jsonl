@@ -1,0 +1,2 @@
+{"id": "example_validation_1", "text": "My name is Taylor Example. I have a sore throat.", "entities": [{"start": 11, "end": 25, "category": "patient_name"}, {"start": 36, "end": 47, "category": "symptom"}]}
+{"id": "example_validation_2", "text": "The doctor suspects pneumonia and plans an ultrasound.", "entities": [{"start": 20, "end": 29, "category": "diagnosis"}, {"start": 43, "end": 53, "category": "procedure"}]}
