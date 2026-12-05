@@ -1,0 +1,236 @@
+{
+  "split": "validation",
+  "n_examples": 38,
+  "n_conversations": 36,
+  "target_macro_f1": 0.8,
+  "scores": [
+    {
+      "task": "assertion",
+      "n": 38,
+      "label_counts": {
+        "affirmed": 27,
+        "negated": 7,
+        "uncertain": 4
+      },
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "affirmed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 27.0
+        },
+        "negated": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "uncertain": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 38.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 38.0
+        }
+      }
+    },
+    {
+      "task": "timing",
+      "n": 38,
+      "label_counts": {
+        "current": 27,
+        "historical": 6,
+        "planned": 4,
+        "unknown": 1
+      },
+      "macro_precision": 0.7314814814814815,
+      "macro_recall": 0.8148148148148149,
+      "macro_f1": 0.7493386243386243,
+      "per_class": {
+        "current": {
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1-score": 0.9259259259259259,
+          "support": 27.0
+        },
+        "historical": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "planned": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 4.0
+        },
+        "unknown": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "accuracy": 0.868421052631579,
+        "macro avg": {
+          "precision": 0.7314814814814815,
+          "recall": 0.8148148148148149,
+          "f1-score": 0.7493386243386243,
+          "support": 38.0
+        },
+        "weighted avg": {
+          "precision": 0.8728070175438596,
+          "recall": 0.868421052631579,
+          "f1-score": 0.8671679197994987,
+          "support": 38.0
+        }
+      }
+    },
+    {
+      "task": "subject",
+      "n": 38,
+      "label_counts": {
+        "family": 5,
+        "other": 2,
+        "patient": 29,
+        "unknown": 2
+      },
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "patient": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 29.0
+        },
+        "family": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 38.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 38.0
+        }
+      }
+    }
+  ],
+  "wrong_examples": [
+    {
+      "id": "d125",
+      "conversation_id": "d125",
+      "category": "procedure",
+      "value": "chest X-ray",
+      "speaker": "doctor",
+      "quote": "We did a chest X-ray today.",
+      "turn": "We did a chest X-ray today.",
+      "wrong": {
+        "timing": {
+          "gold": "current",
+          "predicted": "planned"
+        }
+      }
+    },
+    {
+      "id": "d126",
+      "conversation_id": "d126",
+      "category": "procedure",
+      "value": "blood test",
+      "speaker": "doctor",
+      "quote": "I had blood drawn this morning.",
+      "turn": "I had blood drawn this morning.",
+      "wrong": {
+        "timing": {
+          "gold": "current",
+          "predicted": "historical"
+        }
+      }
+    },
+    {
+      "id": "d148",
+      "conversation_id": "d148",
+      "category": "procedure",
+      "value": "stress test",
+      "speaker": "doctor",
+      "quote": "I am ordering a stress test.",
+      "turn": "I am ordering a stress test.",
+      "wrong": {
+        "timing": {
+          "gold": "planned",
+          "predicted": "current"
+        }
+      }
+    },
+    {
+      "id": "xv3a",
+      "conversation_id": "xv3",
+      "category": "diagnosis",
+      "value": "fracture",
+      "speaker": "unknown",
+      "quote": "Somebody in the chart had a prior fracture; the person is not identified.",
+      "turn": "Somebody in the chart had a prior fracture; the person is not identified.",
+      "wrong": {
+        "timing": {
+          "gold": "historical",
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "id": "xv4a",
+      "conversation_id": "xv4",
+      "category": "procedure",
+      "value": "physical therapy",
+      "speaker": "doctor",
+      "quote": "Going to arrange physical therapy after the holiday.",
+      "turn": "Going to arrange physical therapy after the holiday.",
+      "wrong": {
+        "timing": {
+          "gold": "planned",
+          "predicted": "current"
+        }
+      }
+    }
+  ],
+  "n_wrong_shown": 5,
+  "n_any_wrong": 5
+}

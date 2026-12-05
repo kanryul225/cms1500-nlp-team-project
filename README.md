@@ -36,7 +36,7 @@ python3 -m unittest discover -s tests -v
 | Validation | Combined schema/offset checks, lexical support and conflicts; complete billing validation remains pending |
 | Actual CMS-1500 document preview and PDF download | TODO E; download button disabled |
 | Medical code suggestions | TODO C; optional and not connected to the pipeline |
-| Quantitative evaluation | A's extraction metric function implemented; dataset, actual experiments, B/field metrics pending |
+| Quantitative evaluation | A's extraction metric function implemented; B context labels/training/test Macro-F1 checker implemented; field metrics pending |
 
 The catalog includes 12 diagnosis slots and six service lines, with separate modifiers, amounts, identifiers, and date endpoints. Missing values stay blank, including Yes/No questions. Boxes 8, 9b, 9c, and 30 are reserved and excluded. Signature/authorization fields are represented but never populated from transcript findings. Official required-field checks, code-set verification, actual signing, and complete payer-specific claim validation are not implemented. A missing field is not automatically a required field.
 
@@ -65,7 +65,9 @@ evaluation/
 scripts/smoke_demo.py        Dependency-free sample pipeline
 scripts/extract.py           Member A local extraction without Member B
 scripts/train_ner.py         Fine-tune BERT and evaluate on validation data
-data/examples/              Tiny annotation examples; not a real evaluation dataset
+scripts/train_context.py     Fine-tune B DistilBERT heads on train/validation
+scripts/check_context.py     Score B heads on a held-out split once
+data/examples/              NER and B context JSONL labels; still a pilot dataset
 evaluation/extraction_metrics.py  Member A mention and evidence metrics
 tests/test_contracts.py      Module contract checks
 docs/TEAM_HANDOFF.md         Task allocation and acceptance criteria
@@ -185,11 +187,14 @@ CLAIM_CONTEXT_BACKEND=rules python3 -m scripts.evaluate_nlp
 # A real run needs models/bert-ner. B can initially use its rule baseline.
 CLAIM_CONTEXT_BACKEND=rules streamlit run app.py
 
-# Train B clinical heads separately if desired (downloads a base model).
+# Train B clinical heads on train/validation only (downloads a base model).
 python3 -m scripts.train_context --training-type all_training --epochs 12
+
+# Score the untouched test split once; writes output/context_eval/test_results.json
+python3 -m scripts.check_context --split test
 ```
 
-B settings: `CLAIM_CONTEXT_BACKEND=auto|rules|distilbert` and `CLAIM_CONTEXT_CHECKPOINT_DIR=checkpoints/context`. Missing A weights are an explicit error. `auto` permits the documented B rule fallback when checkpoints/dependencies are absent; `distilbert` requires checkpoints. The evaluation script reports absent A weights as `heldout_extraction: null`, with a note that context scores use supplied gold candidates.
+B settings: `CLAIM_CONTEXT_BACKEND=auto|rules|distilbert` and `CLAIM_CONTEXT_CHECKPOINT_DIR=checkpoints/context`. Missing A weights are an explicit error. `auto` permits the documented B rule fallback when checkpoints/dependencies are absent; `distilbert` requires checkpoints. The evaluation script reports absent A weights as `test_extraction: null`, with a note that context scores use supplied gold candidates.
 
 Integration decisions:
 
@@ -200,7 +205,7 @@ Integration decisions:
 - A's metric import forwards to B's shared metric implementation to prevent divergent scoring rules. Per-label context reports include all shared subject labels.
 - Original A/B branches are preserved; the integration is proposed through a separate PR.
 
-B's 200 handwritten context examples are a pilot, not a representative end-to-end extraction dataset. Its existing training script uses the same held-out split for checkpoint selection and reported test scores; those scores are validation results, not an independent final-test estimate. Prepare a third untouched test split before reporting final performance. No real project checkpoints were trained as part of this merge.
+B's handwritten context examples in `data/examples/context_{train,validation,test}.jsonl` are a pilot, not a representative end-to-end extraction dataset. Training uses `train`, checkpoint selection uses `validation`, and `scripts.check_context` reports Macro-F1 on `test` once. Mentions from the same conversation stay in one split. First project targets are Macro-F1 0.80 for assertion, timing, and subject;
 
 ## Team collaboration
 

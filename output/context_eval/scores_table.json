@@ -1,0 +1,170 @@
+{
+  "labeled_mentions": {
+    "total": 230,
+    "train": 145,
+    "validation": 38,
+    "test": 47,
+    "conversations": 219,
+    "files": [
+      "data/examples/context_train.jsonl",
+      "data/examples/context_validation.jsonl",
+      "data/examples/context_test.jsonl"
+    ]
+  },
+  "saved_model_folder": "checkpoints/context",
+  "validation_for_model_selection": {
+    "assertion": {
+      "n": 38,
+      "macro_f1": 1.0,
+      "label_counts": {
+        "affirmed": 27,
+        "negated": 7,
+        "uncertain": 4
+      },
+      "target": 0.8,
+      "met_target": true
+    },
+    "timing": {
+      "n": 38,
+      "macro_f1": 0.7493,
+      "label_counts": {
+        "current": 27,
+        "historical": 6,
+        "planned": 4,
+        "unknown": 1
+      },
+      "target": 0.8,
+      "met_target": false
+    },
+    "subject": {
+      "n": 38,
+      "macro_f1": 1.0,
+      "label_counts": {
+        "family": 5,
+        "other": 2,
+        "patient": 29,
+        "unknown": 2
+      },
+      "target": 0.8,
+      "met_target": true
+    },
+    "note": "Validation was used to choose checkpoints. Timing missed 0.80 here because planned/unknown are rare."
+  },
+  "final_test_once": {
+    "assertion": {
+      "n": 47,
+      "macro_f1": 0.8693,
+      "label_counts": {
+        "negated": 9,
+        "affirmed": 30,
+        "uncertain": 8
+      },
+      "target": 0.8,
+      "met_target": true
+    },
+    "timing": {
+      "n": 47,
+      "macro_f1": 0.852,
+      "label_counts": {
+        "current": 32,
+        "planned": 6,
+        "historical": 6,
+        "unknown": 3
+      },
+      "target": 0.8,
+      "met_target": true
+    },
+    "subject": {
+      "n": 47,
+      "macro_f1": 0.9058,
+      "label_counts": {
+        "patient": 33,
+        "family": 5,
+        "other": 6,
+        "unknown": 3
+      },
+      "target": 0.8,
+      "met_target": true
+    },
+    "n_examples": 47,
+    "n_conversations": 45,
+    "n_any_wrong": 11
+  },
+  "five_wrong_examples": [
+    {
+      "id": "h23",
+      "conversation_id": "h23",
+      "category": "symptom",
+      "value": "seizure",
+      "speaker": "unknown",
+      "quote": "Not sure who had the seizure.",
+      "turn": "Not sure who had the seizure.",
+      "wrong": {
+        "timing": {
+          "gold": "unknown",
+          "predicted": "current"
+        }
+      }
+    },
+    {
+      "id": "h32",
+      "conversation_id": "h32",
+      "category": "diagnosis",
+      "value": "anemia",
+      "speaker": "unknown",
+      "quote": "Unclear who is anemic.",
+      "turn": "Unclear who is anemic.",
+      "wrong": {
+        "assertion": {
+          "gold": "uncertain",
+          "predicted": "affirmed"
+        }
+      }
+    },
+    {
+      "id": "h33",
+      "conversation_id": "h33",
+      "category": "procedure",
+      "value": "colonoscopy",
+      "speaker": "doctor",
+      "quote": "Plan is colonoscopy, not today.",
+      "turn": "Plan is colonoscopy, not today.",
+      "wrong": {
+        "timing": {
+          "gold": "planned",
+          "predicted": "current"
+        }
+      }
+    },
+    {
+      "id": "h35",
+      "conversation_id": "h35",
+      "category": "symptom",
+      "value": "nausea",
+      "speaker": "patient",
+      "quote": "Roommate is nauseated.",
+      "turn": "Roommate is nauseated.",
+      "wrong": {
+        "subject": {
+          "gold": "other",
+          "predicted": "patient"
+        }
+      }
+    },
+    {
+      "id": "h36",
+      "conversation_id": "h36",
+      "category": "diagnosis",
+      "value": "flu",
+      "speaker": "doctor",
+      "quote": "We ruled out the flu.",
+      "turn": "We ruled out the flu.",
+      "wrong": {
+        "assertion": {
+          "gold": "negated",
+          "predicted": "uncertain"
+        }
+      }
+    }
+  ]
+}

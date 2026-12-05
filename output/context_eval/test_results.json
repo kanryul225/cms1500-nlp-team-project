@@ -1,0 +1,236 @@
+{
+  "split": "test",
+  "n_examples": 47,
+  "n_conversations": 45,
+  "target_macro_f1": 0.8,
+  "scores": [
+    {
+      "task": "assertion",
+      "n": 47,
+      "label_counts": {
+        "negated": 9,
+        "affirmed": 30,
+        "uncertain": 8
+      },
+      "macro_precision": 0.9141414141414143,
+      "macro_recall": 0.8379629629629629,
+      "macro_f1": 0.869281045751634,
+      "per_class": {
+        "affirmed": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 30.0
+        },
+        "negated": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.9411764705882353,
+          "support": 9.0
+        },
+        "uncertain": {
+          "precision": 0.8333333333333334,
+          "recall": 0.625,
+          "f1-score": 0.7142857142857143,
+          "support": 8.0
+        },
+        "accuracy": 0.9148936170212766,
+        "macro avg": {
+          "precision": 0.9141414141414143,
+          "recall": 0.8379629629629629,
+          "f1-score": 0.869281045751634,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 0.9136041263700838,
+          "recall": 0.9148936170212766,
+          "f1-score": 0.9097085642767745,
+          "support": 47.0
+        }
+      }
+    },
+    {
+      "task": "timing",
+      "n": 47,
+      "label_counts": {
+        "current": 32,
+        "planned": 6,
+        "historical": 6,
+        "unknown": 3
+      },
+      "macro_precision": 0.9722222222222222,
+      "macro_recall": 0.7916666666666666,
+      "macro_f1": 0.8519607843137256,
+      "per_class": {
+        "current": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 32.0
+        },
+        "historical": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "planned": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 6.0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 3.0
+        },
+        "accuracy": 0.9148936170212766,
+        "macro avg": {
+          "precision": 0.9722222222222222,
+          "recall": 0.7916666666666666,
+          "f1-score": 0.8519607843137256,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 0.9243498817966903,
+          "recall": 0.9148936170212766,
+          "f1-score": 0.904630788485607,
+          "support": 47.0
+        }
+      }
+    },
+    {
+      "task": "subject",
+      "n": 47,
+      "label_counts": {
+        "patient": 33,
+        "family": 5,
+        "other": 6,
+        "unknown": 3
+      },
+      "macro_precision": 0.9791666666666666,
+      "macro_recall": 0.875,
+      "macro_f1": 0.9057971014492754,
+      "per_class": {
+        "patient": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1-score": 0.9565217391304348,
+          "support": 33.0
+        },
+        "family": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 6.0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 3.0
+        },
+        "accuracy": 0.9361702127659575,
+        "macro avg": {
+          "precision": 0.9791666666666666,
+          "recall": 0.875,
+          "f1-score": 0.9057971014492754,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 0.9414893617021277,
+          "recall": 0.9361702127659575,
+          "f1-score": 0.9269195189639222,
+          "support": 47.0
+        }
+      }
+    }
+  ],
+  "wrong_examples": [
+    {
+      "id": "h23",
+      "conversation_id": "h23",
+      "category": "symptom",
+      "value": "seizure",
+      "speaker": "unknown",
+      "quote": "Not sure who had the seizure.",
+      "turn": "Not sure who had the seizure.",
+      "wrong": {
+        "timing": {
+          "gold": "unknown",
+          "predicted": "current"
+        }
+      }
+    },
+    {
+      "id": "h32",
+      "conversation_id": "h32",
+      "category": "diagnosis",
+      "value": "anemia",
+      "speaker": "unknown",
+      "quote": "Unclear who is anemic.",
+      "turn": "Unclear who is anemic.",
+      "wrong": {
+        "assertion": {
+          "gold": "uncertain",
+          "predicted": "affirmed"
+        }
+      }
+    },
+    {
+      "id": "h33",
+      "conversation_id": "h33",
+      "category": "procedure",
+      "value": "colonoscopy",
+      "speaker": "doctor",
+      "quote": "Plan is colonoscopy, not today.",
+      "turn": "Plan is colonoscopy, not today.",
+      "wrong": {
+        "timing": {
+          "gold": "planned",
+          "predicted": "current"
+        }
+      }
+    },
+    {
+      "id": "h35",
+      "conversation_id": "h35",
+      "category": "symptom",
+      "value": "nausea",
+      "speaker": "patient",
+      "quote": "Roommate is nauseated.",
+      "turn": "Roommate is nauseated.",
+      "wrong": {
+        "subject": {
+          "gold": "other",
+          "predicted": "patient"
+        }
+      }
+    },
+    {
+      "id": "h36",
+      "conversation_id": "h36",
+      "category": "diagnosis",
+      "value": "flu",
+      "speaker": "doctor",
+      "quote": "We ruled out the flu.",
+      "turn": "We ruled out the flu.",
+      "wrong": {
+        "assertion": {
+          "gold": "negated",
+          "predicted": "uncertain"
+        }
+      }
+    }
+  ],
+  "n_wrong_shown": 5,
+  "n_any_wrong": 11
+}

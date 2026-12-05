@@ -91,11 +91,11 @@ def main() -> None:
     backend = os.environ.get("CLAIM_CONTEXT_BACKEND", "auto")
     payload = {
         "backend": backend,
-        "heldout_context": _run_context("heldout"),
-        "dev_context": _run_context("dev"),
-        "heldout_extraction": _run_extraction("heldout"),
+        "test_context": _run_context("test"),
+        "validation_context": _run_context("validation"),
+        "test_extraction": _run_extraction("test"),
         "extraction_note": "null means no local A checkpoint. Context-only results use supplied gold candidates, not end-to-end extraction. B's handwritten labels include normalized values and are not a complete A span test set.",
-        "heldout_unsupported": _run_unsupported("heldout"),
+        "test_unsupported": _run_unsupported("test"),
     }
     print(json.dumps(payload, indent=2))
 

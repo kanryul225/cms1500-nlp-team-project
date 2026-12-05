@@ -10,8 +10,8 @@ import pandas as pd
 import torch
 
 from claim_app.context import ASSERTION_LABELS, SUBJECT_LABELS, TIMING_LABELS
-from claim_app.context_data import context_examples, format_context_text
-from claim_app.distilbert import Tester, Trainer
+from claim_app.context_data import examples_for_split, format_context_text
+from claim_app.distilbert import Trainer
 
 TASKS = {
     "assertion": ASSERTION_LABELS,
@@ -21,22 +21,19 @@ TASKS = {
 
 
 def _frame(split: str, task: str) -> pd.DataFrame:
-    rows = []
-    for ex in context_examples():
-        if ex["split"] != split:
-            continue
-        rows.append(
-            {
-                "review": format_context_text(
-                    category=ex["category"],
-                    value=ex["value"],
-                    speaker=ex["speaker"],
-                    quote=ex["quote"],
-                    turn=ex["turn"],
-                ),
-                "sentiment": ex[task],
-            }
-        )
+    rows = [
+        {
+            "review": format_context_text(
+                category=ex["category"],
+                value=ex["value"],
+                speaker=ex["speaker"],
+                quote=ex["quote"],
+                turn=ex["turn"],
+            ),
+            "sentiment": ex[task],
+        }
+        for ex in examples_for_split(split)
+    ]
     return pd.DataFrame(rows)
 
 
@@ -51,12 +48,13 @@ def train_task(task: str, labels: tuple[str, ...], args: argparse.Namespace) -> 
     label_dict = {label: i for i, label in enumerate(labels)}
     save_path = str(Path(args.save_dir) / task)
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    train_data = _frame("dev", task)
+    train_data = _frame("train", task)
+    val_data = _frame("validation", task)
     options = {
         "batch_size": args.batch_size,
         "device": device,
         "train_data": train_data,
-        "val_data": _frame("heldout", task),
+        "val_data": val_data,
         "save_path": save_path,
         "epochs": args.epochs,
         "training_type": args.training_type,
@@ -67,28 +65,20 @@ def train_task(task: str, labels: tuple[str, ...], args: argparse.Namespace) -> 
         "seed": args.seed,
         "class_weights": _class_weights(train_data, labels),
     }
-    print(f"=== training {task} ({args.training_type}) on {device} ===")
+    print(
+        f"=== training {task} ({args.training_type}) on {device} "
+        f"n_train={len(train_data)} n_val={len(val_data)} ==="
+    )
     history = Trainer(options).execute()
-    test_options = {
-        "batch_size": args.batch_size,
-        "device": device,
-        "test_data": _frame("heldout", task),
-        "save_path": save_path,
-        "num_classes": len(labels),
-        "label_dict": label_dict,
-    }
-    precision, recall, f1, loss = Tester(test_options).execute()
+    best = max(history, key=lambda row: row["val_f1"])
     return {
         "task": task,
         "labels": list(labels),
         "training_type": args.training_type,
+        "n_train": int(len(train_data)),
+        "n_validation": int(len(val_data)),
         "history": history,
-        "test": {
-            "precision": precision,
-            "recall": recall,
-            "f1": f1,
-            "loss": loss,
-        },
+        "validation_best": best,
     }
 
 

@@ -77,15 +77,21 @@ class ContextResolutionTests(unittest.TestCase):
 
 
 class HandwrittenContextDataTests(unittest.TestCase):
-    def test_two_hundred_examples_without_quote_leakage(self):
+    def test_labeled_examples_keep_conversations_in_one_split(self):
         rows = handwritten_context_examples()
-        self.assertEqual(len(rows), 200)
-        self.assertEqual({ex["split"] for ex in rows}, {"dev", "heldout"})
-        self.assertEqual(sum(ex["split"] == "dev" for ex in rows), 160)
-        self.assertEqual(sum(ex["split"] == "heldout" for ex in rows), 40)
-        dev_quotes = {ex["quote"] for ex in rows if ex["split"] == "dev"}
-        held_quotes = {ex["quote"] for ex in rows if ex["split"] == "heldout"}
-        self.assertFalse(dev_quotes & held_quotes)
+        self.assertGreaterEqual(len(rows), 200)
+        self.assertEqual({ex["split"] for ex in rows}, {"train", "validation", "test"})
+        self.assertGreaterEqual(sum(ex["split"] == "train" for ex in rows), 100)
+        self.assertGreaterEqual(sum(ex["split"] == "validation" for ex in rows), 20)
+        self.assertGreaterEqual(sum(ex["split"] == "test" for ex in rows), 20)
+        quotes = [ex["quote"] for ex in rows]
+        self.assertEqual(len(quotes), len(set(quotes)))
+        ids = [ex["id"] for ex in rows]
+        self.assertEqual(len(ids), len(set(ids)))
+        by_conversation = {}
+        for ex in rows:
+            by_conversation.setdefault(ex["conversation_id"], set()).add(ex["split"])
+        self.assertTrue(all(len(splits) == 1 for splits in by_conversation.values()))
 
 
 if __name__ == "__main__":
