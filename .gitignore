@@ -13,3 +13,5 @@ models/
 NLP_HW2.ipynb
 checkpoints/
 output/pdf/contributions.pdf
+*.safetensors
+member_a/
