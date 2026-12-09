@@ -1,0 +1,1004 @@
+{
+  "train": [
+    {
+      "id": "synthea_train_0001",
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "encounter_id": "2163d940-1786-5e9d-59c8-8feae1a51dff",
+      "scenario": "visit",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "You can call me Eduardo Senger.",
+          "entities": [
+            {
+              "start": 16,
+              "end": 30,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "train:name:4",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0001_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The service date is 2019-11-12.",
+          "entities": [
+            {
+              "start": 20,
+              "end": 30,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "train:date:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0001_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "We recorded a diagnosis of gingivitis at this visit.",
+          "entities": [
+            {
+              "start": 27,
+              "end": 37,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "train:diagnosis:2",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0001_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The completed service was assessment of health and social care needs.",
+          "entities": [
+            {
+              "start": 26,
+              "end": 68,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "train:procedure:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0001_t4"
+        }
+      ],
+      "source_condition_code": "66383009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "710824005",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_train_0002",
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "encounter_id": "5ba486ef-8165-126d-ae22-35cee9f1eacd",
+      "scenario": "demographics",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "The name for my record is Michale O'Connell.",
+          "entities": [
+            {
+              "start": 26,
+              "end": 43,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "train:name:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0002_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "My birth date is 1974-12-31, and my recorded sex is M.",
+          "entities": [
+            {
+              "start": 17,
+              "end": 27,
+              "category": "birth_date"
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "category": "sex"
+            }
+          ],
+          "template_id": "train:demographics:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0002_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The diagnosis entered for this encounter was Gingivitis.",
+          "entities": [
+            {
+              "start": 45,
+              "end": 55,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "train:diagnosis:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0002_t3"
+        },
+        {
+          "speaker": "patient",
+          "text": "I noticed nausea recently.",
+          "entities": [
+            {
+              "start": 10,
+              "end": 16,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "train:symptom:3",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_train_0002_t4"
+        }
+      ],
+      "source_condition_code": "66383009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "710824005",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_train_0003",
+      "patient_id": "40d21d8c-1b90-731e-ff08-b28e2da96950",
+      "encounter_id": "40d21d8c-1b90-731e-f0fb-5fc94fe1617f",
+      "scenario": "address",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "My name is Sharyl Williamson.",
+          "entities": [
+            {
+              "start": 11,
+              "end": 28,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "train:name:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0003_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "Send mail to 998 Schmidt Skyway Unit 59 in Walpole, Massachusetts, 02081.",
+          "entities": [
+            {
+              "start": 13,
+              "end": 39,
+              "category": "patient_address"
+            },
+            {
+              "start": 43,
+              "end": 50,
+              "category": "patient_city"
+            },
+            {
+              "start": 52,
+              "end": 65,
+              "category": "patient_state"
+            },
+            {
+              "start": 67,
+              "end": 72,
+              "category": "patient_zip"
+            }
+          ],
+          "template_id": "train:address:2",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0003_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The recorded service location is WALPOLE MEDICAL CENTER  PC.",
+          "entities": [
+            {
+              "start": 33,
+              "end": 59,
+              "category": "facility_name"
+            }
+          ],
+          "template_id": "train:facility:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0003_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The completed service was medication reconciliation.",
+          "entities": [
+            {
+              "start": 26,
+              "end": 51,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "train:procedure:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0003_t4"
+        }
+      ],
+      "source_condition_code": "66383009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "430193006",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_train_0004",
+      "patient_id": "21d38ce9-19dc-4cc9-b9c3-fdf567e268b8",
+      "encounter_id": "21d38ce9-19dc-4cc9-d970-7f2efe8f0848",
+      "scenario": "uncertain",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "You can call me Neil Keeling.",
+          "entities": [
+            {
+              "start": 16,
+              "end": 28,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "train:name:4",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0004_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "This could be Gingival disease.",
+          "entities": [
+            {
+              "start": 14,
+              "end": 30,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "train:uncertain:1",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_train_0004_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "We are documenting services on 2025-10-19.",
+          "entities": [
+            {
+              "start": 31,
+              "end": 41,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "train:date:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0004_t3"
+        }
+      ],
+      "source_condition_code": "18718003",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "274788003",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_train_0005",
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "encounter_id": "023d1fdc-faa0-dd49-b416-82dbafc7e401",
+      "scenario": "negative_symptom",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "The name for my record is Gabriel Turner.",
+          "entities": [
+            {
+              "start": 26,
+              "end": 40,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "train:name:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0005_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "I do not have cough.",
+          "entities": [
+            {
+              "start": 14,
+              "end": 19,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "train:negated:0",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_train_0005_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The date of this visit is 2021-09-10.",
+          "entities": [
+            {
+              "start": 26,
+              "end": 36,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "train:date:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_train_0005_t3"
+        }
+      ],
+      "source_condition_code": "427898007",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "274788003",
+      "source_procedure_system": "SNOMED-CT"
+    }
+  ],
+  "validation": [
+    {
+      "id": "synthea_validation_0001",
+      "patient_id": "d3405b72-bdce-8692-1f81-e6a88e56720e",
+      "encounter_id": "d3405b72-bdce-8692-3804-bfe08930142f",
+      "scenario": "visit",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Write Carey McGlynn in the name field.",
+          "entities": [
+            {
+              "start": 6,
+              "end": 19,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "validation:name:4",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0001_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The calendar date for these services is 2013-05-25.",
+          "entities": [
+            {
+              "start": 40,
+              "end": 50,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "validation:date:2",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0001_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The clinical record for this encounter identifies Metabolic syndrome X.",
+          "entities": [
+            {
+              "start": 50,
+              "end": 70,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "validation:diagnosis:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0001_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "According to the visit record, assessment of health and social care needs was carried out.",
+          "entities": [
+            {
+              "start": 31,
+              "end": 73,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "validation:procedure:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0001_t4"
+        }
+      ],
+      "source_condition_code": "237602007",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "710824005",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_validation_0002",
+      "patient_id": "7905b453-b4ab-08c1-48f7-410cc8762933",
+      "encounter_id": "7905b453-b4ab-08c1-1f45-7c87e8330ccc",
+      "scenario": "demographics",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "For identification, I am Mathew Cremin.",
+          "entities": [
+            {
+              "start": 25,
+              "end": 38,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "validation:name:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0002_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "My details show a birth date of 2003-09-01 and a sex of M.",
+          "entities": [
+            {
+              "start": 32,
+              "end": 42,
+              "category": "birth_date"
+            },
+            {
+              "start": 56,
+              "end": 57,
+              "category": "sex"
+            }
+          ],
+          "template_id": "validation:demographics:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0002_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "For this appointment, gingivitis is the recorded diagnosis.",
+          "entities": [
+            {
+              "start": 22,
+              "end": 32,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "validation:diagnosis:2",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0002_t3"
+        },
+        {
+          "speaker": "patient",
+          "text": "I came in because of abdominal pain.",
+          "entities": [
+            {
+              "start": 21,
+              "end": 35,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "validation:symptom:1",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_validation_0002_t4"
+        }
+      ],
+      "source_condition_code": "66383009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "763302001",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_validation_0003",
+      "patient_id": "e15bd908-5fb0-812e-a906-ada654219f21",
+      "encounter_id": "e15bd908-5fb0-812e-83ab-185723120a71",
+      "scenario": "address",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "My full name reads Andrew Walsh.",
+          "entities": [
+            {
+              "start": 19,
+              "end": 31,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "validation:name:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0003_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "For correspondence, use street 818 Morissette Ferry Suite 33, city Boston, state Massachusetts, postal code 02114.",
+          "entities": [
+            {
+              "start": 31,
+              "end": 60,
+              "category": "patient_address"
+            },
+            {
+              "start": 67,
+              "end": 73,
+              "category": "patient_city"
+            },
+            {
+              "start": 81,
+              "end": 94,
+              "category": "patient_state"
+            },
+            {
+              "start": 108,
+              "end": 113,
+              "category": "patient_zip"
+            }
+          ],
+          "template_id": "validation:address:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0003_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The name of the service facility reads THE SHRINERS HOSPITAL FOR CHILDREN.",
+          "entities": [
+            {
+              "start": 39,
+              "end": 73,
+              "category": "facility_name"
+            }
+          ],
+          "template_id": "validation:facility:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0003_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "According to the visit record, removal of subgingival plaque and calculus from all teeth using dental instrument was carried out.",
+          "entities": [
+            {
+              "start": 31,
+              "end": 112,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "validation:procedure:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0003_t4"
+        }
+      ],
+      "source_condition_code": "18718003",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "1260010008",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_validation_0004",
+      "patient_id": "7299441f-7be7-4fc2-f434-45d5a9520144",
+      "encounter_id": "7299441f-7be7-4fc2-2bb3-3929b942de39",
+      "scenario": "uncertain",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "For identification, I am Julio Simonis.",
+          "entities": [
+            {
+              "start": 25,
+              "end": 38,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "validation:name:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0004_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "I am unsure if gingival disease explains this.",
+          "entities": [
+            {
+              "start": 15,
+              "end": 31,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "validation:uncertain:1",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_validation_0004_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "I will record 2017-09-07 as the day of this visit.",
+          "entities": [
+            {
+              "start": 14,
+              "end": 24,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "validation:date:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0004_t3"
+        }
+      ],
+      "source_condition_code": "18718003",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "456191000124101",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_validation_0005",
+      "patient_id": "d4176827-ad55-7702-dec3-38d3207a8ed9",
+      "encounter_id": "d4176827-ad55-7702-e5f0-d18637a0c4eb",
+      "scenario": "negative_symptom",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "For identification, I am Yuette Prosacco.",
+          "entities": [
+            {
+              "start": 25,
+              "end": 40,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "validation:name:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0005_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "There has been no joint pain.",
+          "entities": [
+            {
+              "start": 18,
+              "end": 28,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "validation:negated:0",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_validation_0005_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "This encounter took place on 2016-12-07.",
+          "entities": [
+            {
+              "start": 29,
+              "end": 39,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "validation:date:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_validation_0005_t3"
+        }
+      ],
+      "source_condition_code": "109570002",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "225362009",
+      "source_procedure_system": "SNOMED-CT"
+    }
+  ],
+  "test": [
+    {
+      "id": "synthea_test_0001",
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "encounter_id": "757f26bc-508d-2a54-531a-ee97138a2b00",
+      "scenario": "visit",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "When you look me up, search for Raúl Tórrez.",
+          "entities": [
+            {
+              "start": 32,
+              "end": 43,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "test:name:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0001_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The day shown for this clinical encounter is 1990-10-11.",
+          "entities": [
+            {
+              "start": 45,
+              "end": 55,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "test:date:3",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0001_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "Looking at the encounter documentation, I find Primary dental caries recorded as the diagnosis.",
+          "entities": [
+            {
+              "start": 47,
+              "end": 68,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "test:diagnosis:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0001_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "I can see examination of gingivae in the list of procedures completed at this visit.",
+          "entities": [
+            {
+              "start": 10,
+              "end": 33,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "test:procedure:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0001_t4"
+        }
+      ],
+      "source_condition_code": "109570002",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "274788003",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_test_0002",
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "encounter_id": "a2b61c0a-6085-ca0f-3a76-022c22426ab7",
+      "scenario": "demographics",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "My personal details list the name Saundra Lowe.",
+          "entities": [
+            {
+              "start": 34,
+              "end": 46,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "test:name:4",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0002_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "Regarding demographics: born 1998-04-13; sex on record female.",
+          "entities": [
+            {
+              "start": 29,
+              "end": 39,
+              "category": "birth_date"
+            },
+            {
+              "start": 55,
+              "end": 61,
+              "category": "sex"
+            }
+          ],
+          "template_id": "test:demographics:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0002_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "The assessment associated with this visit names Gingivitis.",
+          "entities": [
+            {
+              "start": 48,
+              "end": 58,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "test:diagnosis:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0002_t3"
+        },
+        {
+          "speaker": "patient",
+          "text": "The reason I sought help was nausea.",
+          "entities": [
+            {
+              "start": 29,
+              "end": 35,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "test:symptom:3",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_test_0002_t4"
+        }
+      ],
+      "source_condition_code": "66383009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "171207006",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_test_0003",
+      "patient_id": "1635615a-f032-2ba6-dc76-8eff0691f625",
+      "encounter_id": "1635615a-f032-2ba6-83d7-f13ca5df591e",
+      "scenario": "address",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Alfredia Rau is how my name appears on my documents.",
+          "entities": [
+            {
+              "start": 0,
+              "end": 12,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "test:name:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0003_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "Please update the location in my record to 705 Gleichner Key Apt 63, Stoughton, Massachusetts, ZIP 00000.",
+          "entities": [
+            {
+              "start": 43,
+              "end": 67,
+              "category": "patient_address"
+            },
+            {
+              "start": 69,
+              "end": 78,
+              "category": "patient_city"
+            },
+            {
+              "start": 80,
+              "end": 93,
+              "category": "patient_state"
+            },
+            {
+              "start": 99,
+              "end": 104,
+              "category": "patient_zip"
+            }
+          ],
+          "template_id": "test:address:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0003_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "For the facility details attached to this encounter, use NEW ENGLAND SINAI HOSPITAL.",
+          "entities": [
+            {
+              "start": 57,
+              "end": 83,
+              "category": "facility_name"
+            }
+          ],
+          "template_id": "test:facility:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0003_t3"
+        },
+        {
+          "speaker": "doctor",
+          "text": "Under services provided for this encounter, the entry reads throat culture.",
+          "entities": [
+            {
+              "start": 60,
+              "end": 74,
+              "category": "procedure"
+            }
+          ],
+          "template_id": "test:procedure:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0003_t4"
+        }
+      ],
+      "source_condition_code": "195662009",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "117015009",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_test_0004",
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "encounter_id": "9ab952b0-16a8-2973-298a-909fbe94101f",
+      "scenario": "uncertain",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "When you look me up, search for Aleta Spencer.",
+          "entities": [
+            {
+              "start": 32,
+              "end": 45,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "test:name:1",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0004_t1"
+        },
+        {
+          "speaker": "doctor",
+          "text": "At this stage, Chronic kidney disease stage 4 is only a tentative explanation.",
+          "entities": [
+            {
+              "start": 15,
+              "end": 45,
+              "category": "diagnosis"
+            }
+          ],
+          "template_id": "test:uncertain:2",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_test_0004_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "For the visit being discussed, the recorded date reads 2001-09-29.",
+          "entities": [
+            {
+              "start": 55,
+              "end": 65,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "test:date:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0004_t3"
+        }
+      ],
+      "source_condition_code": "431857002",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "428211000124100",
+      "source_procedure_system": "SNOMED-CT"
+    },
+    {
+      "id": "synthea_test_0005",
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "encounter_id": "dc3a65be-7f97-0bc5-2344-2e2bd29193af",
+      "scenario": "negative_symptom",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "I spell out my full name as Noe Murazik.",
+          "entities": [
+            {
+              "start": 28,
+              "end": 39,
+              "category": "patient_name"
+            }
+          ],
+          "template_id": "test:name:2",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0005_t1"
+        },
+        {
+          "speaker": "patient",
+          "text": "It would be incorrect to say I currently have shortness of breath.",
+          "entities": [
+            {
+              "start": 46,
+              "end": 65,
+              "category": "symptom"
+            }
+          ],
+          "template_id": "test:negated:2",
+          "fact_origin": "scripted_augmentation",
+          "ner_record_id": "synthea_test_0005_t2"
+        },
+        {
+          "speaker": "doctor",
+          "text": "For the visit being discussed, the recorded date reads 2018-03-23.",
+          "entities": [
+            {
+              "start": 55,
+              "end": 65,
+              "category": "service_date"
+            }
+          ],
+          "template_id": "test:date:0",
+          "fact_origin": "synthea_derived",
+          "ner_record_id": "synthea_test_0005_t3"
+        }
+      ],
+      "source_condition_code": "18718003",
+      "source_condition_system": "SNOMED-CT",
+      "source_procedure_code": "456191000124101",
+      "source_procedure_system": "SNOMED-CT"
+    }
+  ]
+}

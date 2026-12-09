@@ -36,7 +36,7 @@ python3 -m unittest discover -s tests -v
 | Validation | Combined schema/offset checks, lexical support and conflicts; complete billing validation remains pending |
 | Actual CMS-1500 document preview and PDF download | TODO E; download button disabled |
 | Medical code suggestions | TODO C; optional and not connected to the pipeline |
-| Quantitative evaluation | A's extraction metric function implemented; B context labels/training/test Macro-F1 checker implemented; field metrics pending |
+| Quantitative evaluation | A's Synthea NER data, frozen-checkpoint scores, and `scripts/evaluate_ner.py` are integrated; B context labels/training/test Macro-F1 checker implemented; field metrics pending |
 
 The catalog includes 12 diagnosis slots and six service lines, with separate modifiers, amounts, identifiers, and date endpoints. Missing values stay blank, including Yes/No questions. Boxes 8, 9b, 9c, and 30 are reserved and excluded. Signature/authorization fields are represented but never populated from transcript findings. Official required-field checks, code-set verification, actual signing, and complete payer-specific claim validation are not implemented. A missing field is not automatically a required field.
 
@@ -65,9 +65,13 @@ evaluation/
 scripts/smoke_demo.py        Dependency-free sample pipeline
 scripts/extract.py           Member A local extraction without Member B
 scripts/train_ner.py         Fine-tune BERT and evaluate on validation data
+scripts/evaluate_ner.py      Frozen A checkpoint scoring on held-out NER JSONL
+scripts/build_synthea_ner.py Rebuild the Synthea template NER corpus
 scripts/train_context.py     Fine-tune B DistilBERT heads on train/validation
 scripts/check_context.py     Score B heads on a held-out split once
-data/examples/              NER and B context JSONL labels; still a pilot dataset
+data/examples/              Small NER/context JSONL pilots
+data/synthea_ner/           Member A Synthea-derived NER train/validation/test
+output/extraction_eval/     Saved A validation and synthetic-test metrics
 evaluation/extraction_metrics.py  Member A mention and evidence metrics
 tests/test_contracts.py      Module contract checks
 docs/TEAM_HANDOFF.md         Task allocation and acceptance criteria
@@ -139,7 +143,9 @@ Each JSONL line describes one source utterance. Offsets are zero-based Python ch
 
 Use categories from `claim_app.extraction.EXTRACTION_CATEGORIES`. Preserve negated, uncertain, historical, planned, and family mentions. Annotate the entity span itself; B receives the whole source turn and judges its context. Overlapping/nested spans are rejected because the current model assigns one BIO label per token.
 
-`data/examples/ner_train.jsonl` and `ner_validation.jsonl` contain only six/two synthetic examples in four categories. They demonstrate file format and execution, not adequate training data or a meaningful performance benchmark. Prepare substantially broader, reviewed annotations and a separate held-out test set before making accuracy claims.
+`data/examples/ner_train.jsonl` and `ner_validation.jsonl` contain only six/two synthetic examples in four categories. They demonstrate file format and execution, not adequate training data.
+
+Member A's development corpus is in `data/synthea_ner/`: 1,953 / 462 / 465 unique annotated utterances for train / validation / synthetic held-out test, covering 13 categories. It is template-derived from Synthea plus scripted context examples, not recorded clinical dialogue. See [data/synthea_ner/README.md](data/synthea_ner/README.md). Fine-tuned weights belong in `models/bert-synthea/` and are not committed.
 
 ### 2. Fine-tune BERT
 
@@ -147,12 +153,14 @@ Install `requirements.txt`, then run:
 
 ```bash
 python -m scripts.train_ner \
-  --train data/examples/ner_train.jsonl \
-  --validation data/examples/ner_validation.jsonl \
+  --train data/synthea_ner/ner_train.jsonl \
+  --validation data/synthea_ner/ner_validation.jsonl \
   --base-model google-bert/bert-base-uncased \
-  --output models/bert-ner \
+  --output models/bert-synthea \
   --epochs 3
 ```
+
+The tiny `data/examples` JSONL files remain available to check the training command. A production checkpoint should use `data/synthea_ner`.
 
 The first training run downloads pretrained weights/tokenizer from Hugging Face. Training and subsequent inference execute locally. `--device auto` selects CUDA, Apple MPS, or CPU; use `--device cpu` if needed. Existing output directories must be empty. `models/` is ignored by Git.
 
@@ -166,17 +174,28 @@ A baseline experiment can compare standard BERT with a biomedical BERT checkpoin
 mkdir -p tmp/experiments
 python -m scripts.extract \
   --input path/to/transcript.txt \
-  --model-path models/bert-ner \
+  --model-path models/bert-synthea \
   --output tmp/experiments/findings.json
 ```
 
-The default model path is `models/bert-ner`. Optional settings are in `.env.example`; `.env` is not loaded automatically. Use `--input -` for stdin. No model download or inference request is made by the extractor: it requires local files. A missing, untrained, incorrectly labeled, or incomplete checkpoint fails explicitly instead of returning random-head predictions or demo results.
+`.env.example` sets `NLP_MODEL_PATH=models/bert-synthea`. The checkpoint is about 415 MiB and is gitignored under `models/`. Optional settings are in `.env.example`; `.env` is not loaded automatically. Use `--input -` for stdin. No model download or inference request is made by the extractor: it requires local files. A missing, untrained, incorrectly labeled, or incomplete checkpoint fails explicitly instead of returning random-head predictions or demo results.
+
+Score a frozen A checkpoint without calling Member B:
+
+```bash
+python -m scripts.evaluate_ner \
+  --model-path models/bert-synthea \
+  --data data/synthea_ner/ner_test.jsonl \
+  --output-dir tmp/evaluation/bert-synthea-test
+```
+
+Saved Member A metrics are in `output/extraction_eval/` (synthetic-test F1 0.9253 on this template corpus; not clinical accuracy).
 
 Long utterances are tokenized into overlapping windows, with logits averaged for repeated source tokens before BIO decoding. Values are sliced from original text, preserving case and punctuation. The complete source turn is retained as evidence, including negation and attribution. Repeated mentions remain separate. No codes, totals, dates, row/slot assignments, or demographic values are invented. Evidence also carries optional source character offsets (`start`, `end`, end exclusive), allowing B to identify repeated mentions in the same turn. A leaves `assertion`, `timing`, and `subject` as `None`; the integrated pipeline fills them in B.
 
 Use `evaluation.extraction_metrics.evaluate_extraction(predicted, expected)` for normalized mention precision/recall/F1. It matches category, value, source turn IDs, and associations; IDs and B's context labels are ignored. The additional quote metrics require matching normalized evidence text. For BERT annotations, reference evidence should use the complete source turn, as inference does.
 
-Tests include real local tiny BERT training, saving/reloading, subword alignment, and long-window inference. Tiny test models start with random weights and verify software mechanics only. They are temporary and are not the actual pretrained project model. A production BERT checkpoint has not been trained or evaluated on a real dataset yet.
+Tests include real local tiny BERT training, saving/reloading, subword alignment, and long-window inference. Tiny test models start with random weights and verify software mechanics only. They are temporary and are not the project NER checkpoint. The Synthea-trained checkpoint lives at `models/bert-synthea/`. Those scores are not real clinical-dialogue accuracy.
 
 ## Integrated A + B pipeline
 
@@ -184,7 +203,7 @@ Tests include real local tiny BERT training, saving/reloading, subword alignment
 # Rule-only B evaluation; works without trained A/B checkpoints.
 CLAIM_CONTEXT_BACKEND=rules python3 -m scripts.evaluate_nlp
 
-# A real run needs models/bert-ner. B can initially use its rule baseline.
+# A real run needs models/bert-synthea. B can initially use its rule baseline.
 CLAIM_CONTEXT_BACKEND=rules streamlit run app.py
 
 # Train B clinical heads on train/validation only (downloads a base model).
