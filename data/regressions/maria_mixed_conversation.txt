@@ -1,0 +1,58 @@
+Doctor: Please confirm your name and date of birth.
+Patient: My name is Maria Bennett. I was born on November 6, 1987.
+Patient: My husband is Daniel Bennett. His birthday is June 18, 1985.
+Patient: I am female.
+Doctor: What is your current address?
+Patient: I moved from 410 Cedar Lane in Albany, New York 12207.
+Patient: My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.
+Patient: I originally said apartment 4D, but that was incorrect. The correct apartment is 4B.
+Patient: My phone number is 585-555-0146.
+Patient: Daniel's phone number is 585-555-0188. Please use mine for this visit.
+Doctor: Who provides your insurance?
+Patient: My insurance company is ExampleCare.
+Patient: The policy is through my husband's employer.
+Patient: Daniel Bennett is the insured person, and I am his spouse.
+Patient: The member ID printed on my card is EXC-492781.
+Patient: My old member ID was EXC-110245. That card is no longer valid.
+Patient: I do not know the policy group number.
+Doctor: What symptoms are you having?
+Patient: I have pain in my right knee and some swelling.
+Patient: I do not have pain in my left knee.
+Patient: I have no fever, chills, or nausea.
+Patient: I felt dizzy yesterday, but I am not dizzy now.
+Doctor: Did this happen at work or in an accident?
+Patient: It started after I twisted my knee while gardening at home.
+Patient: It was not related to my employment.
+Patient: There was no automobile accident.
+Patient: My husband had a car accident last month. I was not involved.
+Doctor: Do you have a history of arthritis?
+Patient: My mother has rheumatoid arthritis.
+Patient: I have never been diagnosed with rheumatoid arthritis.
+Patient: I had a left ankle sprain in 2019, but it healed.
+Patient: I had surgery on my left wrist in 2015. I have never had surgery on either knee.
+Doctor: A right knee sprain is possible, but the diagnosis is not confirmed.
+Doctor: A meniscus injury also remains a possibility.
+Patient: So you are not saying that I definitely have a torn meniscus?
+Doctor: Correct. We cannot confirm a meniscus tear today.
+Doctor: Have any imaging tests already been done?
+Patient: I had a left knee X-ray at Lakeview Hospital in 2022.
+Patient: That was a different problem.
+Doctor: No right knee X-ray has been performed during this visit.
+Doctor: We may order a right knee X-ray if the pain continues.
+Doctor: An MRI has not been scheduled and has not been performed.
+Patient: My sister had an MRI last week, but I did not.
+Doctor: Please confirm where today's care is being provided.
+Patient: Today's visit is at Pine Grove Medical Center.
+Patient: My previous clinic was Lakeview Family Practice.
+Patient: My mother's clinic is Westside Rheumatology. I do not receive care there.
+Patient: What will this visit cost?
+Doctor: The earlier estimate was $200.
+Doctor: The documented charge for this visit is $175.00.
+Patient: I paid $25.00 today.
+Patient: My husband's $80 payment last week was for his own appointment.
+Doctor: No procedure billing code or diagnosis billing code has been documented in this conversation.
+Patient: I also want to correct my birthday on the intake note.
+Patient: Someone wrote November 16, 1987. That is wrong.
+Patient: My correct date of birth is November 6, 1987.
+Doctor: Have you signed the authorization?
+Patient: Not yet. Please leave the signature fields blank.

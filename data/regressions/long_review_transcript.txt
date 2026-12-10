@@ -1,0 +1,49 @@
+Doctor: Please confirm your full name and date of birth.
+Patient: My name is Alex Sample. My birth date is August 24, 1990.
+Patient: My mother, Jane Sample, was born on March 12, 1962. Please do not use her birthday for me.
+Doctor: And your sex?
+Patient: I am male.
+Doctor: What is your current mailing address?
+Patient: I used to live at 48 Pine Avenue in Cambridge, MA 02139.
+Patient: My current address is 12 Oak Street in Boston, Massachusetts 02114.
+Patient: My phone number is (617) 555-0123.
+Patient: My mother's phone number is (617) 555-0199. That is not my number.
+Doctor: What brings you in today?
+Patient: I have had a cough and a sore throat for five days.
+Patient: I do not have a fever, chest pain, or shortness of breath.
+Patient: I had a headache yesterday, but it has gone away.
+Doctor: Have you noticed any nausea?
+Patient: No, I have not had nausea.
+Doctor: Do you have asthma or diabetes?
+Patient: My mother has asthma, and my father has diabetes.
+Patient: I do not have asthma or diabetes.
+Patient: My brother had pneumonia last winter. I have never been diagnosed with pneumonia.
+Doctor: Any other medical history?
+Patient: I had an appendectomy in 2012.
+Patient: I had bronchitis three years ago, but that episode resolved.
+Patient: I used to smoke, but I stopped two years ago.
+Doctor: The cough could be caused by a viral respiratory infection.
+Doctor: We cannot rule out pneumonia, but pneumonia has not been confirmed.
+Doctor: We have not performed a chest X-ray today.
+Doctor: If your symptoms continue, we may schedule a chest X-ray next week.
+Patient: Does that mean I definitely have pneumonia?
+Doctor: No. That is only a possibility at this point.
+Doctor: Where did you receive your previous care?
+Patient: My previous clinic was Riverside Medical Center.
+Patient: Today's visit is at Harbor Community Clinic.
+Patient: My mother receives care at North Valley Hospital. I have never been treated there.
+Doctor: Do you have your insurance information?
+Patient: My insurer is Example Health.
+Patient: I do not have my member ID or policy group number with me.
+Patient: My mother's member ID is MOTHER-88421. It is not my insurance ID.
+Patient: I am the policyholder, and my relationship to the insured is self.
+Doctor: Was this condition related to your employment or an accident?
+Patient: It was not related to my employment.
+Patient: I was not involved in an automobile accident or any other accident.
+Doctor: Do you know the billing charges?
+Patient: The receptionist mentioned $150, but said it was only an estimate.
+Patient: I have not received the final bill, and I have not made a payment.
+Doctor: No final charge or billing code has been documented in this conversation.
+Patient: One more correction: I accidentally wrote August 25, 1990 on an earlier note.
+Patient: My correct birth date is August 24, 1990.
+Doctor: Thank you. We will verify the corrected information before completing the claim.

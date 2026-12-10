@@ -4,6 +4,7 @@ from .extraction import extract_information
 from .mapping import map_to_form
 from .preprocess import preprocess_transcript
 from .schema import PipelineResult
+from .span_repair import repair_source_spans
 from .validation import validate_extraction
 
 
@@ -11,7 +12,7 @@ def run_pipeline(text: str, *, mode: str = "model") -> PipelineResult:
     if mode != "model":
         raise ValueError(f"Unknown mode: {mode}")
     turns = preprocess_transcript(text)
-    findings = resolve_context(turns, extract_information(turns))
+    findings = resolve_context(turns, repair_source_spans(turns, extract_information(turns)))
     issues = validate_extraction(turns, findings)
     fields, mapping_issues = map_to_form(findings, {issue.target for issue in issues})
-    return PipelineResult(turns, findings, [], fields, issues + mapping_issues, mode)
+    return PipelineResult(turns, findings, [], fields, list({(i.target, i.kind, i.message): i for i in issues + mapping_issues}.values()), mode)

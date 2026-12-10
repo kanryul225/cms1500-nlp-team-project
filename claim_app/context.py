@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import json
 import re
 from dataclasses import replace
 from functools import lru_cache
@@ -10,6 +11,7 @@ from pathlib import Path
 from .context_data import format_context_text
 from .form_fields import CLINICAL_CATEGORIES, FIELD_DEFINITIONS
 from .schema import Finding, Turn
+from .person_context import explicit_bindings, administrative_subject, explicitly_rejected
 
 ASSERTION_LABELS = ("affirmed", "negated", "uncertain")
 TIMING_LABELS = ("current", "historical", "planned", "unknown")
@@ -38,14 +40,14 @@ _PLANNED_RE = re.compile(
     r"(?i)\b("
     r"will|going to|plan(?:ned|ning)?|schedule(?:d)?|next week|"
     r"next month|tomorrow|follow[- ]up|order(?:ing)?|recommend|"
-    r"may do|should get"
+    r"may do|should get|under consideration"
     r")\b"
 )
 _HISTORICAL_RE = re.compile(
     r"(?i)\b("
     r"history of|hx of|previously|previous|years ago|year ago|"
     r"in the past|used to|as a child|childhood|former|last year|"
-    r"had been|prior"
+    r"had been|prior|moved from|old address|old clinic|last winter|last month|years ago|yesterday"
     r")\b"
 )
 _FAMILY_RE = re.compile(
@@ -60,7 +62,7 @@ _OTHER_RE = re.compile(
 )
 _FORM_SUBJECTS = {d.category: d.subjects for d in FIELD_DEFINITIONS}
 _CLAUSE_BOUNDARY = re.compile(
-    r"(?<=[.!?;])\s+|,\s*|\b(?:but|however|whereas)\b|"
+    r"(?<=[.!?;])\s+|,\s*(?=(?:I|we|he|she|my|the patient|they|you)\b)|\b(?:but|however|whereas)\b|"
     r"\band\s+(?=(?:I|we|he|she|my|the patient|they|you)\b)", re.I
 )
 
@@ -90,12 +92,15 @@ def resolve_context(turns: list[Turn], findings: list[Finding]) -> list[Finding]
 def _resolve_with_rules(turns: list[Turn], findings: list[Finding]) -> list[Finding]:
     sources = {turn.id: turn for turn in turns}
     assessed: list[Finding] = []
+    bindings = explicit_bindings(turns, findings)
     for item in findings:
         text, speaker = _mention_text(item, sources)
         if not text:
             assertion, timing, subject = "uncertain", "unknown", "unknown"
         else:
             assertion = _assert_label(text)
+            if item.category in {'birth_date', 'insured_birth_date'} and not re.search(r"\b(?:birth\s*(?:date|day)|date of birth|DOB|born)\b", text, re.I):
+                assertion = "uncertain"
             timing = _timing_label(item.category, text, speaker)
             subject = _subject_label(text, speaker)
             if item.category in _FORM_SUBJECTS:
@@ -103,9 +108,19 @@ def _resolve_with_rules(turns: list[Turn], findings: list[Finding]) -> list[Find
                 # Organization/insured labels are schema roles, not additional
                 # classes in the existing four-class clinical subject head.
                 if len(subjects) == 1 and subjects[0] != "patient":
-                    subject = subjects[0]
+                    # Organization labels must not overwrite an explicit family
+                    # attribution or turn an insurer into a service facility.
+                    if subjects[0] in {'provider', 'facility', 'insurer'} and subject in {'family', 'other'}:
+                        pass
+                    elif subjects[0] == 'facility' and re.search(r'\b(?:insurer|insurance company)\b', text, re.I):
+                        subject = 'insurer'
+                    else:
+                        subject = subjects[0]
                 if timing == "unknown" and speaker != "unknown":
                     timing = "current"
+                subject = administrative_subject(item, turns, bindings, subject)
+                if explicitly_rejected(item, sources):
+                    assertion = "negated"
         assessed.append(replace(item, assertion=assertion, timing=timing, subject=subject))
     return assessed
 
@@ -136,6 +151,9 @@ def _mention_text(item: Finding, sources: dict[str, Turn]) -> tuple[str, str]:
         left = 0
         selected = None
         for boundary in _CLAUSE_BOUNDARY.finditer(text):
+            # Punctuation inside the entity cannot split its own context.
+            if boundary.start() < end and boundary.end() > start:
+                continue
             if left <= start and end <= boundary.start():
                 selected = text[left:boundary.start()]
                 break
@@ -148,6 +166,13 @@ def _mention_text(item: Finding, sources: dict[str, Turn]) -> tuple[str, str]:
 
 
 def _assert_label(text: str) -> str:
+    text = text.replace("’", "'")
+    # Questions cannot establish the existence of a condition or demographic.
+    if text.rstrip().endswith('?'):
+        return "uncertain"
+    text = re.sub(r"\bnot only\b", "", text, flags=re.I)
+    if re.search(r"\b(?:not sure|cannot rule out|can't rule out|not ruled out)\b", text, re.I):
+        return "uncertain"
     if _UNCERTAIN_RE.search(text):
         return "uncertain"
     if _NEGATION_RE.search(text):
@@ -158,6 +183,8 @@ def _assert_label(text: str) -> str:
 def _timing_label(category: str, text: str, speaker: str) -> str:
     planned = bool(_PLANNED_RE.search(text))
     historical = bool(_HISTORICAL_RE.search(text))
+    if re.search(r"\b(?:had|underwent|received|visited|was|were)\b", text, re.I) and re.search(r"\bin\s+(?:19|20)[0-9]{2}\b", text, re.I):
+        historical = True
     if planned and historical:
         return "unknown"
     if planned:
@@ -195,8 +222,11 @@ def _task_dir(task: str) -> Path:
     return _checkpoint_dir() / task
 
 
-def distilbert_checkpoints_available() -> bool:
-    return all((_task_dir(task) / "config.json").is_file() for task, _ in _TASK_LABELS)
+def distilbert_checkpoints_available(root: str | None = None) -> bool:
+    root = Path(root) if root is not None else _checkpoint_dir()
+    return all((root / task / "config.json").is_file() and
+               any((root / task / name).is_file() for name in ("model.safetensors", "pytorch_model.bin"))
+               for task, _ in _TASK_LABELS)
 
 
 def _missing_checkpoints() -> FileNotFoundError:
@@ -208,7 +238,7 @@ def _missing_checkpoints() -> FileNotFoundError:
 
 @lru_cache(maxsize=2)
 def _load_distilbert_bundle(checkpoint_root: str):
-    if not distilbert_checkpoints_available():
+    if not distilbert_checkpoints_available(checkpoint_root):
         raise _missing_checkpoints()
     import torch
 
@@ -217,7 +247,18 @@ def _load_distilbert_bundle(checkpoint_root: str):
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     bundle = {}
     for task, labels in _TASK_LABELS:
-        model, tokenizer = DistillBERT(Path(checkpoint_root) / task, num_classes=len(labels)).get_tokenizer_and_model()
+        model, tokenizer = DistillBERT(Path(checkpoint_root) / task, num_classes=len(labels), local_files_only=True).get_tokenizer_and_model()
+        saved_labels = tuple(model.config.id2label[i] for i in range(len(labels)))
+        if saved_labels != labels:
+            metadata = Path(checkpoint_root) / 'training_summary.json'
+            legacy = tuple(f'LABEL_{i}' for i in range(len(labels)))
+            try:
+                rows = json.loads(metadata.read_text())
+                documented = next(tuple(row['labels']) for row in rows if row['task'] == task)
+            except (OSError, ValueError, TypeError, KeyError, StopIteration):
+                documented = ()
+            if saved_labels != legacy or documented != labels:
+                raise ValueError(f'{task}: context label order is not verified. Supply matching model labels or the original training_summary.json.')
         model.to(device)
         model.eval()
         bundle[task] = (model, tokenizer, labels)
@@ -275,4 +316,11 @@ def _resolve_with_distilbert(turns: list[Turn], findings: list[Finding]) -> list
         for i, item in enumerate(clinical)
     ]
     by_id = {item.id: item for item in assessed + administrative}
-    return [by_id[item.id] for item in findings]
+    result = []
+    for item in findings:
+        assessed_item = by_id[item.id]
+        text, _ = _mention_text(item, sources)
+        if text.rstrip().endswith('?') or re.search(r"\b(?:cannot rule out|can't rule out|not ruled out|not sure)\b", text.replace("’", "'"), re.I):
+            assessed_item = replace(assessed_item, assertion="uncertain")
+        result.append(assessed_item)
+    return result

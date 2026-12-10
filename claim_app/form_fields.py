@@ -38,9 +38,9 @@ def _add(key, box, label, section="Patient and insurance", kind="text",
 def _address(prefix, box, label, section, subjects, phone=False):
     for suffix, title in [("address", "Street address"), ("city", "City"),
                           ("state", "State"), ("zip", "ZIP code")]:
-        _add(f"{prefix}_{suffix}", box, f"{label}: {title}", section, subjects=subjects)
+        _add(f"{prefix}_{suffix}", box, f"{label}: {title}", section, kind=suffix if suffix in {"state", "zip"} else "text", subjects=subjects)
     if phone:
-        _add(f"{prefix}_phone", box, f"{label}: Phone", section, subjects=subjects)
+        _add(f"{prefix}_phone", box, f"{label}: Phone", section, kind="phone", subjects=subjects)
 
 
 _add("payer_name", "Carrier", "Payer name", "Payer", subjects=("insurer",))
@@ -63,7 +63,7 @@ for key, box, label in [
     ("other_accident", "10c", "Other accident related"),
 ]:
     _add(key, box, label, kind="boolean")
-_add("auto_accident_state", "10b", "Auto accident state")
+_add("auto_accident_state", "10b", "Auto accident state", kind="state")
 _add("claim_codes", "10d", "Claim/condition codes")
 _add("policy_group_number", "11", "Policy/group/FECA number", subjects=("patient", "insured"))
 _add("insured_birth_date", "11a", "Insured birth date", kind="date", subjects=("insured",))

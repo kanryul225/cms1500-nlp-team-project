@@ -12,4 +12,5 @@ models/
 .hf-cache/
 NLP_HW2.ipynb
 checkpoints/
+output/handoff/
 output/pdf/contributions.pdf

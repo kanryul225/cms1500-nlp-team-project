@@ -1,0 +1,1942 @@
+{
+  "scope": "Frozen raw A only; no B, repair, mapping, training, or held-out tuning.",
+  "checkpoint_sha256": "9980334c725850a523b19c51b728082f9018bbcc817debd8afdd30645d78905d",
+  "corpus": {
+    "train": {
+      "records": 5447,
+      "wordpiece_lengths": {
+        "min": 6,
+        "p50": 27,
+        "p95": 91,
+        "max": 259
+      },
+      "records_over_512": 0,
+      "entities_per_record": {
+        "1": 1936,
+        "2": 951,
+        "4": 574,
+        "0": 756,
+        "12": 29,
+        "3": 562,
+        "8": 165,
+        "6": 83,
+        "9": 55,
+        "5": 82,
+        "14": 23,
+        "10": 42,
+        "7": 66,
+        "15": 19,
+        "16": 18,
+        "22": 2,
+        "19": 5,
+        "11": 29,
+        "13": 19,
+        "17": 9,
+        "27": 1,
+        "18": 7,
+        "21": 4,
+        "28": 2,
+        "20": 4,
+        "24": 1,
+        "23": 2,
+        "25": 1
+      },
+      "category_mentions": {
+        "patient_name": 1654,
+        "service_date": 952,
+        "diagnosis": 1054,
+        "procedure": 991,
+        "birth_date": 2220,
+        "sex": 507,
+        "symptom": 1555,
+        "patient_address": 899,
+        "patient_city": 899,
+        "patient_state": 899,
+        "patient_zip": 899,
+        "facility_name": 951,
+        "rendering_npi": 514
+      },
+      "state_values": {
+        "Massachusetts": 81,
+        "MI": 9,
+        "New Hampshire": 7,
+        "Arizona": 13,
+        "Texas": 5,
+        "AR": 6,
+        "South Dakota": 11,
+        "Florida": 9,
+        "Nebraska": 6,
+        "VI": 5,
+        "SC": 6,
+        "Maryland": 6,
+        "RI": 13,
+        "KY": 5,
+        "FL": 7,
+        "Guam": 8,
+        "Delaware": 2,
+        "ND": 12,
+        "AK": 7,
+        "MT": 13,
+        "Minnesota": 9,
+        "Pennsylvania": 11,
+        "AL": 11,
+        "Tennessee": 8,
+        "Illinois": 4,
+        "Idaho": 5,
+        "Nevada": 5,
+        "GA": 7,
+        "OR": 13,
+        "NY": 12,
+        "Us Virgin Islands": 6,
+        "Wyoming": 16,
+        "New York": 7,
+        "VA": 11,
+        "IA": 7,
+        "DC": 5,
+        "Utah": 10,
+        "Northern Mariana Islands": 8,
+        "New Jersey": 7,
+        "Alabama": 5,
+        "HI": 7,
+        "District Of Columbia": 8,
+        "North Carolina": 7,
+        "OK": 8,
+        "NH": 8,
+        "CA": 3,
+        "TN": 5,
+        "LA": 10,
+        "California": 5,
+        "Missouri": 6,
+        "IN": 8,
+        "ME": 8,
+        "Arkansas": 9,
+        "MN": 5,
+        "American Samoa": 6,
+        "Montana": 9,
+        "WA": 7,
+        "TX": 6,
+        "Oklahoma": 8,
+        "NV": 6,
+        "South Carolina": 11,
+        "Kentucky": 4,
+        "West Virginia": 8,
+        "WY": 5,
+        "Hawaii": 11,
+        "Michigan": 7,
+        "CT": 8,
+        "Indiana": 9,
+        "Connecticut": 9,
+        "PA": 10,
+        "North Dakota": 7,
+        "MP": 6,
+        "Oregon": 7,
+        "Ohio": 4,
+        "MO": 6,
+        "Mississippi": 8,
+        "NE": 7,
+        "Wisconsin": 4,
+        "AS": 8,
+        "Georgia": 8,
+        "Louisiana": 7,
+        "DE": 4,
+        "New Mexico": 7,
+        "Maine": 8,
+        "Washington": 9,
+        "MD": 7,
+        "NM": 5,
+        "AZ": 10,
+        "UT": 7,
+        "MA": 7,
+        "OH": 6,
+        "SD": 3,
+        "NC": 8,
+        "GU": 4,
+        "WV": 7,
+        "Alaska": 11,
+        "Puerto Rico": 8,
+        "KS": 8,
+        "MS": 6,
+        "PR": 10,
+        "Iowa": 5,
+        "Vermont": 2,
+        "VT": 4,
+        "ID": 10,
+        "Virginia": 5,
+        "NJ": 6,
+        "CO": 7,
+        "IL": 7,
+        "Kansas": 4,
+        "Colorado": 7,
+        "Rhode Island": 8,
+        "WI": 8
+      },
+      "birth_date_formats": {
+        "ISO_date": 521,
+        "other": 1699
+      }
+    },
+    "validation": {
+      "records": 939,
+      "wordpiece_lengths": {
+        "min": 8,
+        "p50": 20,
+        "p95": 85,
+        "max": 239
+      },
+      "records_over_512": 0,
+      "entities_per_record": {
+        "1": 430,
+        "2": 149,
+        "4": 87,
+        "0": 108,
+        "13": 6,
+        "3": 74,
+        "14": 3,
+        "8": 25,
+        "5": 9,
+        "11": 7,
+        "7": 12,
+        "9": 6,
+        "12": 3,
+        "6": 8,
+        "17": 2,
+        "10": 4,
+        "16": 2,
+        "18": 3,
+        "28": 1
+      },
+      "category_mentions": {
+        "patient_name": 239,
+        "service_date": 173,
+        "diagnosis": 202,
+        "procedure": 155,
+        "birth_date": 297,
+        "sex": 73,
+        "symptom": 251,
+        "patient_address": 137,
+        "patient_city": 137,
+        "patient_state": 137,
+        "patient_zip": 137,
+        "facility_name": 138,
+        "rendering_npi": 74
+      },
+      "state_values": {
+        "Massachusetts": 17,
+        "TN": 1,
+        "NJ": 2,
+        "Us Virgin Islands": 1,
+        "South Carolina": 1,
+        "Montana": 3,
+        "Connecticut": 1,
+        "HI": 3,
+        "TX": 2,
+        "ND": 2,
+        "MI": 1,
+        "Kentucky": 1,
+        "RI": 3,
+        "NC": 3,
+        "VI": 1,
+        "Maine": 2,
+        "Missouri": 2,
+        "District Of Columbia": 2,
+        "DE": 1,
+        "ME": 1,
+        "Maryland": 1,
+        "Colorado": 1,
+        "South Dakota": 2,
+        "SD": 2,
+        "Pennsylvania": 2,
+        "Northern Mariana Islands": 4,
+        "FL": 2,
+        "Delaware": 2,
+        "MP": 4,
+        "VA": 1,
+        "Virginia": 2,
+        "KS": 1,
+        "New Jersey": 2,
+        "AS": 1,
+        "LA": 2,
+        "WI": 1,
+        "Puerto Rico": 3,
+        "MO": 2,
+        "NV": 2,
+        "Kansas": 2,
+        "Washington": 2,
+        "Oregon": 2,
+        "Arizona": 1,
+        "PA": 4,
+        "Alaska": 1,
+        "Indiana": 3,
+        "VT": 1,
+        "New Mexico": 3,
+        "Guam": 1,
+        "Iowa": 2,
+        "MT": 1,
+        "GA": 1,
+        "IN": 1,
+        "SC": 1,
+        "NM": 1,
+        "AZ": 2,
+        "Arkansas": 3,
+        "MS": 1,
+        "MD": 1,
+        "Nebraska": 1,
+        "DC": 2,
+        "Minnesota": 4,
+        "OH": 1,
+        "NH": 2,
+        "Georgia": 1,
+        "New York": 1,
+        "KY": 1,
+        "ID": 1,
+        "Wyoming": 1,
+        "Oklahoma": 1
+      },
+      "birth_date_formats": {
+        "ISO_date": 65,
+        "other": 232
+      }
+    },
+    "test": {
+      "records": 478,
+      "wordpiece_lengths": {
+        "min": 15,
+        "p50": 33,
+        "p95": 140,
+        "max": 220
+      },
+      "records_over_512": 0,
+      "entities_per_record": {
+        "10": 6,
+        "3": 77,
+        "4": 69,
+        "2": 110,
+        "7": 8,
+        "0": 89,
+        "1": 43,
+        "5": 9,
+        "15": 2,
+        "6": 11,
+        "11": 7,
+        "14": 4,
+        "13": 6,
+        "8": 22,
+        "20": 1,
+        "9": 6,
+        "12": 3,
+        "18": 2,
+        "26": 1,
+        "17": 1,
+        "21": 1
+      },
+      "category_mentions": {
+        "facility_name": 120,
+        "procedure": 119,
+        "patient_name": 178,
+        "birth_date": 287,
+        "sex": 56,
+        "symptom": 177,
+        "patient_address": 117,
+        "patient_city": 117,
+        "patient_state": 117,
+        "patient_zip": 117,
+        "service_date": 49,
+        "diagnosis": 112,
+        "rendering_npi": 58
+      },
+      "state_values": {
+        "MN": 1,
+        "West Virginia": 3,
+        "CT": 3,
+        "Oklahoma": 1,
+        "South Carolina": 2,
+        "TX": 2,
+        "KS": 1,
+        "MT": 4,
+        "Maryland": 4,
+        "Connecticut": 4,
+        "Pennsylvania": 1,
+        "WA": 2,
+        "PR": 2,
+        "NC": 1,
+        "ME": 3,
+        "NV": 1,
+        "Alabama": 2,
+        "Puerto Rico": 1,
+        "North Dakota": 2,
+        "Alaska": 1,
+        "Florida": 2,
+        "Wyoming": 2,
+        "Utah": 3,
+        "DC": 1,
+        "KY": 3,
+        "MD": 3,
+        "WI": 2,
+        "Nebraska": 1,
+        "Arkansas": 1,
+        "OH": 3,
+        "MI": 1,
+        "Vermont": 1,
+        "Us Virgin Islands": 1,
+        "NE": 1,
+        "Ohio": 1,
+        "Michigan": 1,
+        "DE": 3,
+        "NJ": 1,
+        "Maine": 3,
+        "GU": 1,
+        "HI": 1,
+        "ND": 1,
+        "Wisconsin": 2,
+        "TN": 2,
+        "CO": 1,
+        "SD": 1,
+        "AZ": 3,
+        "Texas": 2,
+        "MS": 1,
+        "IL": 1,
+        "PA": 2,
+        "New York": 2,
+        "Massachusetts": 1,
+        "Mississippi": 2,
+        "MA": 2,
+        "Georgia": 1,
+        "New Hampshire": 2,
+        "Virginia": 1,
+        "NM": 1,
+        "NH": 1,
+        "WY": 1,
+        "UT": 1,
+        "MP": 1,
+        "North Carolina": 1,
+        "Illinois": 1,
+        "Rhode Island": 1,
+        "Nevada": 1,
+        "AK": 1,
+        "IA": 1,
+        "IN": 1,
+        "Colorado": 1
+      },
+      "birth_date_formats": {
+        "other": 244,
+        "ISO_date": 43
+      }
+    }
+  },
+  "coverage": {
+    "train": {
+      "formatted_phone": 1692,
+      "currency_amount": 951,
+      "insurance_id_example": 1270,
+      "named_month_complete_date": 712
+    },
+    "validation": {
+      "formatted_phone": 201,
+      "currency_amount": 121,
+      "insurance_id_example": 198,
+      "named_month_complete_date": 95
+    },
+    "test": {
+      "formatted_phone": 205,
+      "currency_amount": 147,
+      "insurance_id_example": 167,
+      "named_month_complete_date": 98
+    }
+  },
+  "independent_turn_comparison": {
+    "compared": 9,
+    "identical": 9,
+    "surrounding_turns": 80,
+    "total_dialogue_turns": 89
+  },
+  "probes": [
+    {
+      "case": "patient_name",
+      "text": "My name is Maria Bennett.",
+      "wordpieces": 8,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "patient_name",
+          "value": "Maria Bennett",
+          "evidence": [
+            {
+              "turn_id": "probe0",
+              "quote": "My name is Maria Bennett.",
+              "start": 11,
+              "end": 24
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "name",
+          "wordpiece": "name",
+          "label": "O",
+          "start": 3,
+          "end": 7
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 8,
+          "end": 10
+        },
+        {
+          "text": "Maria",
+          "wordpiece": "maria",
+          "label": "B-patient_name",
+          "start": 11,
+          "end": 16
+        },
+        {
+          "text": "Bennett",
+          "wordpiece": "bennett",
+          "label": "I-patient_name",
+          "start": 17,
+          "end": 24
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 24,
+          "end": 25
+        }
+      ]
+    },
+    {
+      "case": "phone",
+      "text": "My phone number is 585-555-0146.",
+      "wordpieces": 14,
+      "same_when_other_turns_added": true,
+      "findings": [],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "phone",
+          "wordpiece": "phone",
+          "label": "O",
+          "start": 3,
+          "end": 8
+        },
+        {
+          "text": "number",
+          "wordpiece": "number",
+          "label": "O",
+          "start": 9,
+          "end": 15
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 16,
+          "end": 18
+        },
+        {
+          "text": "58",
+          "wordpiece": "58",
+          "label": "O",
+          "start": 19,
+          "end": 21
+        },
+        {
+          "text": "5",
+          "wordpiece": "##5",
+          "label": "O",
+          "start": 21,
+          "end": 22
+        },
+        {
+          "text": "-",
+          "wordpiece": "-",
+          "label": "O",
+          "start": 22,
+          "end": 23
+        },
+        {
+          "text": "555",
+          "wordpiece": "555",
+          "label": "O",
+          "start": 23,
+          "end": 26
+        },
+        {
+          "text": "-",
+          "wordpiece": "-",
+          "label": "O",
+          "start": 26,
+          "end": 27
+        },
+        {
+          "text": "01",
+          "wordpiece": "01",
+          "label": "O",
+          "start": 27,
+          "end": 29
+        },
+        {
+          "text": "46",
+          "wordpiece": "##46",
+          "label": "O",
+          "start": 29,
+          "end": 31
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 31,
+          "end": 32
+        }
+      ]
+    },
+    {
+      "case": "old_insurance",
+      "text": "My old member ID was EXC-110245. That card is no longer valid.",
+      "wordpieces": 21,
+      "same_when_other_turns_added": true,
+      "findings": [],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "old",
+          "wordpiece": "old",
+          "label": "O",
+          "start": 3,
+          "end": 6
+        },
+        {
+          "text": "member",
+          "wordpiece": "member",
+          "label": "O",
+          "start": 7,
+          "end": 13
+        },
+        {
+          "text": "ID",
+          "wordpiece": "id",
+          "label": "O",
+          "start": 14,
+          "end": 16
+        },
+        {
+          "text": "was",
+          "wordpiece": "was",
+          "label": "O",
+          "start": 17,
+          "end": 20
+        },
+        {
+          "text": "EX",
+          "wordpiece": "ex",
+          "label": "O",
+          "start": 21,
+          "end": 23
+        },
+        {
+          "text": "C",
+          "wordpiece": "##c",
+          "label": "O",
+          "start": 23,
+          "end": 24
+        },
+        {
+          "text": "-",
+          "wordpiece": "-",
+          "label": "O",
+          "start": 24,
+          "end": 25
+        },
+        {
+          "text": "110",
+          "wordpiece": "110",
+          "label": "O",
+          "start": 25,
+          "end": 28
+        },
+        {
+          "text": "24",
+          "wordpiece": "##24",
+          "label": "O",
+          "start": 28,
+          "end": 30
+        },
+        {
+          "text": "5",
+          "wordpiece": "##5",
+          "label": "O",
+          "start": 30,
+          "end": 31
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 31,
+          "end": 32
+        },
+        {
+          "text": "That",
+          "wordpiece": "that",
+          "label": "O",
+          "start": 33,
+          "end": 37
+        },
+        {
+          "text": "card",
+          "wordpiece": "card",
+          "label": "O",
+          "start": 38,
+          "end": 42
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 43,
+          "end": 45
+        },
+        {
+          "text": "no",
+          "wordpiece": "no",
+          "label": "O",
+          "start": 46,
+          "end": 48
+        },
+        {
+          "text": "longer",
+          "wordpiece": "longer",
+          "label": "O",
+          "start": 49,
+          "end": 55
+        },
+        {
+          "text": "valid",
+          "wordpiece": "valid",
+          "label": "O",
+          "start": 56,
+          "end": 61
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 61,
+          "end": 62
+        }
+      ]
+    },
+    {
+      "case": "charge",
+      "text": "The documented charge for this visit is $175.00.",
+      "wordpieces": 14,
+      "same_when_other_turns_added": true,
+      "findings": [],
+      "token_predictions": [
+        {
+          "text": "The",
+          "wordpiece": "the",
+          "label": "O",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "text": "documented",
+          "wordpiece": "documented",
+          "label": "O",
+          "start": 4,
+          "end": 14
+        },
+        {
+          "text": "charge",
+          "wordpiece": "charge",
+          "label": "O",
+          "start": 15,
+          "end": 21
+        },
+        {
+          "text": "for",
+          "wordpiece": "for",
+          "label": "O",
+          "start": 22,
+          "end": 25
+        },
+        {
+          "text": "this",
+          "wordpiece": "this",
+          "label": "O",
+          "start": 26,
+          "end": 30
+        },
+        {
+          "text": "visit",
+          "wordpiece": "visit",
+          "label": "O",
+          "start": 31,
+          "end": 36
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 37,
+          "end": 39
+        },
+        {
+          "text": "$",
+          "wordpiece": "$",
+          "label": "O",
+          "start": 40,
+          "end": 41
+        },
+        {
+          "text": "175",
+          "wordpiece": "175",
+          "label": "O",
+          "start": 41,
+          "end": 44
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 44,
+          "end": 45
+        },
+        {
+          "text": "00",
+          "wordpiece": "00",
+          "label": "O",
+          "start": 45,
+          "end": 47
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 47,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "case": "procedure",
+      "text": "I had an appendectomy in 2012.",
+      "wordpieces": 12,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "procedure",
+          "value": "appendectomy",
+          "evidence": [
+            {
+              "turn_id": "probe4",
+              "quote": "I had an appendectomy in 2012.",
+              "start": 9,
+              "end": 21
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "I",
+          "wordpiece": "i",
+          "label": "O",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "text": "had",
+          "wordpiece": "had",
+          "label": "O",
+          "start": 2,
+          "end": 5
+        },
+        {
+          "text": "an",
+          "wordpiece": "an",
+          "label": "O",
+          "start": 6,
+          "end": 8
+        },
+        {
+          "text": "app",
+          "wordpiece": "app",
+          "label": "B-procedure",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "text": "end",
+          "wordpiece": "##end",
+          "label": "I-procedure",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "text": "ect",
+          "wordpiece": "##ect",
+          "label": "I-procedure",
+          "start": 15,
+          "end": 18
+        },
+        {
+          "text": "omy",
+          "wordpiece": "##omy",
+          "label": "I-procedure",
+          "start": 18,
+          "end": 21
+        },
+        {
+          "text": "in",
+          "wordpiece": "in",
+          "label": "O",
+          "start": 22,
+          "end": 24
+        },
+        {
+          "text": "2012",
+          "wordpiece": "2012",
+          "label": "O",
+          "start": 25,
+          "end": 29
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 29,
+          "end": 30
+        }
+      ]
+    },
+    {
+      "case": "family_clinic",
+      "text": "My mother's clinic is Westside Rheumatology. I do not receive care there.",
+      "wordpieces": 22,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "facility_name",
+          "value": "Westside Rheumatology",
+          "evidence": [
+            {
+              "turn_id": "probe5",
+              "quote": "My mother's clinic is Westside Rheumatology. I do not receive care there.",
+              "start": 22,
+              "end": 43
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "mother",
+          "wordpiece": "mother",
+          "label": "O",
+          "start": 3,
+          "end": 9
+        },
+        {
+          "text": "'",
+          "wordpiece": "'",
+          "label": "O",
+          "start": 9,
+          "end": 10
+        },
+        {
+          "text": "s",
+          "wordpiece": "s",
+          "label": "O",
+          "start": 10,
+          "end": 11
+        },
+        {
+          "text": "clinic",
+          "wordpiece": "clinic",
+          "label": "O",
+          "start": 12,
+          "end": 18
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 19,
+          "end": 21
+        },
+        {
+          "text": "West",
+          "wordpiece": "west",
+          "label": "B-facility_name",
+          "start": 22,
+          "end": 26
+        },
+        {
+          "text": "side",
+          "wordpiece": "##side",
+          "label": "I-facility_name",
+          "start": 26,
+          "end": 30
+        },
+        {
+          "text": "R",
+          "wordpiece": "r",
+          "label": "I-facility_name",
+          "start": 31,
+          "end": 32
+        },
+        {
+          "text": "he",
+          "wordpiece": "##he",
+          "label": "I-facility_name",
+          "start": 32,
+          "end": 34
+        },
+        {
+          "text": "uma",
+          "wordpiece": "##uma",
+          "label": "I-facility_name",
+          "start": 34,
+          "end": 37
+        },
+        {
+          "text": "tology",
+          "wordpiece": "##tology",
+          "label": "I-facility_name",
+          "start": 37,
+          "end": 43
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 43,
+          "end": 44
+        },
+        {
+          "text": "I",
+          "wordpiece": "i",
+          "label": "O",
+          "start": 45,
+          "end": 46
+        },
+        {
+          "text": "do",
+          "wordpiece": "do",
+          "label": "O",
+          "start": 47,
+          "end": 49
+        },
+        {
+          "text": "not",
+          "wordpiece": "not",
+          "label": "O",
+          "start": 50,
+          "end": 53
+        },
+        {
+          "text": "receive",
+          "wordpiece": "receive",
+          "label": "O",
+          "start": 54,
+          "end": 61
+        },
+        {
+          "text": "care",
+          "wordpiece": "care",
+          "label": "O",
+          "start": 62,
+          "end": 66
+        },
+        {
+          "text": "there",
+          "wordpiece": "there",
+          "label": "O",
+          "start": 67,
+          "end": 72
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 72,
+          "end": 73
+        }
+      ]
+    },
+    {
+      "case": "iso_demographics",
+      "text": "My birth date is 1987-11-06, and my recorded sex is F.",
+      "wordpieces": 19,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "birth_date",
+          "value": "1987-11-06",
+          "evidence": [
+            {
+              "turn_id": "probe6",
+              "quote": "My birth date is 1987-11-06, and my recorded sex is F.",
+              "start": 17,
+              "end": 27
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        },
+        {
+          "id": "f2",
+          "category": "sex",
+          "value": "F",
+          "evidence": [
+            {
+              "turn_id": "probe6",
+              "quote": "My birth date is 1987-11-06, and my recorded sex is F.",
+              "start": 52,
+              "end": 53
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "birth",
+          "wordpiece": "birth",
+          "label": "O",
+          "start": 3,
+          "end": 8
+        },
+        {
+          "text": "date",
+          "wordpiece": "date",
+          "label": "O",
+          "start": 9,
+          "end": 13
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 14,
+          "end": 16
+        },
+        {
+          "text": "1987",
+          "wordpiece": "1987",
+          "label": "B-birth_date",
+          "start": 17,
+          "end": 21
+        },
+        {
+          "text": "-",
+          "wordpiece": "-",
+          "label": "I-birth_date",
+          "start": 21,
+          "end": 22
+        },
+        {
+          "text": "11",
+          "wordpiece": "11",
+          "label": "I-birth_date",
+          "start": 22,
+          "end": 24
+        },
+        {
+          "text": "-",
+          "wordpiece": "-",
+          "label": "I-birth_date",
+          "start": 24,
+          "end": 25
+        },
+        {
+          "text": "06",
+          "wordpiece": "06",
+          "label": "I-birth_date",
+          "start": 25,
+          "end": 27
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "O",
+          "start": 27,
+          "end": 28
+        },
+        {
+          "text": "and",
+          "wordpiece": "and",
+          "label": "O",
+          "start": 29,
+          "end": 32
+        },
+        {
+          "text": "my",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 33,
+          "end": 35
+        },
+        {
+          "text": "recorded",
+          "wordpiece": "recorded",
+          "label": "O",
+          "start": 36,
+          "end": 44
+        },
+        {
+          "text": "sex",
+          "wordpiece": "sex",
+          "label": "O",
+          "start": 45,
+          "end": 48
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 49,
+          "end": 51
+        },
+        {
+          "text": "F",
+          "wordpiece": "f",
+          "label": "B-sex",
+          "start": 52,
+          "end": 53
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 53,
+          "end": 54
+        }
+      ]
+    },
+    {
+      "case": "named_demographics",
+      "text": "My birth date is November 6, 1987, and my recorded sex is F.",
+      "wordpieces": 18,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "birth_date",
+          "value": "November 6, 1987",
+          "evidence": [
+            {
+              "turn_id": "probe7",
+              "quote": "My birth date is November 6, 1987, and my recorded sex is F.",
+              "start": 17,
+              "end": 33
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        },
+        {
+          "id": "f2",
+          "category": "sex",
+          "value": "F",
+          "evidence": [
+            {
+              "turn_id": "probe7",
+              "quote": "My birth date is November 6, 1987, and my recorded sex is F.",
+              "start": 58,
+              "end": 59
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "birth",
+          "wordpiece": "birth",
+          "label": "O",
+          "start": 3,
+          "end": 8
+        },
+        {
+          "text": "date",
+          "wordpiece": "date",
+          "label": "O",
+          "start": 9,
+          "end": 13
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 14,
+          "end": 16
+        },
+        {
+          "text": "November",
+          "wordpiece": "november",
+          "label": "B-birth_date",
+          "start": 17,
+          "end": 25
+        },
+        {
+          "text": "6",
+          "wordpiece": "6",
+          "label": "I-birth_date",
+          "start": 26,
+          "end": 27
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "I-birth_date",
+          "start": 27,
+          "end": 28
+        },
+        {
+          "text": "1987",
+          "wordpiece": "1987",
+          "label": "I-birth_date",
+          "start": 29,
+          "end": 33
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "O",
+          "start": 33,
+          "end": 34
+        },
+        {
+          "text": "and",
+          "wordpiece": "and",
+          "label": "O",
+          "start": 35,
+          "end": 38
+        },
+        {
+          "text": "my",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 39,
+          "end": 41
+        },
+        {
+          "text": "recorded",
+          "wordpiece": "recorded",
+          "label": "O",
+          "start": 42,
+          "end": 50
+        },
+        {
+          "text": "sex",
+          "wordpiece": "sex",
+          "label": "O",
+          "start": 51,
+          "end": 54
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 55,
+          "end": 57
+        },
+        {
+          "text": "F",
+          "wordpiece": "f",
+          "label": "B-sex",
+          "start": 58,
+          "end": 59
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 59,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "case": "new_address",
+      "text": "My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+      "wordpieces": 22,
+      "same_when_other_turns_added": true,
+      "findings": [
+        {
+          "id": "f1",
+          "category": "patient_address",
+          "value": "86 Maple Road, Apt 4B",
+          "evidence": [
+            {
+              "turn_id": "probe8",
+              "quote": "My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+              "start": 30,
+              "end": 51
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        },
+        {
+          "id": "f2",
+          "category": "patient_city",
+          "value": "Rochester",
+          "evidence": [
+            {
+              "turn_id": "probe8",
+              "quote": "My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+              "start": 53,
+              "end": 62
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        },
+        {
+          "id": "f3",
+          "category": "patient_state",
+          "value": "NY",
+          "evidence": [
+            {
+              "turn_id": "probe8",
+              "quote": "My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+              "start": 64,
+              "end": 66
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        },
+        {
+          "id": "f4",
+          "category": "patient_zip",
+          "value": "14620",
+          "evidence": [
+            {
+              "turn_id": "probe8",
+              "quote": "My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+              "start": 67,
+              "end": 72
+            }
+          ],
+          "assertion": null,
+          "timing": null,
+          "subject": null,
+          "service_line": null,
+          "diagnosis_slot": null
+        }
+      ],
+      "token_predictions": [
+        {
+          "text": "My",
+          "wordpiece": "my",
+          "label": "O",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "current",
+          "wordpiece": "current",
+          "label": "O",
+          "start": 3,
+          "end": 10
+        },
+        {
+          "text": "mail",
+          "wordpiece": "mail",
+          "label": "O",
+          "start": 11,
+          "end": 15
+        },
+        {
+          "text": "ing",
+          "wordpiece": "##ing",
+          "label": "O",
+          "start": 15,
+          "end": 18
+        },
+        {
+          "text": "address",
+          "wordpiece": "address",
+          "label": "O",
+          "start": 19,
+          "end": 26
+        },
+        {
+          "text": "is",
+          "wordpiece": "is",
+          "label": "O",
+          "start": 27,
+          "end": 29
+        },
+        {
+          "text": "86",
+          "wordpiece": "86",
+          "label": "B-patient_address",
+          "start": 30,
+          "end": 32
+        },
+        {
+          "text": "Maple",
+          "wordpiece": "maple",
+          "label": "I-patient_address",
+          "start": 33,
+          "end": 38
+        },
+        {
+          "text": "Road",
+          "wordpiece": "road",
+          "label": "I-patient_address",
+          "start": 39,
+          "end": 43
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "I-patient_address",
+          "start": 43,
+          "end": 44
+        },
+        {
+          "text": "Apt",
+          "wordpiece": "apt",
+          "label": "I-patient_address",
+          "start": 45,
+          "end": 48
+        },
+        {
+          "text": "4",
+          "wordpiece": "4",
+          "label": "I-patient_address",
+          "start": 49,
+          "end": 50
+        },
+        {
+          "text": "B",
+          "wordpiece": "##b",
+          "label": "I-patient_address",
+          "start": 50,
+          "end": 51
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "O",
+          "start": 51,
+          "end": 52
+        },
+        {
+          "text": "Rochester",
+          "wordpiece": "rochester",
+          "label": "B-patient_city",
+          "start": 53,
+          "end": 62
+        },
+        {
+          "text": ",",
+          "wordpiece": ",",
+          "label": "O",
+          "start": 62,
+          "end": 63
+        },
+        {
+          "text": "NY",
+          "wordpiece": "ny",
+          "label": "B-patient_state",
+          "start": 64,
+          "end": 66
+        },
+        {
+          "text": "146",
+          "wordpiece": "146",
+          "label": "B-patient_zip",
+          "start": 67,
+          "end": 70
+        },
+        {
+          "text": "20",
+          "wordpiece": "##20",
+          "label": "I-patient_zip",
+          "start": 70,
+          "end": 72
+        },
+        {
+          "text": ".",
+          "wordpiece": ".",
+          "label": "O",
+          "start": 72,
+          "end": 73
+        }
+      ]
+    }
+  ],
+  "artificial_merged_turn": {
+    "wordpieces": 134,
+    "note": "This concatenated input is NOT how the web pipeline calls A.",
+    "findings": [
+      {
+        "id": "f1",
+        "category": "patient_name",
+        "value": "Maria Bennett",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 11,
+            "end": 24
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f2",
+        "category": "procedure",
+        "value": "appendectomy",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 180,
+            "end": 192
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f3",
+        "category": "facility_name",
+        "value": "Westside Rheumatology",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 224,
+            "end": 245
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f4",
+        "category": "birth_date",
+        "value": "1987-11-06",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 293,
+            "end": 303
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f5",
+        "category": "sex",
+        "value": "F",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 328,
+            "end": 329
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f6",
+        "category": "birth_date",
+        "value": "November 6, 1987",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 348,
+            "end": 364
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f7",
+        "category": "sex",
+        "value": "F",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 389,
+            "end": 390
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f8",
+        "category": "patient_address",
+        "value": "86 Maple Road, Apt 4B",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 422,
+            "end": 443
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f9",
+        "category": "patient_city",
+        "value": "Rochester",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 445,
+            "end": 454
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f10",
+        "category": "patient_state",
+        "value": "NY",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 456,
+            "end": 458
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      },
+      {
+        "id": "f11",
+        "category": "patient_zip",
+        "value": "14620",
+        "evidence": [
+          {
+            "turn_id": "merged",
+            "quote": "My name is Maria Bennett. My phone number is 585-555-0146. My old member ID was EXC-110245. That card is no longer valid. The documented charge for this visit is $175.00. I had an appendectomy in 2012. My mother's clinic is Westside Rheumatology. I do not receive care there. My birth date is 1987-11-06, and my recorded sex is F. My birth date is November 6, 1987, and my recorded sex is F. My current mailing address is 86 Maple Road, Apt 4B, Rochester, NY 14620.",
+            "start": 459,
+            "end": 464
+          }
+        ],
+        "assertion": null,
+        "timing": null,
+        "subject": null,
+        "service_line": null,
+        "diagnosis_slot": null
+      }
+    ]
+  },
+  "training_results": {
+    "base_model": "models/bert-synthea",
+    "model_path": "models/bert-robust-v2",
+    "device": "mps",
+    "train_records": 5447,
+    "validation_records": 939,
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 8,
+    "learning_rate": 1e-05,
+    "max_length": 512,
+    "stride": 128,
+    "labels": [
+      "O",
+      "B-birth_date",
+      "I-birth_date",
+      "B-diagnosis",
+      "I-diagnosis",
+      "B-facility_name",
+      "I-facility_name",
+      "B-patient_address",
+      "I-patient_address",
+      "B-patient_city",
+      "I-patient_city",
+      "B-patient_name",
+      "I-patient_name",
+      "B-patient_state",
+      "I-patient_state",
+      "B-patient_zip",
+      "I-patient_zip",
+      "B-procedure",
+      "I-procedure",
+      "B-rendering_npi",
+      "I-rendering_npi",
+      "B-service_date",
+      "I-service_date",
+      "B-sex",
+      "I-sex",
+      "B-symptom",
+      "I-symptom"
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.019515246682430765,
+        "validation_loss": 0.09066885537926653
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0007864572163563559,
+        "validation_loss": 0.0998263216594242
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0004603425545457076,
+        "validation_loss": 0.10858960820208313
+      }
+    ],
+    "selected_epoch": 1,
+    "selection_metric": "minimum validation loss",
+    "metrics": {
+      "precision": 0.9167037861915367,
+      "recall": 0.9572093023255814,
+      "f1": 0.9365187713310581,
+      "evidence_precision": 0.9167037861915367,
+      "evidence_recall": 0.9572093023255814,
+      "evidence_f1": 0.9365187713310581,
+      "value_in_quote_rate": 1.0,
+      "true_positives": 2058.0,
+      "false_positives": 187.0,
+      "false_negatives": 92.0,
+      "predicted_n": 2245.0,
+      "expected_n": 2150.0
+    }
+  }
+}

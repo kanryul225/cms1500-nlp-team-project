@@ -43,11 +43,14 @@ def _classification_scores(preds, labels, num_classes: int) -> tuple[float, floa
 
 
 class DistillBERT:
-    def __init__(self, model_name: str = DEFAULT_MODEL_NAME, num_classes: int = 2):
-        self.model = AutoModelForSequenceClassification.from_pretrained(
-            model_name, num_labels=num_classes
+    def __init__(self, model_name: str = DEFAULT_MODEL_NAME, num_classes: int = 2, *, local_files_only: bool = False):
+        self.model, info = AutoModelForSequenceClassification.from_pretrained(
+            model_name, num_labels=num_classes, local_files_only=local_files_only,
+            output_loading_info=True, trust_remote_code=False,
         )
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        if local_files_only and (info.get("missing_keys") or info.get("mismatched_keys")):
+            raise ValueError("The local context checkpoint is incomplete; random initialized weights are not accepted.")
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=local_files_only, trust_remote_code=False)
 
     def get_tokenizer_and_model(self):
         return self.model, self.tokenizer
@@ -215,6 +218,8 @@ class Trainer:
             )
             if val_f1 > best_f1:
                 best_f1 = val_f1
+                self.model.config.label2id = dict(self.label_dict)
+                self.model.config.id2label = {index: label for label, index in self.label_dict.items()}
                 self.model.save_pretrained(self.save_path)
                 self.tokenizer.save_pretrained(self.save_path)
         return history

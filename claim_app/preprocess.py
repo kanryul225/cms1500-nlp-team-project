@@ -18,6 +18,9 @@ def preprocess_transcript(text: str) -> list[Turn]:
         )
         if match:
             speaker, body = match.group(1).lower(), match.group(2)
+            speaker = {"\uC758\uC0AC": "doctor", "\uD658\uC790": "patient"}.get(speaker, speaker)
+            if not body.strip():
+                continue
         else:
             speaker, body = "unknown", line
         turns.append(Turn(f"t{len(turns) + 1}", speaker, body))

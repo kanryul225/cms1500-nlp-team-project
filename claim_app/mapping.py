@@ -1,6 +1,6 @@
 """Map supported, contextualized findings into the full CMS-1500 catalog."""
 from .form_fields import CLINICAL_CATEGORIES, FIELD_DEFINITIONS
-from .form_values import normalize_value
+from .editor import normalize_field
 from .schema import Field, Finding, Issue
 
 
@@ -16,6 +16,7 @@ def map_to_form(findings: list[Finding], blocked_ids: set[str]) -> tuple[list[Fi
     by_key = {f.key: f for f in fields}
     issues: list[Issue] = []
     candidates: dict[str, list[tuple[str, str]]] = {}
+    invalid_targets = set()
     for finding in findings:
         if finding.id in blocked_ids or finding.category in CLINICAL_CATEGORIES:
             continue
@@ -45,15 +46,24 @@ def map_to_form(findings: list[Finding], blocked_ids: set[str]) -> tuple[list[Fi
             review("manual_only", "Signatures and authorization records cannot be populated from transcript findings.")
             continue
         if finding.subject not in definition.subjects:
-            review("subject_mismatch", "The subject does not match this field's person or organization.")
+            issues.append(Issue(finding.id, "subject_mismatch", "This finding belongs to another person or organization and was excluded from the field."))
+            continue
+        current_details = definition.key.startswith(('patient_address', 'patient_city', 'patient_state', 'patient_zip', 'patient_phone', 'facility_'))
+        if finding.timing == 'historical' and current_details:
+            issues.append(Issue(finding.id, 'historical_detail', 'A previous address or facility was excluded from the current claim details.'))
             continue
         if finding.timing not in {"current", "historical"}:
             review("context_review", "Planned or unresolved information requires review before mapping.")
             continue
+        if finding.assertion == 'negated' and definition.kind != 'boolean':
+            issues.append(Issue(finding.id, 'negated_detail', 'This value was explicitly rejected or corrected and was excluded.'))
+            continue
         try:
-            value = normalize_value(finding.value, definition.kind)
+            value = normalize_field(definition.key, finding.value)
         except ValueError as exc:
-            review("invalid_format", str(exc))
+            invalid_targets.add(target.key)
+            target.source_ids.append(finding.id)
+            issues.append(Issue(finding.id, 'invalid_format', str(exc)))
             continue
         explicit_negative = definition.kind == "boolean" and value == "No" and finding.assertion == "negated"
         if finding.assertion != "affirmed" and not explicit_negative:
@@ -76,6 +86,9 @@ def map_to_form(findings: list[Finding], blocked_ids: set[str]) -> tuple[list[Fi
         elif target.status != "review_required":
             target.value = next(iter(values))
             target.status = "suggested"
+
+    for key in invalid_targets - candidates.keys():
+        by_key[key].status = 'review_required'
 
     populated_slots = {f.diagnosis_slot for f in fields if f.diagnosis_slot and f.value}
     for definition in FIELD_DEFINITIONS:

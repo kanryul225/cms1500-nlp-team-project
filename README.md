@@ -1,6 +1,6 @@
 # Conversation → Claim Draft
 
-A **team project scaffold** for doctor–patient conversation → NLP extraction → editing CMS-1500 fields → PDF export. The field catalog covers all numbered form areas except reserved boxes. Member A uses local fine-tuned BERT NER; no hosted inference API is used. Member B's DistilBERT/rule context and lexical-support validation are integrated. Medical code retrieval and actual PDF generation remain unfinished.
+A **local team-project demo** for doctor–patient conversation → NLP extraction → editing CMS-1500 fields → PDF export. The field catalog covers all numbered form areas except reserved boxes. Member A uses local fine-tuned BERT NER; no hosted inference API is used. Member B's DistilBERT/rule context and lexical-support validation are integrated. The web demo supports editing all 205 fields and previewing/downloading a draft on the official CMS sample. Medical code retrieval remains unfinished.
 
 ## Getting started
 
@@ -13,7 +13,45 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Paste a transcript to run local A extraction, B context, validation, and full-form mapping. A trained local extraction checkpoint is required; production has no canned-data mode. Context defaults to local DistilBERT checkpoints when present, with a rule baseline otherwise. The diagnostic smoke script injects a clearly labeled fixture for wiring checks only.
+For the ready-to-run local demo, use:
+
+```bash
+uv run --with-requirements requirements.txt streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+```
+
+Open http://127.0.0.1:8502, click **Try an example**, then **Fill in my form**.
+Choose a form section, edit values, and click **Save changes** before
+switching sections. The preview and PDF download use those saved values.
+**Edit your form** contains editable sections; **Check these details** explains
+items to review in plain language; **Preview and download** contains the PDF.
+Other file exports and unfilled-field lists are available under expandable controls.
+The workspace has no sidebar or technical header.
+The conversation stays visible and editable after processing. The form editor
+uses large labels and inputs; the PDF has a separate full-width preview.
+The example is processed by the real models, not a canned result.
+
+The current A checkpoint learns 13 entity categories; the 205 editable fields do
+not imply learned extraction coverage for all form boxes. The integrated pipeline
+adds deterministic, source-bound date and boundary repair after BERT.
+
+The web app defaults to A at `models/bert-robust-v2` and strict learned B at
+`checkpoints/context/{assertion,timing,subject}`. All four complete checkpoints
+must be installed locally; they are intentionally excluded from Git. Override
+`NLP_MODEL_PATH` or `CLAIM_CONTEXT_CHECKPOINT_DIR` if necessary. The library's
+`auto` context mode and explicitly selected `rules` baseline remain available
+for experiments. The app defaults to `distilbert`, so missing B weights fail.
+
+PDF export uses the first page of the bundled official CMS sample and retains
+its SAMPLE watermark. It is a review draft, not an electronic submission or a
+submission-ready printed claim. English/ASCII text is supported. Invalid dates,
+checkbox choices, or values that cannot fit produce a correction message and
+hide PDF download until fixed. Manual edits use the same date, currency, state, ZIP, phone, identifier,
+and checkbox validation as mapped values. Date order and diagnosis pointers are
+checked before PDF export. Full medical, billing, and payer validation is
+still outside this demo. The JSON download remains available for corrections.
+
+The diagnostic smoke script below injects a clearly labeled fixture for wiring
+checks only. Full tests require `requirements.txt`, including PyMuPDF.
 
 Check the module connections without installing web dependencies or making API calls:
 
@@ -27,14 +65,14 @@ python3 -m unittest discover -s tests -v
 | Feature | Status |
 | --- | --- |
 | Transcript input and speaker splitting | Implemented |
-| Production pipeline | Local model-only extraction; no demo fallback |
+| Production pipeline | Local BERT plus source-bound span repair; no canned findings |
 | Evidence quote checks | Implemented; semantic support checks still needed |
 | Full field catalog, conservative mapping, missing-field display, web editing | Implemented |
 | JSON download reflecting edited values | Implemented |
 | Model extraction | Local BERT NER implemented; requires a fine-tuned checkpoint |
 | Context resolution and support validation | Integrated: clinical DistilBERT/rules, schema roles, lexical support/conflicts |
 | Validation | Combined schema/offset checks, lexical support and conflicts; complete billing validation remains pending |
-| Actual CMS-1500 document preview and PDF download | TODO E; download button disabled |
+| Actual CMS-1500 document preview and PDF download | Implemented on the official watermarked sample; saved edits are reflected |
 | Medical code suggestions | TODO C; optional and not connected to the pipeline |
 | Quantitative evaluation | A's extraction metric function implemented; B context labels/training/test Macro-F1 checker implemented; field metrics pending |
 
@@ -58,7 +96,7 @@ claim_app/
   coding.py                 TODO C: code suggestions (optional)
   validation.py             Combined structure, source, offset, support and conflict checks
   mapping.py                Maps validated facts into the full field catalog
-  pdf_export.py             TODO E: actual document generation
+  pdf_export.py             Official CMS sample overlay, fit checks, preview rendering
   demo.py                   Fixed sample for checking module connections
 evaluation/
   metrics.py                TODO F: evaluation metrics
@@ -83,7 +121,7 @@ resolve_context(turns, findings) → list[Finding]  # Integrated clinical heads 
 validate_extraction(turns, findings) → list[Issue]
 map_to_form(findings, blocked_ids) → (list[Field], list[Issue])
 Edit result.fields in the web interface
-export_pdf(result.fields) → bytes                # TODO E
+export_pdf(result.fields) → bytes                # Current saved values on CMS sample
 ```
 
 - `run_pipeline(text)` defaults to model mode and explicitly reports unimplemented functions. It never silently substitutes demo findings.
@@ -156,7 +194,7 @@ python -m scripts.train_ner \
 
 The first training run downloads pretrained weights/tokenizer from Hugging Face. Training and subsequent inference execute locally. `--device auto` selects CUDA, Apple MPS, or CPU; use `--device cpu` if needed. Existing output directories must be empty. `models/` is ignored by Git.
 
-The training script validates spans, rejects train/validation overlap, aligns BIO labels to WordPiece offsets, masks special/padding tokens, trains a token-classification head, and saves weights/tokenizer plus `training_results.json`. Validation reports extraction precision/recall/F1; it is not the final untouched test set. Only categories present in training receive output labels. Full form coverage does not mean the model has learned every field category.
+The training script validates spans, rejects train/validation overlap, aligns BIO labels to WordPiece offsets, masks special/padding tokens, trains a token-classification head, and saves weights/tokenizer plus `training_results.json`. New training runs retain the epoch with the lowest validation loss and record `selected_epoch`; existing saved weights are not retroactively changed. Validation reports extraction precision/recall/F1; it is not the final untouched test set. Only categories present in training receive output labels. Full form coverage does not mean the model has learned every field category.
 
 A baseline experiment can compare standard BERT with a biomedical BERT checkpoint using identical annotations and splits. Both must be fine-tuned; this replaces the former zero-shot/few-shot plan.
 
@@ -178,13 +216,24 @@ Use `evaluation.extraction_metrics.evaluate_extraction(predicted, expected)` for
 
 Tests include real local tiny BERT training, saving/reloading, subword alignment, and long-window inference. Tiny test models start with random weights and verify software mechanics only. They are temporary and are not the actual pretrained project model. A production BERT checkpoint has not been trained or evaluated on a real dataset yet.
 
+## Evaluate a saved A model without training
+
+```bash
+uv run --with-requirements requirements.txt python -m scripts.evaluate_ner \
+  --model-path models/bert-synthea \
+  --data data/synthea_ner/ner_test.jsonl \
+  --output-dir output/evaluation/bert-synthea-test
+```
+
+This evaluates frozen local weights, prints progress, and saves `metrics.json`, `predictions.jsonl`, `errors.json`, and `five_errors.json`. It never trains or calls B. The report records the model/data SHA-256 and per-category metrics. The output directory must be empty to preserve prior results. Once final-test results have been inspected, do not tune the model on those examples and still describe them as an untouched test set. Generated-data scores measure synthetic performance only.
+
 ## Integrated A + B pipeline
 
 ```bash
 # Rule-only B evaluation; works without trained A/B checkpoints.
 CLAIM_CONTEXT_BACKEND=rules python3 -m scripts.evaluate_nlp
 
-# A real run needs models/bert-ner. B can initially use its rule baseline.
+# Explicit rule-baseline experiment; the web default requires learned B.
 CLAIM_CONTEXT_BACKEND=rules streamlit run app.py
 
 # Train B clinical heads on train/validation only (downloads a base model).
@@ -206,6 +255,20 @@ Integration decisions:
 - Original A/B branches are preserved; the integration is proposed through a separate PR.
 
 B's handwritten context examples in `data/examples/context_{train,validation,test}.jsonl` are a pilot, not a representative end-to-end extraction dataset. Training uses `train`, checkpoint selection uses `validation`, and `scripts.check_context` reports Macro-F1 on `test` once. Mentions from the same conversation stay in one split. First project targets are Macro-F1 0.80 for assertion, timing, and subject;
+
+## Check both trained models together
+
+Receive the teammate's three trained model folders under `checkpoints/context/{assertion,timing,subject}`. Each folder needs its complete saved weights, configuration, and tokenizer files. The source repository and score JSON files do not replace those weights.
+
+```bash
+uv run --with-requirements requirements.txt python -m scripts.check_pipeline \
+  --input output/integration/sample_transcript.txt \
+  --model-path models/bert-synthea \
+  --context-dir checkpoints/context \
+  --output output/integration/learned_models_result.json
+```
+
+The default is strict learned-B mode; missing B weights stop the run. For an explicitly labeled rule-baseline diagnostic, add `--context-backend rules` and use a different output path. No training occurs. The existing `output/integration/a_with_rules_result.json` is a real-A/rule-B diagnostic, not a run of the teammate's learned B models.
 
 ## Team collaboration
 
@@ -230,3 +293,86 @@ git push
 Member B should switch to `origin/feature/context-validation` instead. Open a pull request into `main` and ask the other member to review it. Pull the latest `main` before starting new work. Do not commit model weights, credentials, or identifiable patient data.
 
 The one-page overview is in `output/pdf/team_project_structure_and_nlp_plan.pdf`. Complete and evaluate the NLP pipeline before expanding the web interface and PDF features.
+
+
+## Robustness regression checks
+
+```bash
+uv run --with-requirements requirements.txt python -m unittest discover -s tests -q
+uv run --with-requirements requirements.txt python -m scripts.audit_pipeline
+```
+
+The learned-model regression runner covers 36 explicit scenarios, including
+English month names and ordinal dates, incomplete/invalid/future dates, family
+birthdays, questions, conflicting dates, addresses and leading-zero ZIPs,
+negated lists, uncertain conditions, planned procedures, and missing codes.
+Results are written to `output/audit/pipeline_regressions.json`. These cases are
+engineering regression checks, not an independent model accuracy benchmark.
+The existing A-only synthetic test scores do not measure this revised integrated
+pipeline, form accuracy, or clinical accuracy.
+
+`claim_app/span_repair.py` expands model date fragments only to a complete date
+in the same source span, merges fragments of that same occurrence, trims stray
+punctuation/conjunctions, and removes known address labels from model spans.
+Explicit birth-date cues can recover a date missed by A. Every result retains
+exact source offsets. Missing years and two-digit centuries are never guessed.
+Unlabelled dates, ambiguous subjects, unsupported row/diagnosis associations,
+uncertain information, and contradictory values remain blank or require review.
+
+`claim_app/editor.py` applies section changes atomically. Invalid edits leave
+the previous draft intact; corrected field issues are refreshed. JSON and PDF
+use saved values. PDF export repeats validation, rejects duplicate field keys,
+and blocks invalid date ranges and diagnosis pointers to empty slots.
+
+Strict B inference loads local complete weights only and verifies label order.
+Legacy generic `LABEL_0` checkpoints require their original
+`training_summary.json` to establish that order. Future B training writes real
+label names into each model configuration. Existing model weights and frozen
+held-out data have not been retrained or replaced by these fixes.
+
+
+## Reinforced A checkpoint v2
+
+The web default is now `models/bert-robust-v2`, a continuation of the original
+BERT-base checkpoint with the same 13 categories. The original
+`models/bert-synthea` files are retained. Member B checkpoint weights are unchanged.
+
+```bash
+uv run --with-requirements requirements.txt python -m scripts.train_ner \
+  --train data/robust_ner_v2/ner_train.jsonl \
+  --validation data/robust_ner_v2/ner_validation.jsonl \
+  --base-model models/bert-synthea --output models/bert-robust-v2 \
+  --epochs 3 --batch-size 8 --learning-rate 1e-5 --device auto
+```
+
+Use a new empty output directory to reproduce training. The model selected epoch
+1 by minimum validation loss; later epochs overfit this development data.
+Training uses 5,447 records and validation uses 939. Source-tracked augmentation
+includes unsupported-number negatives, five date formats, diverse state names,
+complete medical terms, apartments, and mixed utterances up to 259 WordPieces.
+
+Frozen raw A comparison, before B, span repair, or mapping:
+
+| Evaluation set | Original F1 | Reinforced F1 |
+| --- | ---: | ---: |
+| New synthetic test, 478 utterances | 41.30% | 97.34% |
+| Separately authored challenge, 38 utterances | 50.00% | 81.42% |
+| Original synthetic retention test, 465 utterances | 92.53% | 95.01% |
+
+Reports are in `output/evaluation/robust-v2-comparison.json`,
+`output/audit/ner_diagnosis_v2.json`, and
+`output/audit/robust-v2-integrated-regressions.json`. All evaluation sets are
+synthetic. These results are not real clinical accuracy estimates. Known user
+examples are regression cases and are reported separately. Candidate weights
+were not tuned after inspecting test/challenge results.
+
+The raw model still makes errors on unfamiliar procedures, policy expiry dates,
+and some phrases. It retains the original 13-label scope: phone, insurance IDs,
+amounts, and billing codes are not newly supported automatic-fill categories.
+Their distractor examples teach the model to avoid assigning incorrect existing
+labels. Relevant unfilled form fields remain editable.
+
+Administrative integration now also tracks explicitly named patient/relative/
+insured roles, abstains on unresolved possessive pronouns, excludes explicitly
+rejected dates, and prevents invalid numeric candidates from blocking a valid
+supported field. This is separate from the raw A comparison above.

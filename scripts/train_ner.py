@@ -3,6 +3,7 @@ import argparse
 import json
 import random
 import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -40,6 +41,10 @@ def train(args):
         raise ExtractionError("Select a BERT base checkpoint, such as google-bert/bert-base-uncased.")
     if args.max_length > base_config.max_position_embeddings:
         raise ExtractionError("max-length exceeds the base model's positional capacity.")
+    if getattr(base_config, 'claim_ner_trained', False):
+        parent_labels = [base_config.id2label[i] for i in range(len(base_config.id2label))]
+        if parent_labels != labels:
+            raise ExtractionError('Continuing a trained NER checkpoint requires the identical label vocabulary and order.')
     tokenizer = AutoTokenizer.from_pretrained(args.base_model, use_fast=True, trust_remote_code=False)
     if not tokenizer.is_fast:
         raise ExtractionError("A fast tokenizer is required for source span alignment.")
@@ -58,10 +63,13 @@ def train(args):
     validation_loader = DataLoader(validation_features, batch_size=args.batch_size, collate_fn=collate)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
     history = []
+    best_loss, selected_epoch = float('inf'), None
+    best_state = None
     for epoch in range(args.epochs):
         model.train()
         total = 0.0
-        for batch in loader:
+        epoch_started = time.monotonic()
+        for step, batch in enumerate(loader, 1):
             batch = {k: v.to(device) for k, v in batch.items()}
             optimizer.zero_grad()
             loss = model(**batch).loss
@@ -71,6 +79,10 @@ def train(args):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             total += float(loss.detach().cpu())
+            if step == 1 or step % 50 == 0 or step == len(loader):
+                print(json.dumps(dict(phase='training', epoch=epoch + 1, step=step,
+                                      steps=len(loader), elapsed_seconds=round(time.monotonic()-epoch_started, 1),
+                                      running_loss=total/step)), file=sys.stderr, flush=True)
         model.eval()
         validation_total = 0.0
         with torch.inference_mode():
@@ -78,8 +90,16 @@ def train(args):
                 loss = model(**{k: v.to(device) for k, v in batch.items()}).loss
                 validation_total += float(loss.cpu())
         row = dict(epoch=epoch + 1, train_loss=total / len(loader), validation_loss=validation_total / len(validation_loader))
+        if not torch.isfinite(torch.tensor(row['validation_loss'])):
+            raise ExtractionError("Validation produced a nonfinite loss; no checkpoint was marked trained.")
+        if row['validation_loss'] < best_loss:
+            best_loss, selected_epoch = row['validation_loss'], epoch + 1
+            best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
         history.append(row)
         print(json.dumps(row), file=sys.stderr)
+    model.load_state_dict(best_state)
+    del best_state
+    model.config.claim_ner_selected_epoch = selected_epoch
     model.config.claim_ner_trained = True
     model.config.claim_ner_base_model = str(args.base_model)
     model.config.claim_ner_categories = sorted({e['category'] for r in training for e in r['entities']})
@@ -99,7 +119,7 @@ def train(args):
                   train_records=len(training), validation_records=len(validation),
                   seed=args.seed, epochs=args.epochs, batch_size=args.batch_size,
                   learning_rate=args.learning_rate, max_length=args.max_length, stride=args.stride,
-                  labels=labels, history=history, metrics=evaluate_extraction(predicted, expected))
+                  labels=labels, history=history, selected_epoch=selected_epoch, selection_metric='minimum validation loss', metrics=evaluate_extraction(predicted, expected))
     (output / 'training_results.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result, indent=2))
     return result

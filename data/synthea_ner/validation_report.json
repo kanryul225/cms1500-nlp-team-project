@@ -1,0 +1,25 @@
+{
+  "schema_and_spans": "passed for all annotated utterances",
+  "split_separation": "passed: source patients, complete sentence patterns, utterance text, and dialogue text",
+  "label_coverage": "all 13 categories present in each split",
+  "source_joins": "patient and encounter keys both required",
+  "tokenizer": "google-bert/bert-base-uncased",
+  "tokenizer_alignment": {
+    "train": {
+      "records": 1953,
+      "tokenized_windows": 1953
+    },
+    "validation": {
+      "records": 462,
+      "tokenized_windows": 462
+    },
+    "test": {
+      "records": 465,
+      "tokenized_windows": 465
+    }
+  },
+  "focused_regression_tests_passed": 6,
+  "independent_human_review": false,
+  "model_trained": false,
+  "warning": "Automatically generated synthetic labels; these checks do not establish real-dialogue accuracy."
+}

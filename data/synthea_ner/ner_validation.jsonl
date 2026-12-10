@@ -1,0 +1,462 @@
+{"id": "synthea_validation_0001_t1", "text": "Write Carey McGlynn in the name field.", "entities": [{"start": 6, "end": 19, "category": "patient_name"}]}
+{"id": "synthea_validation_0001_t2", "text": "The calendar date for these services is 2013-05-25.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0001_t3", "text": "The clinical record for this encounter identifies Metabolic syndrome X.", "entities": [{"start": 50, "end": 70, "category": "diagnosis"}]}
+{"id": "synthea_validation_0001_t4", "text": "According to the visit record, assessment of health and social care needs was carried out.", "entities": [{"start": 31, "end": 73, "category": "procedure"}]}
+{"id": "synthea_validation_0002_t1", "text": "For identification, I am Mathew Cremin.", "entities": [{"start": 25, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0002_t2", "text": "My details show a birth date of 2003-09-01 and a sex of M.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 56, "end": 57, "category": "sex"}]}
+{"id": "synthea_validation_0002_t3", "text": "For this appointment, gingivitis is the recorded diagnosis.", "entities": [{"start": 22, "end": 32, "category": "diagnosis"}]}
+{"id": "synthea_validation_0002_t4", "text": "I came in because of abdominal pain.", "entities": [{"start": 21, "end": 35, "category": "symptom"}]}
+{"id": "synthea_validation_0003_t1", "text": "My full name reads Andrew Walsh.", "entities": [{"start": 19, "end": 31, "category": "patient_name"}]}
+{"id": "synthea_validation_0003_t2", "text": "For correspondence, use street 818 Morissette Ferry Suite 33, city Boston, state Massachusetts, postal code 02114.", "entities": [{"start": 31, "end": 60, "category": "patient_address"}, {"start": 67, "end": 73, "category": "patient_city"}, {"start": 81, "end": 94, "category": "patient_state"}, {"start": 108, "end": 113, "category": "patient_zip"}]}
+{"id": "synthea_validation_0003_t3", "text": "The name of the service facility reads THE SHRINERS HOSPITAL FOR CHILDREN.", "entities": [{"start": 39, "end": 73, "category": "facility_name"}]}
+{"id": "synthea_validation_0003_t4", "text": "According to the visit record, removal of subgingival plaque and calculus from all teeth using dental instrument was carried out.", "entities": [{"start": 31, "end": 112, "category": "procedure"}]}
+{"id": "synthea_validation_0004_t1", "text": "For identification, I am Julio Simonis.", "entities": [{"start": 25, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0004_t2", "text": "I am unsure if gingival disease explains this.", "entities": [{"start": 15, "end": 31, "category": "diagnosis"}]}
+{"id": "synthea_validation_0004_t3", "text": "I will record 2017-09-07 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0005_t1", "text": "For identification, I am Yuette Prosacco.", "entities": [{"start": 25, "end": 40, "category": "patient_name"}]}
+{"id": "synthea_validation_0005_t2", "text": "There has been no joint pain.", "entities": [{"start": 18, "end": 28, "category": "symptom"}]}
+{"id": "synthea_validation_0005_t3", "text": "This encounter took place on 2016-12-07.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0006_t1", "text": "My full name reads Edwardo Ruecker.", "entities": [{"start": 19, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0006_t2", "text": "My sister's diagnosis is eczema.", "entities": [{"start": 25, "end": 31, "category": "diagnosis"}]}
+{"id": "synthea_validation_0006_t3", "text": "We have 2025-03-12 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0007_t1", "text": "The patient speaking is Ruthe Walsh.", "entities": [{"start": 24, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0007_t2", "text": "I recall an old diagnosis of gingivitis.", "entities": [{"start": 29, "end": 39, "category": "diagnosis"}]}
+{"id": "synthea_validation_0007_t3", "text": "We have 2022-02-22 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0008_t1", "text": "The patient speaking is Jim Sporer.", "entities": [{"start": 24, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0008_t2", "text": "The next step could be screening for drug abuse; it has not happened yet.", "entities": [{"start": 23, "end": 47, "category": "procedure"}]}
+{"id": "synthea_validation_0008_t3", "text": "We have 2006-11-24 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0009_t1", "text": "The patient speaking is Granville Schumm.", "entities": [{"start": 24, "end": 40, "category": "patient_name"}]}
+{"id": "synthea_validation_0009_t2", "text": "I am troubled by cough, but there has been no joint pain.", "entities": [{"start": 17, "end": 22, "category": "symptom"}, {"start": 46, "end": 56, "category": "symptom"}]}
+{"id": "synthea_validation_0009_t3", "text": "We have 2025-05-27 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0010_t1", "text": "My full name reads Chet Olson.", "entities": [{"start": 19, "end": 29, "category": "patient_name"}]}
+{"id": "synthea_validation_0010_t2", "text": "My father's diagnosis is heart disease; I have not been diagnosed with heart disease.", "entities": [{"start": 25, "end": 38, "category": "diagnosis"}, {"start": 71, "end": 84, "category": "diagnosis"}]}
+{"id": "synthea_validation_0010_t3", "text": "This encounter took place on 2018-08-15.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0011_t1", "text": "The patient speaking is Emile Boyle.", "entities": [{"start": 24, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0011_t2", "text": "The calendar date for these services is 2018-03-24.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0011_t3", "text": "The service provider's NPI was documented as 9999994293.", "entities": [{"start": 45, "end": 55, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0011_t4", "text": "The encounter location was entered as DR JOHN C CORRIGAN MENTAL HEALTH CENTER.", "entities": [{"start": 38, "end": 77, "category": "facility_name"}]}
+{"id": "synthea_validation_0012_t1", "text": "My insurance paperwork is not here.", "entities": []}
+{"id": "synthea_validation_0012_t2", "text": "I came in because of muscle pain.", "entities": [{"start": 21, "end": 32, "category": "symptom"}]}
+{"id": "synthea_validation_0012_t3", "text": "The condition documented at this encounter is primary dental caries.", "entities": [{"start": 46, "end": 67, "category": "diagnosis"}]}
+{"id": "synthea_validation_0013_t1", "text": "Where should I wait after passing the gray chair?", "entities": []}
+{"id": "synthea_validation_0013_t2", "text": "A staff member will show you where to sit.", "entities": []}
+{"id": "synthea_validation_0014_t1", "text": "Write Daren Reichel in the name field.", "entities": [{"start": 6, "end": 19, "category": "patient_name"}]}
+{"id": "synthea_validation_0014_t2", "text": "This encounter took place on 2026-05-24.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0014_t3", "text": "The clinical record for this encounter identifies gingival disease.", "entities": [{"start": 50, "end": 66, "category": "diagnosis"}]}
+{"id": "synthea_validation_0014_t4", "text": "The service completed at this encounter is listed as dental care.", "entities": [{"start": 53, "end": 64, "category": "procedure"}]}
+{"id": "synthea_validation_0015_t1", "text": "My full name reads Georgia Leffler.", "entities": [{"start": 19, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0015_t2", "text": "The date on my birth record is 2003-07-26, with sex recorded as female.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 70, "category": "sex"}]}
+{"id": "synthea_validation_0015_t3", "text": "The condition documented at this encounter is Gingivitis.", "entities": [{"start": 46, "end": 56, "category": "diagnosis"}]}
+{"id": "synthea_validation_0015_t4", "text": "The symptom bothering me is itching.", "entities": [{"start": 28, "end": 35, "category": "symptom"}]}
+{"id": "synthea_validation_0016_t1", "text": "Write Kelvin McKenzie in the name field.", "entities": [{"start": 6, "end": 21, "category": "patient_name"}]}
+{"id": "synthea_validation_0016_t2", "text": "I am located at 371 West Overpass Apt 40; locality Lowell, state Massachusetts, ZIP code 01851.", "entities": [{"start": 16, "end": 40, "category": "patient_address"}, {"start": 51, "end": 57, "category": "patient_city"}, {"start": 65, "end": 78, "category": "patient_state"}, {"start": 89, "end": 94, "category": "patient_zip"}]}
+{"id": "synthea_validation_0016_t3", "text": "Our visit record identifies the facility as TEWKSBURY HOSPITAL.", "entities": [{"start": 44, "end": 62, "category": "facility_name"}]}
+{"id": "synthea_validation_0016_t4", "text": "The service completed at this encounter is listed as Dental surgical procedure.", "entities": [{"start": 53, "end": 78, "category": "procedure"}]}
+{"id": "synthea_validation_0017_t1", "text": "My full name reads Carey McGlynn.", "entities": [{"start": 19, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0017_t2", "text": "I am unsure if Gingivitis explains this.", "entities": [{"start": 15, "end": 25, "category": "diagnosis"}]}
+{"id": "synthea_validation_0017_t3", "text": "We have 2010-05-08 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0018_t1", "text": "My full name reads Mathew Cremin.", "entities": [{"start": 19, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0018_t2", "text": "There has been no cough.", "entities": [{"start": 18, "end": 23, "category": "symptom"}]}
+{"id": "synthea_validation_0018_t3", "text": "We have 2019-02-18 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0019_t1", "text": "I introduce myself as Andrew Walsh.", "entities": [{"start": 22, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0019_t2", "text": "It is my mother who has asthma.", "entities": [{"start": 24, "end": 30, "category": "diagnosis"}]}
+{"id": "synthea_validation_0019_t3", "text": "The calendar date for these services is 2023-07-24.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0020_t2", "text": "In the past I was diagnosed with gingivitis.", "entities": [{"start": 33, "end": 43, "category": "diagnosis"}]}
+{"id": "synthea_validation_0020_t3", "text": "This encounter took place on 2022-09-22.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0021_t1", "text": "I introduce myself as Yuette Prosacco.", "entities": [{"start": 22, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0021_t2", "text": "Our future plan includes assessment of health and social care needs.", "entities": [{"start": 25, "end": 67, "category": "procedure"}]}
+{"id": "synthea_validation_0021_t3", "text": "We have 2019-11-27 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0022_t2", "text": "I report headache. My answer for muscle pain is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 44, "category": "symptom"}]}
+{"id": "synthea_validation_0022_t3", "text": "We have 2021-06-27 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0023_t2", "text": "It is my sister who has arthritis. My answer about having arthritis is no.", "entities": [{"start": 24, "end": 33, "category": "diagnosis"}, {"start": 58, "end": 67, "category": "diagnosis"}]}
+{"id": "synthea_validation_0023_t3", "text": "This encounter took place on 2017-02-14.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0024_t1", "text": "Write Jim Sporer in the name field.", "entities": [{"start": 6, "end": 16, "category": "patient_name"}]}
+{"id": "synthea_validation_0024_t2", "text": "This encounter took place on 2010-12-17.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0024_t3", "text": "For the provider who delivered this service, the NPI entry is 9999969097.", "entities": [{"start": 62, "end": 72, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0024_t4", "text": "Our visit record identifies the facility as ASSOCIATES IN INTERNAL MEDICINE INC.", "entities": [{"start": 44, "end": 79, "category": "facility_name"}]}
+{"id": "synthea_validation_0025_t1", "text": "I have not brought the insurance card.", "entities": []}
+{"id": "synthea_validation_0025_t2", "text": "I want to discuss the sore throat I have been having.", "entities": [{"start": 22, "end": 33, "category": "symptom"}]}
+{"id": "synthea_validation_0025_t3", "text": "The clinical record for this encounter identifies Gingivitis.", "entities": [{"start": 50, "end": 60, "category": "diagnosis"}]}
+{"id": "synthea_validation_0026_t1", "text": "Where should I wait after passing the orange window?", "entities": []}
+{"id": "synthea_validation_0027_t1", "text": "I introduce myself as Emile Boyle.", "entities": [{"start": 22, "end": 33, "category": "patient_name"}]}
+{"id": "synthea_validation_0027_t2", "text": "This encounter took place on 2018-03-24.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0027_t3", "text": "For this appointment, gingival disease is the recorded diagnosis.", "entities": [{"start": 22, "end": 38, "category": "diagnosis"}]}
+{"id": "synthea_validation_0027_t4", "text": "Our encounter notes show that we provided Removal of subgingival plaque and calculus from all teeth using dental instrument.", "entities": [{"start": 42, "end": 123, "category": "procedure"}]}
+{"id": "synthea_validation_0028_t1", "text": "I introduce myself as Diedra Erdman.", "entities": [{"start": 22, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0028_t2", "text": "I can confirm my date of birth: 2015-01-06; the sex entry is F.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 61, "end": 62, "category": "sex"}]}
+{"id": "synthea_validation_0028_t3", "text": "In this visit's assessment, the diagnosis reads gingivitis.", "entities": [{"start": 48, "end": 58, "category": "diagnosis"}]}
+{"id": "synthea_validation_0028_t4", "text": "The symptom bothering me is chills.", "entities": [{"start": 28, "end": 34, "category": "symptom"}]}
+{"id": "synthea_validation_0029_t1", "text": "For identification, I am Gabriel Corwin.", "entities": [{"start": 25, "end": 39, "category": "patient_name"}]}
+{"id": "synthea_validation_0029_t2", "text": "I am located at 615 Hartmann Terrace; locality Westwood, state Massachusetts, ZIP code 00000.", "entities": [{"start": 16, "end": 36, "category": "patient_address"}, {"start": 47, "end": 55, "category": "patient_city"}, {"start": 63, "end": 76, "category": "patient_state"}, {"start": 87, "end": 92, "category": "patient_zip"}]}
+{"id": "synthea_validation_0029_t3", "text": "The name of the service facility reads CLASSIC HEALTHCARE MEDICAL GROUP LLC.", "entities": [{"start": 39, "end": 75, "category": "facility_name"}]}
+{"id": "synthea_validation_0029_t4", "text": "The service completed at this encounter is listed as assessment using alcohol use disorders identification test - consumption.", "entities": [{"start": 53, "end": 125, "category": "procedure"}]}
+{"id": "synthea_validation_0030_t1", "text": "For identification, I am Daren Reichel.", "entities": [{"start": 25, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0030_t2", "text": "The diagnosis may turn out to be gingivitis.", "entities": [{"start": 33, "end": 43, "category": "diagnosis"}]}
+{"id": "synthea_validation_0030_t3", "text": "This encounter took place on 2026-05-10.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0031_t2", "text": "No shortness of breath is present.", "entities": [{"start": 3, "end": 22, "category": "symptom"}]}
+{"id": "synthea_validation_0031_t3", "text": "This encounter took place on 2025-01-11.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0032_t1", "text": "For identification, I am Kelvin McKenzie.", "entities": [{"start": 25, "end": 40, "category": "patient_name"}]}
+{"id": "synthea_validation_0032_t2", "text": "My brother's medical history includes hypertension.", "entities": [{"start": 38, "end": 50, "category": "diagnosis"}]}
+{"id": "synthea_validation_0033_t3", "text": "This encounter took place on 2010-05-08.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0034_t2", "text": "I recommend booking measurement of respiratory function for a later date.", "entities": [{"start": 20, "end": 55, "category": "procedure"}]}
+{"id": "synthea_validation_0034_t3", "text": "The calendar date for these services is 2025-05-18.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0035_t2", "text": "I report headache. My answer for loss of appetite is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 49, "category": "symptom"}]}
+{"id": "synthea_validation_0035_t3", "text": "I will record 2017-06-19 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0036_t1", "text": "The patient speaking is Julio Simonis.", "entities": [{"start": 24, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0036_t2", "text": "My father's diagnosis is migraine; I have not been diagnosed with migraine.", "entities": [{"start": 25, "end": 33, "category": "diagnosis"}, {"start": 66, "end": 74, "category": "diagnosis"}]}
+{"id": "synthea_validation_0036_t3", "text": "The calendar date for these services is 2022-09-22.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0037_t1", "text": "Write Yuette Prosacco in the name field.", "entities": [{"start": 6, "end": 21, "category": "patient_name"}]}
+{"id": "synthea_validation_0037_t2", "text": "The calendar date for these services is 2019-11-27.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0037_t3", "text": "We identify the rendering clinician by NPI 9999981290.", "entities": [{"start": 43, "end": 53, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0037_t4", "text": "These services were provided within FENWAY COMMUNITY HEALTH CENTER  INC.", "entities": [{"start": 36, "end": 71, "category": "facility_name"}]}
+{"id": "synthea_validation_0038_t2", "text": "I want to discuss the back pain I have been having.", "entities": [{"start": 22, "end": 31, "category": "symptom"}]}
+{"id": "synthea_validation_0038_t3", "text": "The clinical record for this encounter identifies gingivitis.", "entities": [{"start": 50, "end": 60, "category": "diagnosis"}]}
+{"id": "synthea_validation_0039_t1", "text": "Where should I wait after passing the blue notice board?", "entities": []}
+{"id": "synthea_validation_0040_t2", "text": "This encounter took place on 2006-11-24.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0040_t4", "text": "According to the visit record, Patient referral for dental care was carried out.", "entities": [{"start": 31, "end": 63, "category": "procedure"}]}
+{"id": "synthea_validation_0041_t1", "text": "I introduce myself as Granville Schumm.", "entities": [{"start": 22, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0041_t2", "text": "I can confirm my date of birth: 2014-05-13; the sex entry is M.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 61, "end": 62, "category": "sex"}]}
+{"id": "synthea_validation_0041_t4", "text": "I have been troubled by itching.", "entities": [{"start": 24, "end": 31, "category": "symptom"}]}
+{"id": "synthea_validation_0042_t1", "text": "The patient speaking is Chet Olson.", "entities": [{"start": 24, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0042_t2", "text": "My home details read 270 Will Gardens / Westborough / Massachusetts / 01581.", "entities": [{"start": 21, "end": 37, "category": "patient_address"}, {"start": 40, "end": 51, "category": "patient_city"}, {"start": 54, "end": 67, "category": "patient_state"}, {"start": 70, "end": 75, "category": "patient_zip"}]}
+{"id": "synthea_validation_0042_t3", "text": "Our visit record identifies the facility as WESTBOROUGH BEHAVIORAL HEALTHCARE HOSPITAL  LLC.", "entities": [{"start": 44, "end": 91, "category": "facility_name"}]}
+{"id": "synthea_validation_0042_t4", "text": "Our encounter notes show that we provided postoperative care for dental procedure.", "entities": [{"start": 42, "end": 81, "category": "procedure"}]}
+{"id": "synthea_validation_0043_t1", "text": "Write Emile Boyle in the name field.", "entities": [{"start": 6, "end": 17, "category": "patient_name"}]}
+{"id": "synthea_validation_0043_t2", "text": "We have not confirmed whether this is essential hypertension.", "entities": [{"start": 38, "end": 60, "category": "diagnosis"}]}
+{"id": "synthea_validation_0043_t3", "text": "We have 2024-04-13 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0044_t1", "text": "Write Diedra Erdman in the name field.", "entities": [{"start": 6, "end": 19, "category": "patient_name"}]}
+{"id": "synthea_validation_0044_t2", "text": "I have not noticed any dizziness.", "entities": [{"start": 23, "end": 32, "category": "symptom"}]}
+{"id": "synthea_validation_0044_t3", "text": "I will record 2023-01-03 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0045_t1", "text": "The patient speaking is Gabriel Corwin.", "entities": [{"start": 24, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0045_t3", "text": "This encounter took place on 2025-10-31.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0046_t1", "text": "My full name reads Daren Reichel.", "entities": [{"start": 19, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0046_t2", "text": "I used to have Gingivitis.", "entities": [{"start": 15, "end": 25, "category": "diagnosis"}]}
+{"id": "synthea_validation_0047_t2", "text": "Our future plan includes Depression screening.", "entities": [{"start": 25, "end": 45, "category": "procedure"}]}
+{"id": "synthea_validation_0048_t2", "text": "ear pain is present. I cannot report any swelling.", "entities": [{"start": 0, "end": 8, "category": "symptom"}, {"start": 41, "end": 49, "category": "symptom"}]}
+{"id": "synthea_validation_0048_t3", "text": "I will record 2022-09-22 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0049_t2", "text": "The family member with anemia is my mother. No anemia is present in me.", "entities": [{"start": 23, "end": 29, "category": "diagnosis"}, {"start": 47, "end": 53, "category": "diagnosis"}]}
+{"id": "synthea_validation_0049_t3", "text": "The calendar date for these services is 2010-05-08.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0050_t1", "text": "I introduce myself as Mathew Cremin.", "entities": [{"start": 22, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0050_t2", "text": "This encounter took place on 2025-05-26.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0050_t3", "text": "The service provider's NPI was documented as 9999996090.", "entities": [{"start": 45, "end": 55, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0050_t4", "text": "The name of the service facility reads STURDY MEMORIAL HOSPITAL INC.", "entities": [{"start": 39, "end": 67, "category": "facility_name"}]}
+{"id": "synthea_validation_0051_t2", "text": "I came in because of wheezing.", "entities": [{"start": 21, "end": 29, "category": "symptom"}]}
+{"id": "synthea_validation_0051_t3", "text": "The condition documented at this encounter is gingival disease.", "entities": [{"start": 46, "end": 62, "category": "diagnosis"}]}
+{"id": "synthea_validation_0052_t1", "text": "Where should I wait after passing the white sign?", "entities": []}
+{"id": "synthea_validation_0053_t2", "text": "I will record 2022-11-30 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0053_t3", "text": "For this appointment, Gingivitis is the recorded diagnosis.", "entities": [{"start": 22, "end": 32, "category": "diagnosis"}]}
+{"id": "synthea_validation_0053_t4", "text": "The service completed at this encounter is listed as assessment of substance use.", "entities": [{"start": 53, "end": 80, "category": "procedure"}]}
+{"id": "synthea_validation_0054_t1", "text": "I introduce myself as Edwardo Ruecker.", "entities": [{"start": 22, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0054_t2", "text": "The date on my birth record is 1973-12-19, with sex recorded as M.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 65, "category": "sex"}]}
+{"id": "synthea_validation_0054_t4", "text": "The symptom bothering me is joint pain.", "entities": [{"start": 28, "end": 38, "category": "symptom"}]}
+{"id": "synthea_validation_0055_t1", "text": "For identification, I am Ruthe Walsh.", "entities": [{"start": 25, "end": 36, "category": "patient_name"}]}
+{"id": "synthea_validation_0055_t2", "text": "For correspondence, use street 387 McKenzie Passage Unit 63, city Worcester, state Massachusetts, postal code 01602.", "entities": [{"start": 31, "end": 59, "category": "patient_address"}, {"start": 66, "end": 75, "category": "patient_city"}, {"start": 83, "end": 96, "category": "patient_state"}, {"start": 110, "end": 115, "category": "patient_zip"}]}
+{"id": "synthea_validation_0055_t3", "text": "These services were provided within EASTERN & WESTERN MEDICAL CENTER PC.", "entities": [{"start": 36, "end": 71, "category": "facility_name"}]}
+{"id": "synthea_validation_0055_t4", "text": "The documented intervention for this visit was assessment using alcohol use disorders identification test - consumption.", "entities": [{"start": 47, "end": 119, "category": "procedure"}]}
+{"id": "synthea_validation_0056_t2", "text": "One possibility under consideration is gingivitis.", "entities": [{"start": 39, "end": 49, "category": "diagnosis"}]}
+{"id": "synthea_validation_0057_t1", "text": "Write Granville Schumm in the name field.", "entities": [{"start": 6, "end": 22, "category": "patient_name"}]}
+{"id": "synthea_validation_0057_t2", "text": "No ear pain is present.", "entities": [{"start": 3, "end": 11, "category": "symptom"}]}
+{"id": "synthea_validation_0057_t3", "text": "The calendar date for these services is 2019-12-14.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0058_t1", "text": "I introduce myself as Chet Olson.", "entities": [{"start": 22, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0058_t2", "text": "My brother's medical history includes arthritis.", "entities": [{"start": 38, "end": 47, "category": "diagnosis"}]}
+{"id": "synthea_validation_0058_t3", "text": "This encounter took place on 2021-08-18.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0059_t2", "text": "I used to have Primary dental caries.", "entities": [{"start": 15, "end": 36, "category": "diagnosis"}]}
+{"id": "synthea_validation_0059_t3", "text": "I will record 2020-04-04 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0060_t2", "text": "We intend to arrange plain x-ray of humerus after this visit.", "entities": [{"start": 21, "end": 43, "category": "procedure"}]}
+{"id": "synthea_validation_0060_t3", "text": "I will record 2020-10-14 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0061_t2", "text": "The symptom I have is nausea, whereas I have not had muscle pain.", "entities": [{"start": 22, "end": 28, "category": "symptom"}, {"start": 53, "end": 64, "category": "symptom"}]}
+{"id": "synthea_validation_0061_t3", "text": "The calendar date for these services is 2026-11-06.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0062_t1", "text": "The patient speaking is Daren Reichel.", "entities": [{"start": 24, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0062_t2", "text": "My father's diagnosis is diabetes; I have not been diagnosed with diabetes.", "entities": [{"start": 25, "end": 33, "category": "diagnosis"}, {"start": 66, "end": 74, "category": "diagnosis"}]}
+{"id": "synthea_validation_0062_t3", "text": "The calendar date for these services is 2026-05-10.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0063_t1", "text": "I introduce myself as Georgia Leffler.", "entities": [{"start": 22, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0063_t2", "text": "I will record 2021-09-18 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0063_t3", "text": "We identify the rendering clinician by NPI 9999952093.", "entities": [{"start": 43, "end": 53, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0063_t4", "text": "The name of the service facility reads PRIMARY CARE MEDICINE AND PEDIATRICS  LLC.", "entities": [{"start": 39, "end": 80, "category": "facility_name"}]}
+{"id": "synthea_validation_0064_t2", "text": "I want to discuss the cough I have been having.", "entities": [{"start": 22, "end": 27, "category": "symptom"}]}
+{"id": "synthea_validation_0064_t3", "text": "The condition documented at this encounter is acute bronchitis.", "entities": [{"start": 46, "end": 62, "category": "diagnosis"}]}
+{"id": "synthea_validation_0065_t1", "text": "Where should I wait after passing the brown wall?", "entities": []}
+{"id": "synthea_validation_0066_t2", "text": "The calendar date for these services is 2025-11-03.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0066_t4", "text": "Our encounter notes show that we provided assessment using alcohol use disorders identification test - consumption.", "entities": [{"start": 42, "end": 114, "category": "procedure"}]}
+{"id": "synthea_validation_0067_t1", "text": "The patient speaking is Andrew Walsh.", "entities": [{"start": 24, "end": 36, "category": "patient_name"}]}
+{"id": "synthea_validation_0067_t2", "text": "I can confirm my date of birth: 2008-06-16; the sex entry is M.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 61, "end": 62, "category": "sex"}]}
+{"id": "synthea_validation_0067_t4", "text": "The symptom bothering me is diarrhea.", "entities": [{"start": 28, "end": 36, "category": "symptom"}]}
+{"id": "synthea_validation_0068_t1", "text": "I introduce myself as Julio Simonis.", "entities": [{"start": 22, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0068_t2", "text": "I am located at 1003 Bogisich Club; locality Shrewsbury, state Massachusetts, ZIP code 00000.", "entities": [{"start": 16, "end": 34, "category": "patient_address"}, {"start": 45, "end": 55, "category": "patient_city"}, {"start": 63, "end": 76, "category": "patient_state"}, {"start": 87, "end": 92, "category": "patient_zip"}]}
+{"id": "synthea_validation_0068_t3", "text": "The encounter location was entered as SUNRISE HEALTHCARE LLC.", "entities": [{"start": 38, "end": 60, "category": "facility_name"}]}
+{"id": "synthea_validation_0068_t4", "text": "The documented intervention for this visit was Assessment of substance use.", "entities": [{"start": 47, "end": 74, "category": "procedure"}]}
+{"id": "synthea_validation_0069_t1", "text": "The patient speaking is Yuette Prosacco.", "entities": [{"start": 24, "end": 39, "category": "patient_name"}]}
+{"id": "synthea_validation_0069_t2", "text": "We have not confirmed whether this is Gingivitis.", "entities": [{"start": 38, "end": 48, "category": "diagnosis"}]}
+{"id": "synthea_validation_0069_t3", "text": "The calendar date for these services is 2022-11-30.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0070_t1", "text": "The patient speaking is Edwardo Ruecker.", "entities": [{"start": 24, "end": 39, "category": "patient_name"}]}
+{"id": "synthea_validation_0070_t2", "text": "I have not noticed any muscle pain.", "entities": [{"start": 23, "end": 34, "category": "symptom"}]}
+{"id": "synthea_validation_0070_t3", "text": "I will record 2025-09-15 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0071_t1", "text": "I introduce myself as Ruthe Walsh.", "entities": [{"start": 22, "end": 33, "category": "patient_name"}]}
+{"id": "synthea_validation_0071_t2", "text": "My brother's medical history includes migraine.", "entities": [{"start": 38, "end": 46, "category": "diagnosis"}]}
+{"id": "synthea_validation_0071_t3", "text": "The calendar date for these services is 2017-02-28.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0072_t1", "text": "My full name reads Jim Sporer.", "entities": [{"start": 19, "end": 29, "category": "patient_name"}]}
+{"id": "synthea_validation_0072_t2", "text": "I used to have primary dental caries.", "entities": [{"start": 15, "end": 36, "category": "diagnosis"}]}
+{"id": "synthea_validation_0072_t3", "text": "We have 2011-01-07 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0073_t2", "text": "Our future plan includes Patient referral for dental care.", "entities": [{"start": 25, "end": 57, "category": "procedure"}]}
+{"id": "synthea_validation_0074_t1", "text": "Write Chet Olson in the name field.", "entities": [{"start": 6, "end": 16, "category": "patient_name"}]}
+{"id": "synthea_validation_0074_t2", "text": "I report wheezing. My answer for back pain is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 42, "category": "symptom"}]}
+{"id": "synthea_validation_0074_t3", "text": "I will record 2018-08-20 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0075_t1", "text": "For identification, I am Emile Boyle.", "entities": [{"start": 25, "end": 36, "category": "patient_name"}]}
+{"id": "synthea_validation_0075_t2", "text": "The family member with arthritis is my mother. No arthritis is present in me.", "entities": [{"start": 23, "end": 32, "category": "diagnosis"}, {"start": 50, "end": 59, "category": "diagnosis"}]}
+{"id": "synthea_validation_0075_t3", "text": "We have 2022-04-02 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0076_t1", "text": "My full name reads Diedra Erdman.", "entities": [{"start": 19, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0076_t2", "text": "The calendar date for these services is 2026-01-20.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0076_t3", "text": "For the provider who delivered this service, the NPI entry is 9999946996.", "entities": [{"start": 62, "end": 72, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0076_t4", "text": "The encounter location was entered as COMPASSIONATE HEALTH CARE GROUP LLC.", "entities": [{"start": 38, "end": 73, "category": "facility_name"}]}
+{"id": "synthea_validation_0077_t1", "text": "I cannot confirm the policy information at this visit.", "entities": []}
+{"id": "synthea_validation_0077_t2", "text": "I came in because of blurred vision.", "entities": [{"start": 21, "end": 35, "category": "symptom"}]}
+{"id": "synthea_validation_0078_t1", "text": "Where should I wait after passing the green door?", "entities": []}
+{"id": "synthea_validation_0079_t1", "text": "The patient speaking is Georgia Leffler.", "entities": [{"start": 24, "end": 39, "category": "patient_name"}]}
+{"id": "synthea_validation_0079_t2", "text": "The calendar date for these services is 2025-01-11.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0079_t3", "text": "In this visit's assessment, the diagnosis reads Gingivitis.", "entities": [{"start": 48, "end": 58, "category": "diagnosis"}]}
+{"id": "synthea_validation_0080_t1", "text": "The patient speaking is Kelvin McKenzie.", "entities": [{"start": 24, "end": 39, "category": "patient_name"}]}
+{"id": "synthea_validation_0080_t2", "text": "The date on my birth record is 2005-08-11, with sex recorded as male.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 68, "category": "sex"}]}
+{"id": "synthea_validation_0080_t4", "text": "The symptom bothering me is loss of appetite.", "entities": [{"start": 28, "end": 44, "category": "symptom"}]}
+{"id": "synthea_validation_0081_t1", "text": "I introduce myself as Carey McGlynn.", "entities": [{"start": 22, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0081_t2", "text": "My home details read 530 Friesen Run / Springfield / Massachusetts / 01129.", "entities": [{"start": 21, "end": 36, "category": "patient_address"}, {"start": 39, "end": 50, "category": "patient_city"}, {"start": 53, "end": 66, "category": "patient_state"}, {"start": 69, "end": 74, "category": "patient_zip"}]}
+{"id": "synthea_validation_0081_t3", "text": "The encounter location was entered as CARING HEALTH CENTER  INC.", "entities": [{"start": 38, "end": 63, "category": "facility_name"}]}
+{"id": "synthea_validation_0081_t4", "text": "The service completed at this encounter is listed as Assessment of anxiety.", "entities": [{"start": 53, "end": 74, "category": "procedure"}]}
+{"id": "synthea_validation_0082_t1", "text": "The patient speaking is Mathew Cremin.", "entities": [{"start": 24, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0082_t2", "text": "I am unsure if acute bronchitis explains this.", "entities": [{"start": 15, "end": 31, "category": "diagnosis"}]}
+{"id": "synthea_validation_0082_t3", "text": "The calendar date for these services is 2019-02-25.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0083_t1", "text": "Write Andrew Walsh in the name field.", "entities": [{"start": 6, "end": 18, "category": "patient_name"}]}
+{"id": "synthea_validation_0083_t2", "text": "There has been no swelling.", "entities": [{"start": 18, "end": 26, "category": "symptom"}]}
+{"id": "synthea_validation_0083_t3", "text": "I will record 2023-07-24 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0084_t2", "text": "My sister's diagnosis is hypertension.", "entities": [{"start": 25, "end": 37, "category": "diagnosis"}]}
+{"id": "synthea_validation_0084_t3", "text": "We have 2018-09-13 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0085_t2", "text": "I recall an old diagnosis of Gingivitis.", "entities": [{"start": 29, "end": 39, "category": "diagnosis"}]}
+{"id": "synthea_validation_0086_t2", "text": "I recommend booking Assessment of substance use for a later date.", "entities": [{"start": 20, "end": 47, "category": "procedure"}]}
+{"id": "synthea_validation_0086_t3", "text": "The calendar date for these services is 2018-01-17.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0087_t1", "text": "Write Ruthe Walsh in the name field.", "entities": [{"start": 6, "end": 17, "category": "patient_name"}]}
+{"id": "synthea_validation_0087_t2", "text": "chills is present. I cannot report any itching.", "entities": [{"start": 0, "end": 6, "category": "symptom"}, {"start": 39, "end": 46, "category": "symptom"}]}
+{"id": "synthea_validation_0087_t3", "text": "I will record 2022-04-26 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0088_t2", "text": "It is my sister who has hypertension. My answer about having hypertension is no.", "entities": [{"start": 24, "end": 36, "category": "diagnosis"}, {"start": 61, "end": 73, "category": "diagnosis"}]}
+{"id": "synthea_validation_0088_t3", "text": "This encounter took place on 2011-05-14.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0089_t1", "text": "My full name reads Granville Schumm.", "entities": [{"start": 19, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0089_t3", "text": "The NPI listed for the rendering clinician reads 9999987297.", "entities": [{"start": 49, "end": 59, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0089_t4", "text": "These services were provided within NORTH SHORE MEDICAL CENTER INC.", "entities": [{"start": 36, "end": 66, "category": "facility_name"}]}
+{"id": "synthea_validation_0090_t1", "text": "The insurance details will need to be added later.", "entities": []}
+{"id": "synthea_validation_0090_t2", "text": "I have been troubled by diarrhea.", "entities": [{"start": 24, "end": 32, "category": "symptom"}]}
+{"id": "synthea_validation_0090_t3", "text": "The clinical record for this encounter identifies infection of tooth.", "entities": [{"start": 50, "end": 68, "category": "diagnosis"}]}
+{"id": "synthea_validation_0091_t1", "text": "Where should I wait after passing the white door?", "entities": []}
+{"id": "synthea_validation_0092_t1", "text": "For identification, I am Diedra Erdman.", "entities": [{"start": 25, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0092_t2", "text": "I will record 2026-01-20 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0092_t4", "text": "The service completed at this encounter is listed as patient referral for dental care.", "entities": [{"start": 53, "end": 85, "category": "procedure"}]}
+{"id": "synthea_validation_0093_t1", "text": "My full name reads Gabriel Corwin.", "entities": [{"start": 19, "end": 33, "category": "patient_name"}]}
+{"id": "synthea_validation_0093_t2", "text": "The date on my birth record is 1956-05-25, with sex recorded as M.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 65, "category": "sex"}]}
+{"id": "synthea_validation_0093_t3", "text": "In this visit's assessment, the diagnosis reads streptococcal sore throat.", "entities": [{"start": 48, "end": 73, "category": "diagnosis"}]}
+{"id": "synthea_validation_0093_t4", "text": "I have been troubled by fever.", "entities": [{"start": 24, "end": 29, "category": "symptom"}]}
+{"id": "synthea_validation_0094_t2", "text": "The address to use is 1088 Orn Passage. That is in Middleton, Massachusetts, with ZIP 00000.", "entities": [{"start": 22, "end": 38, "category": "patient_address"}, {"start": 51, "end": 60, "category": "patient_city"}, {"start": 62, "end": 75, "category": "patient_state"}, {"start": 86, "end": 91, "category": "patient_zip"}]}
+{"id": "synthea_validation_0094_t3", "text": "These services were provided within NEW ENGLAND PROFESSIONAL HOME HEALTH CARE LLC.", "entities": [{"start": 36, "end": 81, "category": "facility_name"}]}
+{"id": "synthea_validation_0094_t4", "text": "According to the visit record, Screening for domestic abuse was carried out.", "entities": [{"start": 31, "end": 59, "category": "procedure"}]}
+{"id": "synthea_validation_0096_t2", "text": "I have not noticed any itching.", "entities": [{"start": 23, "end": 30, "category": "symptom"}]}
+{"id": "synthea_validation_0097_t2", "text": "My brother's medical history includes heart disease.", "entities": [{"start": 38, "end": 51, "category": "diagnosis"}]}
+{"id": "synthea_validation_0097_t3", "text": "I will record 2010-05-08 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0098_t2", "text": "My earlier medical history includes Acute bronchitis.", "entities": [{"start": 36, "end": 52, "category": "diagnosis"}]}
+{"id": "synthea_validation_0098_t3", "text": "I will record 2019-02-25 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0099_t2", "text": "I recommend booking Postoperative care for dental procedure for a later date.", "entities": [{"start": 20, "end": 59, "category": "procedure"}]}
+{"id": "synthea_validation_0099_t3", "text": "I will record 2017-06-26 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0100_t2", "text": "dizziness is present. I cannot report any muscle pain.", "entities": [{"start": 0, "end": 9, "category": "symptom"}, {"start": 42, "end": 53, "category": "symptom"}]}
+{"id": "synthea_validation_0100_t3", "text": "We have 2022-09-22 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0101_t3", "text": "The calendar date for these services is 2022-04-28.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0102_t2", "text": "The calendar date for these services is 2025-09-15.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0102_t3", "text": "For the provider who delivered this service, the NPI entry is 9999992594.", "entities": [{"start": 62, "end": 72, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0102_t4", "text": "These services were provided within BROCKTON HOSPITAL  INC..", "entities": [{"start": 36, "end": 59, "category": "facility_name"}]}
+{"id": "synthea_validation_0103_t2", "text": "I want to discuss the blurred vision I have been having.", "entities": [{"start": 22, "end": 36, "category": "symptom"}]}
+{"id": "synthea_validation_0104_t1", "text": "Where should I wait after passing the brown chair?", "entities": []}
+{"id": "synthea_validation_0105_t1", "text": "For identification, I am Granville Schumm.", "entities": [{"start": 25, "end": 41, "category": "patient_name"}]}
+{"id": "synthea_validation_0105_t3", "text": "The condition documented at this encounter is gingivitis.", "entities": [{"start": 46, "end": 56, "category": "diagnosis"}]}
+{"id": "synthea_validation_0105_t4", "text": "The service completed at this encounter is listed as medication reconciliation.", "entities": [{"start": 53, "end": 78, "category": "procedure"}]}
+{"id": "synthea_validation_0106_t2", "text": "I can confirm my date of birth: 1946-03-27; the sex entry is male.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 61, "end": 65, "category": "sex"}]}
+{"id": "synthea_validation_0106_t3", "text": "In this visit's assessment, the diagnosis reads acute bronchitis.", "entities": [{"start": 48, "end": 64, "category": "diagnosis"}]}
+{"id": "synthea_validation_0106_t4", "text": "I have been troubled by sore throat.", "entities": [{"start": 24, "end": 35, "category": "symptom"}]}
+{"id": "synthea_validation_0107_t2", "text": "For correspondence, use street 421 Bode Green Apt 9, city Fall River, state Massachusetts, postal code 02747.", "entities": [{"start": 31, "end": 51, "category": "patient_address"}, {"start": 58, "end": 68, "category": "patient_city"}, {"start": 76, "end": 89, "category": "patient_state"}, {"start": 103, "end": 108, "category": "patient_zip"}]}
+{"id": "synthea_validation_0107_t3", "text": "The name of the service facility reads DR JOHN C CORRIGAN MENTAL HEALTH CENTER.", "entities": [{"start": 39, "end": 78, "category": "facility_name"}]}
+{"id": "synthea_validation_0107_t4", "text": "The documented intervention for this visit was Examination of gingivae.", "entities": [{"start": 47, "end": 70, "category": "procedure"}]}
+{"id": "synthea_validation_0108_t2", "text": "The diagnosis may turn out to be Fracture of forearm.", "entities": [{"start": 33, "end": 52, "category": "diagnosis"}]}
+{"id": "synthea_validation_0108_t3", "text": "The calendar date for these services is 2020-10-14.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0109_t1", "text": "I introduce myself as Gabriel Corwin.", "entities": [{"start": 22, "end": 36, "category": "patient_name"}]}
+{"id": "synthea_validation_0109_t2", "text": "No abdominal pain is present.", "entities": [{"start": 3, "end": 17, "category": "symptom"}]}
+{"id": "synthea_validation_0109_t3", "text": "This encounter took place on 2024-12-06.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0110_t2", "text": "The family member with arthritis is my father.", "entities": [{"start": 23, "end": 32, "category": "diagnosis"}]}
+{"id": "synthea_validation_0110_t3", "text": "We have 2019-04-21 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0111_t1", "text": "Write Georgia Leffler in the name field.", "entities": [{"start": 6, "end": 21, "category": "patient_name"}]}
+{"id": "synthea_validation_0111_t2", "text": "My earlier medical history includes gingivitis.", "entities": [{"start": 36, "end": 46, "category": "diagnosis"}]}
+{"id": "synthea_validation_0111_t3", "text": "This encounter took place on 2020-09-12.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0112_t1", "text": "I introduce myself as Kelvin McKenzie.", "entities": [{"start": 22, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0112_t2", "text": "We intend to arrange Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test after this visit.", "entities": [{"start": 21, "end": 96, "category": "procedure"}]}
+{"id": "synthea_validation_0112_t3", "text": "We have 2019-09-12 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0113_t1", "text": "For identification, I am Carey McGlynn.", "entities": [{"start": 25, "end": 38, "category": "patient_name"}]}
+{"id": "synthea_validation_0113_t2", "text": "ear pain is present. I cannot report any vomiting.", "entities": [{"start": 0, "end": 8, "category": "symptom"}, {"start": 41, "end": 49, "category": "symptom"}]}
+{"id": "synthea_validation_0113_t3", "text": "The calendar date for these services is 2009-05-23.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0114_t1", "text": "Write Mathew Cremin in the name field.", "entities": [{"start": 6, "end": 19, "category": "patient_name"}]}
+{"id": "synthea_validation_0114_t2", "text": "My brother has arthritis. I cannot report any arthritis myself.", "entities": [{"start": 15, "end": 24, "category": "diagnosis"}, {"start": 46, "end": 55, "category": "diagnosis"}]}
+{"id": "synthea_validation_0114_t3", "text": "I will record 2019-02-18 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0115_t2", "text": "This encounter took place on 2023-07-24.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0115_t3", "text": "For the provider who delivered this service, the NPI entry is 9999977595.", "entities": [{"start": 62, "end": 72, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0115_t4", "text": "The encounter location was entered as NORTH END COMMUNITY HEALTH COMMITTEE INC.", "entities": [{"start": 38, "end": 78, "category": "facility_name"}]}
+{"id": "synthea_validation_0116_t3", "text": "The clinical record for this encounter identifies Primary dental caries.", "entities": [{"start": 50, "end": 71, "category": "diagnosis"}]}
+{"id": "synthea_validation_0117_t1", "text": "Where should I wait after passing the blue column?", "entities": []}
+{"id": "synthea_validation_0118_t1", "text": "For identification, I am Edwardo Ruecker.", "entities": [{"start": 25, "end": 40, "category": "patient_name"}]}
+{"id": "synthea_validation_0118_t2", "text": "I will record 2021-06-27 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0118_t3", "text": "In this visit's assessment, the diagnosis reads laceration of thigh.", "entities": [{"start": 48, "end": 67, "category": "diagnosis"}]}
+{"id": "synthea_validation_0118_t4", "text": "The service completed at this encounter is listed as suture open wound.", "entities": [{"start": 53, "end": 70, "category": "procedure"}]}
+{"id": "synthea_validation_0119_t2", "text": "My details show a birth date of 1974-01-22 and a sex of female.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 56, "end": 62, "category": "sex"}]}
+{"id": "synthea_validation_0119_t4", "text": "The symptom bothering me is abdominal pain.", "entities": [{"start": 28, "end": 42, "category": "symptom"}]}
+{"id": "synthea_validation_0120_t2", "text": "The address to use is 235 Raynor Parade Suite 84. That is in Westwood, Massachusetts, with ZIP 00000.", "entities": [{"start": 22, "end": 48, "category": "patient_address"}, {"start": 61, "end": 69, "category": "patient_city"}, {"start": 71, "end": 84, "category": "patient_state"}, {"start": 95, "end": 100, "category": "patient_zip"}]}
+{"id": "synthea_validation_0120_t3", "text": "The encounter location was entered as STEWARD NORWOOD HOSPITAL INC.", "entities": [{"start": 38, "end": 66, "category": "facility_name"}]}
+{"id": "synthea_validation_0120_t4", "text": "Our encounter notes show that we provided Removal of supragingival plaque and calculus from all teeth using dental instrument.", "entities": [{"start": 42, "end": 125, "category": "procedure"}]}
+{"id": "synthea_validation_0121_t2", "text": "One possibility under consideration is Gingivitis.", "entities": [{"start": 39, "end": 49, "category": "diagnosis"}]}
+{"id": "synthea_validation_0121_t3", "text": "This encounter took place on 2025-05-27.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0122_t2", "text": "I have not noticed any nasal congestion.", "entities": [{"start": 23, "end": 39, "category": "symptom"}]}
+{"id": "synthea_validation_0122_t3", "text": "I will record 2020-01-01 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0123_t2", "text": "It is my mother who has anemia.", "entities": [{"start": 24, "end": 30, "category": "diagnosis"}]}
+{"id": "synthea_validation_0124_t2", "text": "My earlier medical history includes Fracture of bone.", "entities": [{"start": 36, "end": 52, "category": "diagnosis"}]}
+{"id": "synthea_validation_0124_t3", "text": "We have 2020-10-14 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0125_t2", "text": "The next step could be Dental application of desensitizing medicament; it has not happened yet.", "entities": [{"start": 23, "end": 69, "category": "procedure"}]}
+{"id": "synthea_validation_0125_t3", "text": "The calendar date for these services is 2022-10-28.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0126_t2", "text": "I report wheezing. My answer for fever is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 38, "category": "symptom"}]}
+{"id": "synthea_validation_0126_t3", "text": "I will record 2018-04-15 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0127_t2", "text": "My brother has anemia. I cannot report any anemia myself.", "entities": [{"start": 15, "end": 21, "category": "diagnosis"}, {"start": 43, "end": 49, "category": "diagnosis"}]}
+{"id": "synthea_validation_0127_t3", "text": "I will record 2020-09-12 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0128_t2", "text": "This encounter took place on 2017-08-31.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0128_t3", "text": "The service provider's NPI was documented as 9999965491.", "entities": [{"start": 45, "end": 55, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0128_t4", "text": "These services were provided within CHELMSFORD PRIMARY CARE LLC.", "entities": [{"start": 36, "end": 63, "category": "facility_name"}]}
+{"id": "synthea_validation_0129_t2", "text": "I have been troubled by nausea.", "entities": [{"start": 24, "end": 30, "category": "symptom"}]}
+{"id": "synthea_validation_0129_t3", "text": "For this appointment, cerebrovascular accident is the recorded diagnosis.", "entities": [{"start": 22, "end": 46, "category": "diagnosis"}]}
+{"id": "synthea_validation_0130_t1", "text": "Where should I wait after passing the purple shelf?", "entities": []}
+{"id": "synthea_validation_0131_t4", "text": "The service completed at this encounter is listed as Depression screening using Patient Health Questionnaire Nine Item score.", "entities": [{"start": 53, "end": 124, "category": "procedure"}]}
+{"id": "synthea_validation_0132_t2", "text": "The date on my birth record is 1967-08-24, with sex recorded as male.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 68, "category": "sex"}]}
+{"id": "synthea_validation_0132_t4", "text": "I want to discuss the dizziness I have been having.", "entities": [{"start": 22, "end": 31, "category": "symptom"}]}
+{"id": "synthea_validation_0133_t2", "text": "I am located at 992 Homenick Meadow; locality Somerville, state Massachusetts, ZIP code 02140.", "entities": [{"start": 16, "end": 35, "category": "patient_address"}, {"start": 46, "end": 56, "category": "patient_city"}, {"start": 64, "end": 77, "category": "patient_state"}, {"start": 88, "end": 93, "category": "patient_zip"}]}
+{"id": "synthea_validation_0133_t3", "text": "The encounter location was entered as FENWAY COMMUNITY HEALTH CENTER  INC.", "entities": [{"start": 38, "end": 73, "category": "facility_name"}]}
+{"id": "synthea_validation_0133_t4", "text": "Our encounter notes show that we provided depression screening.", "entities": [{"start": 42, "end": 62, "category": "procedure"}]}
+{"id": "synthea_validation_0134_t2", "text": "The diagnosis may turn out to be Gingivitis.", "entities": [{"start": 33, "end": 43, "category": "diagnosis"}]}
+{"id": "synthea_validation_0134_t3", "text": "This encounter took place on 2020-01-29.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0135_t2", "text": "There has been no nausea.", "entities": [{"start": 18, "end": 24, "category": "symptom"}]}
+{"id": "synthea_validation_0135_t3", "text": "This encounter took place on 2024-04-02.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0136_t2", "text": "It is my mother who has migraine.", "entities": [{"start": 24, "end": 32, "category": "diagnosis"}]}
+{"id": "synthea_validation_0136_t3", "text": "I will record 2011-01-07 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0137_t2", "text": "I recall an old diagnosis of Acute viral pharyngitis.", "entities": [{"start": 29, "end": 52, "category": "diagnosis"}]}
+{"id": "synthea_validation_0137_t3", "text": "I will record 2019-12-14 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0138_t2", "text": "We intend to arrange dental surgical procedure after this visit.", "entities": [{"start": 21, "end": 46, "category": "procedure"}]}
+{"id": "synthea_validation_0139_t2", "text": "I report wheezing. My answer for chills is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 39, "category": "symptom"}]}
+{"id": "synthea_validation_0139_t3", "text": "The calendar date for these services is 2020-03-21.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0140_t2", "text": "My father's diagnosis is anemia; I have not been diagnosed with anemia.", "entities": [{"start": 25, "end": 31, "category": "diagnosis"}, {"start": 64, "end": 70, "category": "diagnosis"}]}
+{"id": "synthea_validation_0140_t3", "text": "I will record 2018-07-26 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0141_t2", "text": "The calendar date for these services is 2024-12-06.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0141_t3", "text": "The NPI listed for the rendering clinician reads 9999938795.", "entities": [{"start": 49, "end": 59, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0141_t4", "text": "Our visit record identifies the facility as URGENT CARE MEDICAL ASSOCIATES  LLC.", "entities": [{"start": 44, "end": 79, "category": "facility_name"}]}
+{"id": "synthea_validation_0143_t1", "text": "Where should I wait after passing the red shelf?", "entities": []}
+{"id": "synthea_validation_0144_t3", "text": "The condition documented at this encounter is Acute bronchitis.", "entities": [{"start": 46, "end": 62, "category": "diagnosis"}]}
+{"id": "synthea_validation_0144_t4", "text": "Our encounter notes show that we provided Measurement of respiratory function.", "entities": [{"start": 42, "end": 77, "category": "procedure"}]}
+{"id": "synthea_validation_0145_t2", "text": "For the demographics, put my birthday as 1949-03-05 and sex as female.", "entities": [{"start": 41, "end": 51, "category": "birth_date"}, {"start": 63, "end": 69, "category": "sex"}]}
+{"id": "synthea_validation_0145_t4", "text": "I want to discuss the swelling I have been having.", "entities": [{"start": 22, "end": 30, "category": "symptom"}]}
+{"id": "synthea_validation_0146_t2", "text": "I am located at 1093 Connelly Vista Apt 63; locality North Attleborough, state Massachusetts, ZIP code 00000.", "entities": [{"start": 16, "end": 42, "category": "patient_address"}, {"start": 53, "end": 71, "category": "patient_city"}, {"start": 79, "end": 92, "category": "patient_state"}, {"start": 103, "end": 108, "category": "patient_zip"}]}
+{"id": "synthea_validation_0146_t3", "text": "These services were provided within STURDY MEMORIAL HOSPITAL INC.", "entities": [{"start": 36, "end": 64, "category": "facility_name"}]}
+{"id": "synthea_validation_0148_t2", "text": "There has been no muscle pain.", "entities": [{"start": 18, "end": 29, "category": "symptom"}]}
+{"id": "synthea_validation_0148_t3", "text": "This encounter took place on 2017-09-07.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0149_t2", "text": "My sister's diagnosis is asthma.", "entities": [{"start": 25, "end": 31, "category": "diagnosis"}]}
+{"id": "synthea_validation_0149_t3", "text": "We have 2022-12-21 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0150_t2", "text": "In the past I was diagnosed with Acute bronchitis.", "entities": [{"start": 33, "end": 49, "category": "diagnosis"}]}
+{"id": "synthea_validation_0150_t3", "text": "This encounter took place on 2025-09-15.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0151_t2", "text": "Our future plan includes measurement of respiratory function.", "entities": [{"start": 25, "end": 60, "category": "procedure"}]}
+{"id": "synthea_validation_0151_t3", "text": "The calendar date for these services is 2022-04-26.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0152_t2", "text": "I report ear pain. My answer for swelling is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 41, "category": "symptom"}]}
+{"id": "synthea_validation_0152_t3", "text": "The calendar date for these services is 2011-01-07.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0153_t2", "text": "The family member with eczema is my mother. No eczema is present in me.", "entities": [{"start": 23, "end": 29, "category": "diagnosis"}, {"start": 47, "end": 53, "category": "diagnosis"}]}
+{"id": "synthea_validation_0154_t2", "text": "The calendar date for these services is 2021-08-18.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0154_t3", "text": "We identify the rendering clinician by NPI 9999952499.", "entities": [{"start": 43, "end": 53, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0154_t4", "text": "These services were provided within MIDDLESEX INTERNAL MEDICINE ASSOCIATES  INC.", "entities": [{"start": 36, "end": 79, "category": "facility_name"}]}
+{"id": "synthea_validation_0155_t2", "text": "I have been troubled by nasal congestion.", "entities": [{"start": 24, "end": 40, "category": "symptom"}]}
+{"id": "synthea_validation_0156_t1", "text": "Where should I wait after passing the white screen?", "entities": []}
+{"id": "synthea_validation_0157_t1", "text": "Write Gabriel Corwin in the name field.", "entities": [{"start": 6, "end": 20, "category": "patient_name"}]}
+{"id": "synthea_validation_0157_t2", "text": "This encounter took place on 2024-10-25.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0157_t4", "text": "The service completed at this encounter is listed as Depression screening.", "entities": [{"start": 53, "end": 73, "category": "procedure"}]}
+{"id": "synthea_validation_0158_t2", "text": "My details show a birth date of 1962-03-11 and a sex of male.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 56, "end": 60, "category": "sex"}]}
+{"id": "synthea_validation_0158_t4", "text": "I came in because of sore throat.", "entities": [{"start": 21, "end": 32, "category": "symptom"}]}
+{"id": "synthea_validation_0159_t2", "text": "My home details read 308 Lang Road Unit 29 / Westfield / Massachusetts / 01085.", "entities": [{"start": 21, "end": 42, "category": "patient_address"}, {"start": 45, "end": 54, "category": "patient_city"}, {"start": 57, "end": 70, "category": "patient_state"}, {"start": 73, "end": 78, "category": "patient_zip"}]}
+{"id": "synthea_validation_0159_t3", "text": "Our visit record identifies the facility as PRIMARY CARE MEDICINE AND PEDIATRICS  LLC.", "entities": [{"start": 44, "end": 85, "category": "facility_name"}]}
+{"id": "synthea_validation_0159_t4", "text": "The documented intervention for this visit was assessment of health and social care needs.", "entities": [{"start": 47, "end": 89, "category": "procedure"}]}
+{"id": "synthea_validation_0161_t2", "text": "I have not noticed any swelling.", "entities": [{"start": 23, "end": 31, "category": "symptom"}]}
+{"id": "synthea_validation_0162_t3", "text": "The calendar date for these services is 2025-06-09.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0163_t3", "text": "The calendar date for these services is 2017-06-19.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0164_t2", "text": "We intend to arrange dental care after this visit.", "entities": [{"start": 21, "end": 32, "category": "procedure"}]}
+{"id": "synthea_validation_0164_t3", "text": "We have 2022-10-06 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0165_t2", "text": "I report swelling. My answer for blurred vision is no.", "entities": [{"start": 9, "end": 17, "category": "symptom"}, {"start": 33, "end": 47, "category": "symptom"}]}
+{"id": "synthea_validation_0166_t2", "text": "My brother has diabetes. I cannot report any diabetes myself.", "entities": [{"start": 15, "end": 23, "category": "diagnosis"}, {"start": 45, "end": 53, "category": "diagnosis"}]}
+{"id": "synthea_validation_0166_t3", "text": "I will record 2020-01-29 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0167_t2", "text": "The calendar date for these services is 2024-01-23.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0167_t3", "text": "The NPI listed for the rendering clinician reads 9999999292.", "entities": [{"start": 49, "end": 59, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0167_t4", "text": "The name of the service facility reads NEW ENGLAND REHABILITATION SERVICES OF CENTRAL MASSACHUSETTS INC.", "entities": [{"start": 39, "end": 103, "category": "facility_name"}]}
+{"id": "synthea_validation_0168_t2", "text": "I want to discuss the shortness of breath I have been having.", "entities": [{"start": 22, "end": 41, "category": "symptom"}]}
+{"id": "synthea_validation_0168_t3", "text": "The clinical record for this encounter identifies fracture subluxation of wrist.", "entities": [{"start": 50, "end": 79, "category": "diagnosis"}]}
+{"id": "synthea_validation_0169_t1", "text": "Where should I wait after passing the green window?", "entities": []}
+{"id": "synthea_validation_0170_t1", "text": "For identification, I am Chet Olson.", "entities": [{"start": 25, "end": 35, "category": "patient_name"}]}
+{"id": "synthea_validation_0170_t2", "text": "I will record 2025-09-10 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0170_t4", "text": "According to the visit record, Depression screening was carried out.", "entities": [{"start": 31, "end": 51, "category": "procedure"}]}
+{"id": "synthea_validation_0171_t1", "text": "My full name reads Emile Boyle.", "entities": [{"start": 19, "end": 30, "category": "patient_name"}]}
+{"id": "synthea_validation_0171_t2", "text": "My details show a birth date of 1990-02-17 and a sex of M.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 56, "end": 57, "category": "sex"}]}
+{"id": "synthea_validation_0171_t4", "text": "I came in because of nasal congestion.", "entities": [{"start": 21, "end": 37, "category": "symptom"}]}
+{"id": "synthea_validation_0172_t2", "text": "For correspondence, use street 1091 Zboncak Union, city Rochester, state Massachusetts, postal code 00000.", "entities": [{"start": 31, "end": 49, "category": "patient_address"}, {"start": 56, "end": 65, "category": "patient_city"}, {"start": 73, "end": 86, "category": "patient_state"}, {"start": 100, "end": 105, "category": "patient_zip"}]}
+{"id": "synthea_validation_0172_t3", "text": "These services were provided within COMPASSIONATE HEALTH CARE GROUP LLC.", "entities": [{"start": 36, "end": 71, "category": "facility_name"}]}
+{"id": "synthea_validation_0172_t4", "text": "The service completed at this encounter is listed as Patient referral for dental care.", "entities": [{"start": 53, "end": 85, "category": "procedure"}]}
+{"id": "synthea_validation_0173_t2", "text": "We have not confirmed whether this is primary dental caries.", "entities": [{"start": 38, "end": 59, "category": "diagnosis"}]}
+{"id": "synthea_validation_0173_t3", "text": "The calendar date for these services is 2024-12-27.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0174_t2", "text": "I cannot report any muscle pain.", "entities": [{"start": 20, "end": 31, "category": "symptom"}]}
+{"id": "synthea_validation_0174_t3", "text": "We have 2026-05-10 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0175_t1", "text": "For identification, I am Georgia Leffler.", "entities": [{"start": 25, "end": 40, "category": "patient_name"}]}
+{"id": "synthea_validation_0175_t3", "text": "We have 2020-09-12 entered for this appointment.", "entities": [{"start": 8, "end": 18, "category": "service_date"}]}
+{"id": "synthea_validation_0176_t2", "text": "In the past I was diagnosed with Gingivitis.", "entities": [{"start": 33, "end": 43, "category": "diagnosis"}]}
+{"id": "synthea_validation_0176_t3", "text": "The calendar date for these services is 2017-08-31.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0177_t1", "text": "The patient speaking is Carey McGlynn.", "entities": [{"start": 24, "end": 37, "category": "patient_name"}]}
+{"id": "synthea_validation_0177_t2", "text": "We intend to arrange patient referral for dental care after this visit.", "entities": [{"start": 21, "end": 53, "category": "procedure"}]}
+{"id": "synthea_validation_0178_t2", "text": "I am troubled by muscle pain, but there has been no joint pain.", "entities": [{"start": 17, "end": 28, "category": "symptom"}, {"start": 52, "end": 62, "category": "symptom"}]}
+{"id": "synthea_validation_0179_t2", "text": "The family member with asthma is my mother. No asthma is present in me.", "entities": [{"start": 23, "end": 29, "category": "diagnosis"}, {"start": 47, "end": 53, "category": "diagnosis"}]}
+{"id": "synthea_validation_0179_t3", "text": "This encounter took place on 2017-06-19.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0180_t1", "text": "Write Julio Simonis in the name field.", "entities": [{"start": 6, "end": 19, "category": "patient_name"}]}
+{"id": "synthea_validation_0180_t3", "text": "The NPI listed for the rendering clinician reads 9999949198.", "entities": [{"start": 49, "end": 59, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0180_t4", "text": "Our visit record identifies the facility as SUNRISE HEALTHCARE LLC.", "entities": [{"start": 44, "end": 66, "category": "facility_name"}]}
+{"id": "synthea_validation_0181_t2", "text": "I came in because of headache.", "entities": [{"start": 21, "end": 29, "category": "symptom"}]}
+{"id": "synthea_validation_0181_t3", "text": "In this visit's assessment, the diagnosis reads Primary dental caries.", "entities": [{"start": 48, "end": 69, "category": "diagnosis"}]}
+{"id": "synthea_validation_0182_t1", "text": "Where should I wait after passing the black sign?", "entities": []}
+{"id": "synthea_validation_0183_t2", "text": "The calendar date for these services is 2020-03-03.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0183_t3", "text": "The condition documented at this encounter is Diabetes mellitus type 2.", "entities": [{"start": 46, "end": 70, "category": "diagnosis"}]}
+{"id": "synthea_validation_0183_t4", "text": "Our encounter notes show that we provided assessment of substance use.", "entities": [{"start": 42, "end": 69, "category": "procedure"}]}
+{"id": "synthea_validation_0184_t2", "text": "The date on my birth record is 1956-05-25, with sex recorded as male.", "entities": [{"start": 31, "end": 41, "category": "birth_date"}, {"start": 64, "end": 68, "category": "sex"}]}
+{"id": "synthea_validation_0184_t3", "text": "For this appointment, Ischemic heart disease is the recorded diagnosis.", "entities": [{"start": 22, "end": 44, "category": "diagnosis"}]}
+{"id": "synthea_validation_0184_t4", "text": "The symptom bothering me is wheezing.", "entities": [{"start": 28, "end": 36, "category": "symptom"}]}
+{"id": "synthea_validation_0185_t2", "text": "For correspondence, use street 572 Crist Lane, city Beverly, state Massachusetts, postal code 01915.", "entities": [{"start": 31, "end": 45, "category": "patient_address"}, {"start": 52, "end": 59, "category": "patient_city"}, {"start": 67, "end": 80, "category": "patient_state"}, {"start": 94, "end": 99, "category": "patient_zip"}]}
+{"id": "synthea_validation_0185_t3", "text": "These services were provided within SALEM FAMILY HEALTH CENTER.", "entities": [{"start": 36, "end": 62, "category": "facility_name"}]}
+{"id": "synthea_validation_0186_t2", "text": "The diagnosis may turn out to be Alveolitis of jaw.", "entities": [{"start": 33, "end": 50, "category": "diagnosis"}]}
+{"id": "synthea_validation_0186_t3", "text": "The calendar date for these services is 2018-08-20.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0187_t2", "text": "I have not noticed any back pain.", "entities": [{"start": 23, "end": 32, "category": "symptom"}]}
+{"id": "synthea_validation_0187_t3", "text": "This encounter took place on 2025-04-19.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0188_t3", "text": "The calendar date for these services is 2023-01-03.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0189_t2", "text": "My earlier medical history includes Gingivitis.", "entities": [{"start": 36, "end": 46, "category": "diagnosis"}]}
+{"id": "synthea_validation_0190_t2", "text": "We intend to arrange assessment of anxiety after this visit.", "entities": [{"start": 21, "end": 42, "category": "procedure"}]}
+{"id": "synthea_validation_0190_t3", "text": "I will record 2019-04-21 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0191_t2", "text": "blurred vision is present. I cannot report any loss of appetite.", "entities": [{"start": 0, "end": 14, "category": "symptom"}, {"start": 47, "end": 63, "category": "symptom"}]}
+{"id": "synthea_validation_0191_t3", "text": "This encounter took place on 2021-09-18.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}
+{"id": "synthea_validation_0192_t3", "text": "I will record 2019-09-12 as the day of this visit.", "entities": [{"start": 14, "end": 24, "category": "service_date"}]}
+{"id": "synthea_validation_0193_t3", "text": "The service provider's NPI was documented as 9999979997.", "entities": [{"start": 45, "end": 55, "category": "rendering_npi"}]}
+{"id": "synthea_validation_0193_t4", "text": "The name of the service facility reads CARING HEALTH CENTER  INC.", "entities": [{"start": 39, "end": 64, "category": "facility_name"}]}
+{"id": "synthea_validation_0194_t2", "text": "I have been troubled by chills.", "entities": [{"start": 24, "end": 30, "category": "symptom"}]}
+{"id": "synthea_validation_0195_t1", "text": "Where should I wait after passing the white column?", "entities": []}
+{"id": "synthea_validation_0196_t1", "text": "My full name reads Julio Simonis.", "entities": [{"start": 19, "end": 32, "category": "patient_name"}]}
+{"id": "synthea_validation_0196_t2", "text": "The calendar date for these services is 2023-10-12.", "entities": [{"start": 40, "end": 50, "category": "service_date"}]}
+{"id": "synthea_validation_0196_t3", "text": "In this visit's assessment, the diagnosis reads primary dental caries.", "entities": [{"start": 48, "end": 69, "category": "diagnosis"}]}
+{"id": "synthea_validation_0196_t4", "text": "The documented intervention for this visit was Removal of subgingival plaque and calculus from all teeth using dental instrument.", "entities": [{"start": 47, "end": 128, "category": "procedure"}]}
+{"id": "synthea_validation_0197_t1", "text": "My full name reads Yuette Prosacco.", "entities": [{"start": 19, "end": 34, "category": "patient_name"}]}
+{"id": "synthea_validation_0197_t2", "text": "I can confirm my date of birth: 1994-09-21; the sex entry is female.", "entities": [{"start": 32, "end": 42, "category": "birth_date"}, {"start": 61, "end": 67, "category": "sex"}]}
+{"id": "synthea_validation_0197_t3", "text": "The clinical record for this encounter identifies acute bronchitis.", "entities": [{"start": 50, "end": 66, "category": "diagnosis"}]}
+{"id": "synthea_validation_0198_t2", "text": "I am located at 767 Wiza Grove Apt 64; locality Raynham Center, state Massachusetts, ZIP code 02768.", "entities": [{"start": 16, "end": 37, "category": "patient_address"}, {"start": 48, "end": 62, "category": "patient_city"}, {"start": 70, "end": 83, "category": "patient_state"}, {"start": 94, "end": 99, "category": "patient_zip"}]}
+{"id": "synthea_validation_0198_t4", "text": "The service completed at this encounter is listed as gingivectomy or gingivoplasty  per tooth.", "entities": [{"start": 53, "end": 93, "category": "procedure"}]}
+{"id": "synthea_validation_0199_t2", "text": "One possibility under consideration is polyp of colon.", "entities": [{"start": 39, "end": 53, "category": "diagnosis"}]}
+{"id": "synthea_validation_0200_t2", "text": "I cannot report any itching.", "entities": [{"start": 20, "end": 27, "category": "symptom"}]}
+{"id": "synthea_validation_0200_t3", "text": "This encounter took place on 2011-01-07.", "entities": [{"start": 29, "end": 39, "category": "service_date"}]}

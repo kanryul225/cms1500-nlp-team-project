@@ -69,7 +69,8 @@ def _finding_issues(item: Finding, sources: dict[str, str], counts: Counter) -> 
             text = sources.get(ev.turn_id, "")
             if (type(ev.start) is not int or type(ev.end) is not int or
                 not 0 <= ev.start < ev.end <= len(text) or
-                text[ev.start:ev.end].casefold() != item.value.casefold()):
+                text[ev.start:ev.end].casefold() != item.value.casefold() or
+                not any(m.start() <= ev.start and ev.end <= m.end() for m in re.finditer(re.escape(ev.quote), text))):
                 issues.append(Issue(item.id, "unsupported", "Entity offsets must identify the extracted value in the original turn."))
     if (
         item.assertion not in _VALID_ASSERTION
@@ -98,8 +99,8 @@ def _value_supported(item: Finding, sources: dict[str, str]) -> bool:
         return False
     if re.search(rf"\b{re.escape(value_norm)}\b", haystack):
         return True
-    tokens = _content_tokens(item.value)
-    return bool(tokens) and all(re.search(rf"\b{re.escape(tok)}\b", haystack) for tok in tokens)
+    return False
+
 
 
 def _conflicting_assertions(findings: list[Finding], blocked: set[str]) -> list[Issue]:
@@ -111,10 +112,11 @@ def _conflicting_assertions(findings: list[Finding], blocked: set[str]) -> list[
 
     issues: list[Issue] = []
     for members in grouped.values():
-        if len({item.assertion for item in members if item.assertion}) > 1:
+        # A question or uncertain differential is not a contradictory claim.
+        if {'affirmed', 'negated'} <= {item.assertion for item in members}:
             issues.extend(
                 Issue(item.id, "conflict", "Conflicting assertions for the same mention require review.")
-                for item in members
+                for item in members if item.assertion in {'affirmed', 'negated'}
             )
     return issues
 

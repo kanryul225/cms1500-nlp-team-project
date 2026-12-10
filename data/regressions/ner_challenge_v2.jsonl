@@ -1,0 +1,38 @@
+{"id": "challenge_v2_000", "text": "Please put Juliet Mercer on my patient record.", "entities": [{"start": 11, "end": 24, "category": "patient_name"}]}
+{"id": "challenge_v2_001", "text": "The patient is Nora O'Keefe, not the subscriber on the insurance card.", "entities": [{"start": 15, "end": 27, "category": "patient_name"}]}
+{"id": "challenge_v2_002", "text": "For this chart, my legal name reads Thomas Reed-Walsh.", "entities": [{"start": 36, "end": 53, "category": "patient_name"}]}
+{"id": "challenge_v2_003", "text": "My telephone can be reached at +1 (480) 555-0341.", "entities": []}
+{"id": "challenge_v2_004", "text": "When you call, use 203.555.0179 rather than 203.555.0102.", "entities": []}
+{"id": "challenge_v2_005", "text": "The subscriber identifier is BFX830012; renewal costs $72.50.", "entities": []}
+{"id": "challenge_v2_006", "text": "Our policy expires on 2031-10-15. That is an insurance deadline.", "entities": []}
+{"id": "challenge_v2_007", "text": "Invoice 57382 shows a balance of $608.25, payable in three installments.", "entities": []}
+{"id": "challenge_v2_008", "text": "My PIN is 04217, and the invoice amount is $42.17.", "entities": []}
+{"id": "challenge_v2_009", "text": "You have my birthday wrong; I was born July 9, 1983.", "entities": [{"start": 39, "end": 51, "category": "birth_date"}]}
+{"id": "challenge_v2_010", "text": "My date of birth is 9 July 1983; contact 480-555-0341 if needed.", "entities": [{"start": 20, "end": 31, "category": "birth_date"}]}
+{"id": "challenge_v2_011", "text": "DOB 1983-07-09. I am female.", "entities": [{"start": 4, "end": 14, "category": "birth_date"}, {"start": 21, "end": 27, "category": "sex"}]}
+{"id": "challenge_v2_012", "text": "The birth date should be 07/09/1983, and the insurance identifier is KLP-739105.", "entities": [{"start": 25, "end": 35, "category": "birth_date"}]}
+{"id": "challenge_v2_013", "text": "I was born on July 9th, 1983; the last digits of my telephone are 1983.", "entities": [{"start": 14, "end": 28, "category": "birth_date"}]}
+{"id": "challenge_v2_014", "text": "My home address for this chart is 73 Harbor Drive, Unit 6C, New Haven, CT 06511.", "entities": [{"start": 34, "end": 58, "category": "patient_address"}, {"start": 60, "end": 69, "category": "patient_city"}, {"start": 71, "end": 73, "category": "patient_state"}, {"start": 74, "end": 79, "category": "patient_zip"}]}
+{"id": "challenge_v2_015", "text": "The address I provided is 21 Linden Terrace, Tacoma, Washington, postal code 98402.", "entities": [{"start": 26, "end": 43, "category": "patient_address"}, {"start": 45, "end": 51, "category": "patient_city"}, {"start": 53, "end": 63, "category": "patient_state"}, {"start": 77, "end": 82, "category": "patient_zip"}]}
+{"id": "challenge_v2_016", "text": "For the street enter 7B Beacon Place. The city is Brooklyn, the state is New York, and the ZIP is 11201.", "entities": [{"start": 21, "end": 36, "category": "patient_address"}, {"start": 50, "end": 58, "category": "patient_city"}, {"start": 73, "end": 81, "category": "patient_state"}, {"start": 98, "end": 103, "category": "patient_zip"}]}
+{"id": "challenge_v2_017", "text": "This encounter happened on October 3, 2026; I was born February 12, 1974.", "entities": [{"start": 27, "end": 42, "category": "service_date"}, {"start": 55, "end": 72, "category": "birth_date"}]}
+{"id": "challenge_v2_018", "text": "The appointment date for these services is 2026-10-03. It was not an insurance renewal.", "entities": [{"start": 43, "end": 53, "category": "service_date"}]}
+{"id": "challenge_v2_019", "text": "I have persistent cough, but no fever and no nausea.", "entities": [{"start": 7, "end": 23, "category": "symptom"}, {"start": 32, "end": 37, "category": "symptom"}, {"start": 45, "end": 51, "category": "symptom"}]}
+{"id": "challenge_v2_020", "text": "There is knee swelling on my right side. My left side has no pain.", "entities": [{"start": 9, "end": 22, "category": "symptom"}, {"start": 61, "end": 65, "category": "symptom"}]}
+{"id": "challenge_v2_021", "text": "What bothers me most is shortness of breath; the dizziness has already stopped.", "entities": [{"start": 24, "end": 43, "category": "symptom"}, {"start": 49, "end": 58, "category": "symptom"}]}
+{"id": "challenge_v2_022", "text": "I underwent appendectomy when I was younger.", "entities": [{"start": 12, "end": 24, "category": "procedure"}]}
+{"id": "challenge_v2_023", "text": "No colonoscopy has been done, but one might be arranged later.", "entities": [{"start": 3, "end": 14, "category": "procedure"}]}
+{"id": "challenge_v2_024", "text": "We completed an ultrasound; an MRI is only being considered.", "entities": [{"start": 16, "end": 26, "category": "procedure"}, {"start": 31, "end": 34, "category": "procedure"}]}
+{"id": "challenge_v2_025", "text": "They treated the injury with arthroscopic meniscus repair.", "entities": [{"start": 29, "end": 57, "category": "procedure"}]}
+{"id": "challenge_v2_026", "text": "My father underwent splenectomy; I have not had that operation.", "entities": [{"start": 20, "end": 31, "category": "procedure"}]}
+{"id": "challenge_v2_027", "text": "The last confirmed diagnosis in my record is hypothyroidism.", "entities": [{"start": 45, "end": 59, "category": "diagnosis"}]}
+{"id": "challenge_v2_028", "text": "My mother has rheumatoid arthritis; my father has diabetes. Neither diagnosis has been confirmed for me.", "entities": [{"start": 14, "end": 34, "category": "diagnosis"}, {"start": 50, "end": 58, "category": "diagnosis"}]}
+{"id": "challenge_v2_029", "text": "The clinician is considering pneumonia, though it has not been established.", "entities": [{"start": 29, "end": 38, "category": "diagnosis"}]}
+{"id": "challenge_v2_030", "text": "My appointment was held at Saint Luke's Orthopedic Center.", "entities": [{"start": 27, "end": 57, "category": "facility_name"}]}
+{"id": "challenge_v2_031", "text": "I attend Willow Creek Rheumatology, while my insurance carrier is Example Benefits.", "entities": [{"start": 9, "end": 34, "category": "facility_name"}]}
+{"id": "challenge_v2_032", "text": "This visit took place at Summit Family Clinic; 206-555-0130 is their telephone.", "entities": [{"start": 25, "end": 45, "category": "facility_name"}]}
+{"id": "challenge_v2_033", "text": "I work in radiology administration; this call is about insurance payments.", "entities": []}
+{"id": "challenge_v2_034", "text": "No treatment was discussed. The care coordinator called about the outstanding $45 balance.", "entities": []}
+{"id": "challenge_v2_035", "text": "For the rendering clinician, the recorded NPI is 1234567890. The patient contact is 480-555-0341.", "entities": [{"start": 49, "end": 59, "category": "rendering_npi"}]}
+{"id": "challenge_v2_036", "text": "There is a billing code 99213 on the estimate, but no documented service is described here.", "entities": []}
+{"id": "challenge_v2_037", "text": "My name is Wendy Prescott. I was born September 2, 1971. The contact is 203-555-0181. My address is 91 Juniper Court, Apt 2A, Hartford, Connecticut 06103.", "entities": [{"start": 11, "end": 25, "category": "patient_name"}, {"start": 38, "end": 55, "category": "birth_date"}, {"start": 100, "end": 124, "category": "patient_address"}, {"start": 126, "end": 134, "category": "patient_city"}, {"start": 136, "end": 147, "category": "patient_state"}, {"start": 148, "end": 153, "category": "patient_zip"}]}
