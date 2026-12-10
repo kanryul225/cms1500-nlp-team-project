@@ -49,7 +49,16 @@ checkpoints/context/
 
 Retain the weights, model configuration, tokenizer files, and context training summary when transferring checkpoints. The original `models/bert-synthea/` checkpoint is additionally required to reproduce the old/new comparison.
 
-**Download availability:** trained checkpoint packages have not yet been published. Weights are excluded from Git; the commands below provide a training route. A fresh clone cannot run learned inference until checkpoints are installed or trained. Pretrained BERT and DistilBERT downloads alone do not replace the fine-tuned models.
+**[Download all trained checkpoints from Google Drive](https://drive.google.com/file/d/1-nWvVmwwZA6KLwNXPGF6CHvxaqLIWsL3/view?usp=sharing)** — `cms1500-models.zip`, approximately 1.45 GiB.
+
+The archive includes the current BERT extractor, the original BERT extractor for comparison, and all three DistilBERT context classifiers.
+
+1. Download and extract `cms1500-models.zip`.
+2. Open the extracted `cms1500-models` folder.
+3. Copy its `models` and `checkpoints` folders into the project root, alongside `app.py`. Merge existing folders if prompted; do not place the outer `cms1500-models` folder inside `models`.
+4. Keep all tokenizer, configuration, weight, and metadata files together. The included `README.txt` provides installation instructions, and `SHA256SUMS.json` records checkpoint checksums.
+
+After copying, the paths should match the structure above, with the additional original checkpoint at `models/bert-synthea/`. No further training is required to run the supplied models. Weights are distributed through Drive rather than Git; the training commands below are provided for reproduction.
 
 Paths and backend settings can be overridden using the environment variables in [.env.example](.env.example). This file documents the settings; `.env` files are not loaded automatically. The web application defaults to `bert-robust-v2` and requires learned context checkpoints.
 
