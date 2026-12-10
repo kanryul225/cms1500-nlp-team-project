@@ -31,7 +31,7 @@ _NEGATION_RE = re.compile(
 )
 _UNCERTAIN_RE = re.compile(
     r"(?i)\b("
-    r"suspect|suspected|suspicion|possible|possibly|may|might|maybe|"
+    r"suspect|suspected|suspicion|possible|possibly|may(?!\s+\d)|might|maybe|"
     r"could|likely|probable|probably|not sure|unsure|unclear|concern for|"
     r"rule out|differential|appears|seem|seems"
     r")\b"
@@ -39,7 +39,7 @@ _UNCERTAIN_RE = re.compile(
 _PLANNED_RE = re.compile(
     r"(?i)\b("
     r"will|going to|plan(?:ned|ning)?|schedule(?:d)?|next week|"
-    r"next month|tomorrow|follow[- ]up|order(?:ing)?|recommend|"
+    r"next month|tomorrow|follow[- ]up|order(?:ing)?(?!\s+(?:provider|physician|doctor|npi))|recommend|"
     r"may do|should get|under consideration"
     r")\b"
 )
@@ -180,8 +180,40 @@ def _assert_label(text: str) -> str:
     return "affirmed"
 
 
+def score_assertion(quote: str, *, category: str, value: str, speaker: str = "patient") -> str:
+    """Score a candidate clause with the assertion head, or rules if it is unavailable."""
+    quote = (quote or "").strip()
+    if not quote:
+        return "uncertain"
+    backend = os.environ.get(BACKEND_ENV, "auto").strip().lower() or "auto"
+    if backend not in {"auto", "distilbert", "rules"}:
+        backend = "auto"
+    if backend != "rules":
+        try:
+            return _score_assertion_distilbert(quote, category, value, speaker)
+        except (FileNotFoundError, ImportError):
+            if backend == "distilbert":
+                raise
+    return _assert_label(quote)
+
+
+def _score_assertion_distilbert(quote: str, category: str, value: str, speaker: str) -> str:
+    if not distilbert_checkpoints_available():
+        raise _missing_checkpoints()
+    bundle, device = _load_distilbert_bundle(str(_checkpoint_dir()))
+    from .distilbert import predict_label_ids
+    model, tokenizer, labels = bundle["assertion"]
+    text = format_context_text(
+        category=category, value=value, speaker=speaker or "unknown", quote=quote, turn=quote)
+    index = predict_label_ids(model, tokenizer, [text], device)[0]
+    return _safe_label(labels, index, "uncertain")
+
+
+_PLAN_NOUN_CATEGORIES = frozenset({"insurance_type", "plan_name", "other_plan_name", "family_plan"})
+
+
 def _timing_label(category: str, text: str, speaker: str) -> str:
-    planned = bool(_PLANNED_RE.search(text))
+    planned = category not in _PLAN_NOUN_CATEGORIES and bool(_PLANNED_RE.search(text))
     historical = bool(_HISTORICAL_RE.search(text))
     if re.search(r"\b(?:had|underwent|received|visited|was|were)\b", text, re.I) and re.search(r"\bin\s+(?:19|20)[0-9]{2}\b", text, re.I):
         historical = True

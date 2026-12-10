@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 import pymupdf
 from streamlit.testing.v1 import AppTest
+from claim_app.demos import DEMOS
 from claim_app.mapping import map_to_form
 from claim_app.pdf_export import export_pdf
 from claim_app.schema import Evidence, Finding, PipelineResult, Turn, Issue
@@ -27,7 +28,8 @@ class AppInteractionTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
 
     def create(self):
-        self.click('Try an example');self.click('Fill in my form')
+        self.app.radio[0].set_value(DEMOS[0]['title']).run()
+        self.click('Fill in my form')
 
     def test_generate_is_available_before_textarea_blur(self):
         button=next(b for b in self.app.button if b.label=='Fill in my form')
@@ -52,6 +54,22 @@ class AppInteractionTests(unittest.TestCase):
         self.assertTrue(any('Enter a conversation' in warning.value for warning in self.app.warning))
         self.assertNotIn('result',self.app.session_state)
 
+    def test_selecting_a_demo_pastes_the_example(self):
+        self.assertFalse(any(b.label == 'Try an example' for b in self.app.button))
+        self.app.radio[0].set_value(DEMOS[1]['title']).run()
+        self.assertEqual(self.app.text_area[0].value, DEMOS[1]['text'])
+        self.assertIn('88 Pine Avenue', self.app.text_area[0].value)
+        self.assertIn('Insured address is 88 Pine Avenue', self.app.text_area[0].value)
+        self.app.radio[0].set_value(DEMOS[2]['title']).run()
+        self.assertEqual(self.app.text_area[0].value, DEMOS[2]['text'])
+        self.assertIn('unable to work from November 28, 2026', self.app.text_area[0].value)
+        self.app.radio[0].set_value(DEMOS[3]['title']).run()
+        self.assertEqual(self.app.text_area[0].value, DEMOS[3]['text'])
+        self.assertIn('car accident in Rhode Island', self.app.text_area[0].value)
+        self.assertIn('North Valley Urgent Care', self.app.text_area[0].value)
+        self.app.radio[0].set_value(DEMOS[0]['title']).run()
+        self.assertEqual(self.app.text_area[0].value, DEMOS[0]['text'])
+
     def test_edit_normalization_warning_refresh_and_persistence(self):
         self.create()
         next(t for t in self.app.text_input if t.label=='Date of birth').set_value('August 24, 1990')
@@ -61,7 +79,7 @@ class AppInteractionTests(unittest.TestCase):
         self.assertFalse(result.issues)
         self.assertFalse(any('Old date issue' in w.value for w in self.app.warning))
         with pymupdf.open(stream=export_pdf(result.fields),filetype='pdf') as doc:
-            self.assertIn('08 24 1990',doc[0].get_text())
+            self.assertIn('08 24 1990',' '.join(doc[0].get_text().split()))
         self.click('Diagnoses')
         self.click('Patient information')
         self.assertEqual(next(t.value for t in self.app.text_input if t.label=='Date of birth'),'1990-08-24')
@@ -152,6 +170,23 @@ class AppInteractionTests(unittest.TestCase):
                     self.assertEqual(saved.format_func(saved.value), option)
                 checked.add((section, label))
         self.assertEqual(len(checked), 11)
+
+    def test_add_all_suggestions_applies_confirmed_entries(self):
+        fact=Finding('f1','patient_name','Alex Sample',[Evidence('t1','My name is Alex Sample.',11,22)],'affirmed','current','patient')
+        fields,_=map_to_form([fact],set())
+        fixture=PipelineResult(
+            [Turn('t1','Patient','I am the insured. This is not work related.')],
+            [fact],[],fields,[],'model')
+        self.app.radio[0].set_value(DEMOS[0]['title']).run()
+        with patch('claim_app.pipeline.run_pipeline',return_value=deepcopy(fixture)):
+            self.click('Fill in my form')
+        self.assertEqual(next(f.value for f in self.app.session_state['result'].fields if f.key=='insured_name'),'')
+        next(b for b in self.app.button if b.label=='Add all suggestions').click().run()
+        self.assertFalse(self.app.exception)
+        result=self.app.session_state['result']
+        self.assertEqual(next(f.value for f in result.fields if f.key=='insured_name'),'Alex Sample')
+        self.assertEqual(next(f.status for f in result.fields if f.key=='insured_name'),'user_entered')
+        self.assertEqual(next(f.value for f in result.fields if f.key=='employment_related'),'No')
 
     def test_changed_text_and_failed_run_hide_old_downloads(self):
         self.create()

@@ -63,6 +63,40 @@ class ContextResolutionTests(unittest.TestCase):
         self.assertEqual(assessed["f1"].subject, "patient")
         self.assertEqual(assessed["f2"].subject, "other")
 
+    def test_month_may_is_not_an_uncertain_cue(self):
+        text = "My birth date is May 22, 1952."
+        findings = [
+            Finding("f1", "birth_date", "May 22, 1952",
+                    [Evidence("t1", text, text.index("May 22, 1952"), text.index("May 22, 1952") + len("May 22, 1952"))]),
+        ]
+        assessed = resolve_context([Turn("t1", "patient", text)], findings)
+        self.assertEqual(assessed[0].assertion, "affirmed")
+        maybe = resolve_context(
+            [Turn("t1", "doctor", "We may perform a chest X-ray next week.")],
+            [Finding("f1", "procedure", "chest X-ray",
+                     [Evidence("t1", "We may perform a chest X-ray next week.")])],
+        )
+        self.assertEqual(maybe[0].assertion, "uncertain")
+
+    def test_ordering_provider_is_not_planned(self):
+        text = "The ordering provider is Dr. Tomas Rivera. Ordering provider NPI is 1472583690."
+        findings = [
+            Finding("f1", "referring_provider_name", "Dr. Tomas Rivera",
+                    [Evidence("t1", text, text.index("Dr. Tomas Rivera"),
+                              text.index("Dr. Tomas Rivera") + len("Dr. Tomas Rivera"))]),
+            Finding("f2", "referring_provider_npi", "1472583690",
+                    [Evidence("t1", text, text.index("1472583690"), text.index("1472583690") + 10)]),
+        ]
+        assessed = {item.id: item for item in resolve_context([Turn("t1", "doctor", text)], findings)}
+        self.assertEqual(assessed["f1"].timing, "current")
+        self.assertEqual(assessed["f2"].timing, "current")
+        ordered = resolve_context(
+            [Turn("t1", "doctor", "We are ordering a chest X-ray.")],
+            [Finding("f1", "procedure", "chest X-ray",
+                     [Evidence("t1", "We are ordering a chest X-ray.")])],
+        )
+        self.assertEqual(ordered[0].timing, "planned")
+
     def test_empty_findings(self):
         self.assertEqual(resolve_context([Turn("t1", "patient", "Hello.")], []), [])
 

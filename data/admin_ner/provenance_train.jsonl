@@ -1,0 +1,666 @@
+{"id": "admin_train_00000", "template_ids": ["train:insurer:0", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00001", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00002", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00003", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00004", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00005", "template_ids": ["train:phones:0", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00006", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00007", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00008", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00009", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00010", "template_ids": ["train:insurer:0", "train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00011", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00012", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00013", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00014", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00015", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00016", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00017", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00018", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00019", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00020", "template_ids": ["train:insurer:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00021", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00022", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00023", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00024", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00025", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00026", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00027", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00028", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00029", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00030", "template_ids": ["train:insurer:0", "train:phones:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00031", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00032", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00033", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00034", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00035", "template_ids": ["train:phones:1", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00036", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00037", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00038", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00039", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00040", "template_ids": ["train:insurer:1", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00041", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00042", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00043", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00044", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00045", "template_ids": ["train:phones:0", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00046", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00047", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00048", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00049", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00050", "template_ids": ["train:insurer:0", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00051", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00052", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00053", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00054", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00055", "template_ids": ["train:phones:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00056", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00057", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00058", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00060", "template_ids": ["train:insurer:1", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00061", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00062", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00063", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00064", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00065", "template_ids": ["train:phones:0", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00066", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00067", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00068", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00069", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00070", "template_ids": ["train:insurer:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00071", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00072", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00073", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00074", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00075", "template_ids": ["train:phones:0", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00076", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00077", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00078", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00079", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00080", "template_ids": ["train:insurer:1", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00081", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00082", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00083", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00084", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00085", "template_ids": ["train:phones:0", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00086", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00087", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00088", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00089", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00090", "template_ids": ["train:insurer:1", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00091", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00092", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00093", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00094", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00095", "template_ids": ["train:phones:1", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00096", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00097", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00098", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00099", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00100", "template_ids": ["train:insurer:0", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00101", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00102", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00103", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00104", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00105", "template_ids": ["train:phones:1", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00106", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00107", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00108", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00109", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00110", "template_ids": ["train:insurer:0", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00111", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00112", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00113", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00114", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00115", "template_ids": ["train:phones:1", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00116", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00117", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00118", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00120", "template_ids": ["train:insurer:0", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00121", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00122", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00123", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00124", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00125", "template_ids": ["train:phones:0", "train:insurer:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00126", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00127", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00128", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00130", "template_ids": ["train:insurer:1", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00131", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00132", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00133", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00134", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00135", "template_ids": ["train:phones:1", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00136", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00137", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00138", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00140", "template_ids": ["train:insurer:1", "train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00141", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00142", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00143", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00144", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00145", "template_ids": ["train:phones:1", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00146", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00147", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00148", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00149", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00150", "template_ids": ["train:insurer:1", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00151", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00152", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00153", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00154", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00155", "template_ids": ["train:phones:0", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00156", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00157", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00158", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00159", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00160", "template_ids": ["train:insurer:0", "train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00161", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00162", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00163", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00164", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00165", "template_ids": ["train:phones:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00166", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00167", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00168", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00169", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00170", "template_ids": ["train:insurer:1", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00171", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00172", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00173", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00174", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00175", "template_ids": ["train:phones:1", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00176", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00177", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00178", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00180", "template_ids": ["train:insurer:0", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00181", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00182", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00183", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00184", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00185", "template_ids": ["train:phones:0", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00186", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00187", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00188", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00190", "template_ids": ["train:insurer:1", "train:phones:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00191", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00192", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00193", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00194", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00195", "template_ids": ["train:phones:1", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00196", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00197", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00198", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00200", "template_ids": ["train:insurer:0", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00201", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00202", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00203", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00204", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00205", "template_ids": ["train:phones:1", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00206", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00207", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00208", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00210", "template_ids": ["train:insurer:1", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00211", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00212", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00213", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00214", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00215", "template_ids": ["train:phones:1", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00216", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00217", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00218", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00220", "template_ids": ["train:insurer:1", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00221", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00222", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00223", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00224", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00225", "template_ids": ["train:phones:1", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00226", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00227", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00228", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00229", "template_ids": ["train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00230", "template_ids": ["train:insurer:0", "train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00231", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00232", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00233", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00234", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00235", "template_ids": ["train:phones:1", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00236", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00237", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00238", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00239", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00240", "template_ids": ["train:insurer:1", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00241", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00242", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00243", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00244", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00245", "template_ids": ["train:phones:1", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00246", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00247", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00248", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00250", "template_ids": ["train:insurer:1", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00251", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00252", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00253", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00254", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00255", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00256", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00257", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00258", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00259", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00260", "template_ids": ["train:insurer:0", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00261", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00262", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00263", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00264", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00265", "template_ids": ["train:phones:0", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00266", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00267", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00268", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00270", "template_ids": ["train:insurer:0", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00271", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00272", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00273", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00274", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00275", "template_ids": ["train:phones:0", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00276", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00277", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00278", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00280", "template_ids": ["train:insurer:1", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00281", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00282", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00283", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00284", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00285", "template_ids": ["train:phones:1", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00286", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00287", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00288", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00290", "template_ids": ["train:insurer:1", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00291", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00292", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00293", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00294", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00295", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00296", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00297", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00298", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00300", "template_ids": ["train:insurer:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00301", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00302", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00303", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00304", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00305", "template_ids": ["train:phones:0", "train:insurer:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00306", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00307", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00308", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00310", "template_ids": ["train:insurer:0", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00311", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00312", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00313", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00314", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00315", "template_ids": ["train:phones:0", "train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00316", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00317", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00318", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00320", "template_ids": ["train:insurer:0", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00321", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00322", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00323", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00324", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00325", "template_ids": ["train:phones:1", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00326", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00327", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00328", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00330", "template_ids": ["train:insurer:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00331", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00332", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00333", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00334", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00335", "template_ids": ["train:phones:1", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00336", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00337", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00338", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00340", "template_ids": ["train:insurer:1", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00341", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00342", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00343", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00344", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00345", "template_ids": ["train:phones:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00346", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00347", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00348", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00350", "template_ids": ["train:insurer:1", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00351", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00352", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00353", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00354", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00355", "template_ids": ["train:phones:1", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00356", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00357", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00358", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00359", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00360", "template_ids": ["train:insurer:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00361", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00362", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00363", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00364", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00365", "template_ids": ["train:phones:0", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00366", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00367", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00368", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00370", "template_ids": ["train:insurer:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00371", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00372", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00373", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00374", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00375", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00376", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00377", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00378", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00380", "template_ids": ["train:insurer:1", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00381", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00382", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00383", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00384", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00385", "template_ids": ["train:phones:1", "train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00386", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00387", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00388", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00389", "template_ids": ["train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00390", "template_ids": ["train:insurer:0", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00391", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00392", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00393", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00394", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00395", "template_ids": ["train:phones:0", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00396", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00397", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00398", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00400", "template_ids": ["train:insurer:1", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00401", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00402", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00403", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00404", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00405", "template_ids": ["train:phones:0", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00406", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00407", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00408", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00410", "template_ids": ["train:insurer:1", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00411", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00412", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00413", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00414", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00415", "template_ids": ["train:phones:1", "train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00416", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00417", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00418", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00420", "template_ids": ["train:insurer:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00421", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00422", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00423", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00424", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00425", "template_ids": ["train:phones:0", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00426", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00427", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00428", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00430", "template_ids": ["train:insurer:1", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00431", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00432", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00433", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00434", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00435", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00436", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00437", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00438", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00440", "template_ids": ["train:insurer:0", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00441", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00442", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00443", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00444", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00445", "template_ids": ["train:phones:0", "train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00446", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00447", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00448", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00450", "template_ids": ["train:insurer:1", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00451", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00452", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00453", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00454", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00455", "template_ids": ["train:phones:1", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00456", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00457", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00458", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00460", "template_ids": ["train:insurer:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00461", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00462", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00463", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00464", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00465", "template_ids": ["train:phones:1", "train:insurer:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00466", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00467", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00468", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00470", "template_ids": ["train:insurer:0", "train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00471", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00472", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00473", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00474", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00475", "template_ids": ["train:phones:1", "train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00476", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00477", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00478", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00480", "template_ids": ["train:insurer:1", "train:phones:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00481", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00482", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00483", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00484", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00485", "template_ids": ["train:phones:0", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00486", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00487", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00488", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00490", "template_ids": ["train:insurer:0", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00491", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00492", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00493", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00494", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00495", "template_ids": ["train:phones:0", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00496", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00497", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00498", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00500", "template_ids": ["train:insurer:1", "train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00501", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00502", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00503", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00504", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00505", "template_ids": ["train:phones:1", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00506", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00507", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00508", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00510", "template_ids": ["train:insurer:1", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00511", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00512", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00513", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00514", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00515", "template_ids": ["train:phones:1", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00516", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00517", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00518", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00520", "template_ids": ["train:insurer:0", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00521", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00522", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00523", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00524", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00525", "template_ids": ["train:phones:0", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00526", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00527", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00528", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00530", "template_ids": ["train:insurer:1", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00531", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00532", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00533", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00534", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00535", "template_ids": ["train:phones:1", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00536", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00537", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00538", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00540", "template_ids": ["train:insurer:0", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00541", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00542", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00543", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00544", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00545", "template_ids": ["train:phones:0", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00546", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00547", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00548", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00550", "template_ids": ["train:insurer:0", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00551", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00552", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00553", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00554", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00555", "template_ids": ["train:phones:0", "train:insurer:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00556", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00557", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00558", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00560", "template_ids": ["train:insurer:1", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00561", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00562", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00563", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00564", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00565", "template_ids": ["train:phones:1", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00566", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00567", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00568", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00570", "template_ids": ["train:insurer:0", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00571", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00572", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00573", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00574", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00575", "template_ids": ["train:phones:1", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00576", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00577", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00578", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00580", "template_ids": ["train:insurer:0", "train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00581", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00582", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00583", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00584", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00585", "template_ids": ["train:phones:1", "train:codes:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00586", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00587", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00588", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00590", "template_ids": ["train:insurer:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00591", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00592", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00593", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00594", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00595", "template_ids": ["train:phones:0", "train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00596", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00597", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00598", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00600", "template_ids": ["train:insurer:0", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00601", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00602", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00603", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00604", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00605", "template_ids": ["train:phones:1", "train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00606", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00607", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00608", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00610", "template_ids": ["train:insurer:1", "train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00611", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00612", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00613", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00614", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00615", "template_ids": ["train:phones:1", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00616", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00617", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00618", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00620", "template_ids": ["train:insurer:1", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00621", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00622", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00623", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00624", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00625", "template_ids": ["train:phones:1", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00626", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00627", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00628", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00630", "template_ids": ["train:insurer:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00631", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00632", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00633", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00634", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00635", "template_ids": ["train:phones:1", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00636", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00637", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00638", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00640", "template_ids": ["train:insurer:1", "train:phones:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00641", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00642", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00643", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00644", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00645", "template_ids": ["train:phones:1", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00646", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00647", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00648", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00650", "template_ids": ["train:insurer:0", "train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00651", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00652", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00653", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00654", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00655", "template_ids": ["train:phones:1", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00656", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00657", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00658", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00660", "template_ids": ["train:insurer:0", "train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00661", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00662", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00663", "template_ids": ["train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00664", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00665", "template_ids": ["train:phones:0", "train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00666", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00667", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00668", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00670", "template_ids": ["train:insurer:1", "train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00671", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00672", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00673", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00674", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00675", "template_ids": ["train:phones:1", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00676", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00677", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00678", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00680", "template_ids": ["train:insurer:1", "train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00681", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00682", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00683", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00684", "template_ids": ["train:ids:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00685", "template_ids": ["train:phones:0", "train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00686", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00687", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00688", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00690", "template_ids": ["train:insurer:0", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00691", "template_ids": ["train:payer_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00692", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00693", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00694", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00695", "template_ids": ["train:phones:1", "train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00696", "template_ids": ["train:referring:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00697", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00698", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00700", "template_ids": ["train:insurer:0", "train:insured_address:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00701", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00702", "template_ids": ["train:insured:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00703", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00704", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00705", "template_ids": ["train:phones:0", "train:insurer:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00706", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00707", "template_ids": ["train:work_dates:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00708", "template_ids": ["train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00710", "template_ids": ["train:insurer:1", "train:codes:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00711", "template_ids": ["train:payer_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00712", "template_ids": ["train:insured:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00713", "template_ids": ["train:insured_address:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00714", "template_ids": ["train:ids:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00715", "template_ids": ["train:phones:0", "train:hospital:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00716", "template_ids": ["train:referring:0"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00717", "template_ids": ["train:work_dates:1"], "origin": "scripted_admin_synthetic"}
+{"id": "admin_train_00718", "template_ids": ["train:hospital:1"], "origin": "scripted_admin_synthetic"}

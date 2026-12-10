@@ -9,6 +9,72 @@ from collections import defaultdict
 
 _FAMILY = re.compile(r'\b(?:husband|wife|spouse|mother|father|mom|dad|sister|brother|son|daughter|parent|grandmother|grandfather)\b',re.I)
 _SELF = re.compile(r"\b(?:my (?:full )?name(?: is)?|I am|I'm|register me as|patient(?:'s)? name(?: is)?|the patient is)\s*$",re.I)
+_INSURED_BEFORE = re.compile(r'\binsured(?: person| name)?(?: is)?\s*$',re.I)
+_INSURED_AFTER = re.compile(r'\s+is (?:the )?insured\b',re.I)
+_PAYER_CUE = re.compile(r'(?i)\b(?:insurer|insurance(?:\s+company)?|payer)\b')
+_INSURED_CUE = re.compile(r"(?i)\binsured(?:'s)?\b")
+_REFERRING_CUE = re.compile(r'(?i)\b(?:referring|ordering|supervising)\s+(?:provider|physician|doctor)\b')
+_ACCIDENT_CUE = re.compile(r'(?i)\b(?:auto|car|motor vehicle)\s+accident\b')
+_OWNER_CATEGORIES = {
+    'payer': {
+        'patient_address': 'payer_address', 'patient_city': 'payer_city',
+        'patient_state': 'payer_state', 'patient_zip': 'payer_zip',
+        'insured_address': 'payer_address', 'insured_city': 'payer_city',
+        'insured_state': 'payer_state', 'insured_zip': 'payer_zip',
+    },
+    'insured': {
+        'patient_name': 'insured_name', 'patient_address': 'insured_address',
+        'patient_city': 'insured_city', 'patient_state': 'insured_state',
+        'patient_zip': 'insured_zip', 'patient_phone': 'insured_phone',
+        'birth_date': 'insured_birth_date', 'sex': 'insured_sex',
+        'payer_address': 'insured_address', 'payer_city': 'insured_city',
+        'payer_state': 'insured_state', 'payer_zip': 'insured_zip',
+    },
+    'referring': {
+        'patient_name': 'referring_provider_name',
+        'rendering_npi': 'referring_provider_npi',
+        'provider_npi': 'referring_provider_npi',
+    },
+}
+
+
+def mention_name_role(text, start, end):
+    before = re.split(r'[.!?;]', text[:start])[-1]
+    after = text[end:]
+    if _SELF.search(before):
+        return 'patient'
+    if _FAMILY.search(before):
+        return 'family'
+    if _INSURED_BEFORE.search(before) or _INSURED_AFTER.match(after):
+        return 'insured'
+    return None
+
+
+def clause_owner(text, start):
+    """Role from the current clause only; a later insured/payer sentence must not relabel this span."""
+    prefix = re.split(r'[.!?;]', text[:start])[-1]
+    if _PAYER_CUE.search(prefix):
+        return 'payer'
+    if _INSURED_CUE.search(prefix):
+        return 'insured'
+    if _REFERRING_CUE.search(prefix):
+        return 'referring'
+    return None
+
+
+def accident_location_span(category, text, start):
+    """Accident place belongs in Box 10b, not the patient's city/state."""
+    if category not in {'patient_city', 'patient_state'}:
+        return False
+    prefix = re.split(r'[.!?;]', text[:start])[-1]
+    return bool(_ACCIDENT_CUE.search(prefix))
+
+
+def retarget_category(category, text, start):
+    owner = clause_owner(text, start)
+    if owner:
+        return _OWNER_CATEGORIES.get(owner, {}).get(category, category)
+    return category
 
 
 def explicit_bindings(turns,findings):
@@ -19,18 +85,20 @@ def explicit_bindings(turns,findings):
         for ev in f.evidence:
             source=sources.get(ev.turn_id)
             if source is None or type(ev.start) is not int or type(ev.end) is not int:continue
-            before=re.split(r'[.!?;]',source.text[:ev.start])[-1]
-            after=source.text[ev.end:]
-            role=None
-            if _SELF.search(before):role='patient'
-            elif _FAMILY.search(before):role='family'
-            elif re.search(r'\binsured(?: person| name)?(?: is)?\s*$',before,re.I) or re.match(r'\s+is (?:the )?insured\b',after,re.I):role='insured'
+            role=mention_name_role(source.text, ev.start, ev.end)
             if role:bindings[' '.join(f.value.casefold().split())].add(role)
     return bindings
 
 
 def administrative_subject(item,turns,bindings,default):
     if item.category in {'patient_name','insured_name','other_insured_name'}:
+        sources={t.id:t for t in turns}
+        for ev in item.evidence:
+            source=sources.get(ev.turn_id)
+            if source is None or type(ev.start) is not int or type(ev.end) is not int:continue
+            local=mention_name_role(source.text, ev.start, ev.end)
+            if local:
+                return local
         roles=bindings.get(' '.join(item.value.casefold().split()),set())
         if 'patient' in roles and len(roles)>1:return 'unknown'
         if 'patient' in roles:return 'patient'

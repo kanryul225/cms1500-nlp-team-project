@@ -82,6 +82,198 @@ class InputRobustnessTests(unittest.TestCase):
             e=f.evidence[0]
             self.assertEqual(text[e.start:e.end],f.value)
 
+    def test_referring_provider_does_not_blank_patient_name(self):
+        self_text = 'My name is Harper Nguyen.'
+        referring = 'The ordering provider is Dr. Tomas Rivera.'
+        raw = [finding(self_text, 'Harper Nguyen', 'patient_name'),
+               Finding('f2', 'patient_name', 'Tomas Rivera',
+                       [Evidence('t2', referring, referring.index('Tomas Rivera'),
+                                 referring.index('Tomas Rivera') + len('Tomas Rivera'))])]
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+            'claim_app.pipeline.extract_information', return_value=raw):
+            result = run_pipeline('Patient: ' + self_text + '\nDoctor: ' + referring)
+        fields = {f.key: f.value for f in result.fields}
+        self.assertEqual(fields['patient_name'], 'Harper Nguyen')
+        self.assertEqual(fields['referring_provider_name'], 'Dr. Tomas Rivera')
+
+    def test_accident_place_does_not_blank_patient_city(self):
+        address = 'For correspondence, use street 27 Wickenden Street, city Providence, state RI.'
+        accident = 'This was a car accident in Rhode Island.'
+        raw = [finding(address, 'Providence', 'patient_city'),
+               finding(address, 'RI', 'patient_state', id_='f2'),
+               Finding('f3', 'patient_city', 'Rhode',
+                       [Evidence('t2', accident, accident.index('Rhode'), accident.index('Rhode') + 5)]),
+               Finding('f4', 'patient_state', 'Island',
+                       [Evidence('t2', accident, accident.index('Island'), accident.index('Island') + 6)])]
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+            'claim_app.pipeline.extract_information', return_value=raw):
+            result = run_pipeline('Patient: ' + address + '\nPatient: ' + accident)
+        fields = {f.key: f.value for f in result.fields}
+        self.assertEqual(fields['patient_city'], 'Providence')
+        self.assertEqual(fields['patient_state'], 'RI')
+
+    def test_may_birth_date_is_not_treated_as_uncertain(self):
+        text = 'My birth date is May 22, 1952.'
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+            'claim_app.pipeline.extract_information', return_value=[]):
+            result = run_pipeline('Patient: ' + text)
+        self.assertEqual(next(f.value for f in result.fields if f.key == 'birth_date'), '1952-05-22')
+        self.assertEqual(result.findings[0].assertion, 'affirmed')
+
+    def test_same_name_as_patient_and_insured_still_fills_patient_name(self):
+        self_text='My name is Jordan Lee.'
+        insured_text='The insured name is Jordan Lee.'
+        raw=[finding(self_text,'Jordan Lee','patient_name'),
+             Finding('f2','patient_name','Jordan Lee',[Evidence('t2',insured_text,insured_text.index('Jordan Lee'),insured_text.index('Jordan Lee')+len('Jordan Lee'))])]
+        with patch.dict(os.environ,{'CLAIM_CONTEXT_BACKEND':'rules'}),patch(
+            'claim_app.pipeline.extract_information',return_value=raw):
+            result=run_pipeline('Patient: '+self_text+'\nPatient: '+insured_text)
+        fields={f.key:f.value for f in result.fields}
+        self.assertEqual(fields['patient_name'],'Jordan Lee')
+        self.assertEqual(fields['insured_name'],'Jordan Lee')
+
+    def test_insurance_address_does_not_blank_patient_address(self):
+        patient='For correspondence, use street 88 Pine Avenue, city Cambridge, postal code 02139.'
+        payer='Insurance address is 100 Summer Street. Insurance city is Boston. Insurance zip is 02110.'
+        raw=[finding(patient,'88 Pine Avenue','patient_address'),
+             finding(patient,'Cambridge','patient_city',id_='f2'),
+             finding(patient,'02139','patient_zip',id_='f3'),
+             Finding('f4','patient_address','100 Summer Street',[Evidence('t2',payer,payer.index('100 Summer Street'),payer.index('100 Summer Street')+len('100 Summer Street'))]),
+             Finding('f5','patient_city','Boston',[Evidence('t2',payer,payer.index('Boston'),payer.index('Boston')+6)]),
+             Finding('f6','patient_zip','02110',[Evidence('t2',payer,payer.index('02110'),payer.index('02110')+5)])]
+        with patch.dict(os.environ,{'CLAIM_CONTEXT_BACKEND':'rules'}),patch(
+            'claim_app.pipeline.extract_information',return_value=raw):
+            result=run_pipeline('Patient: '+patient+'\nPatient: '+payer)
+        fields={f.key:f.value for f in result.fields}
+        self.assertEqual(fields['patient_address'],'88 Pine Avenue')
+        self.assertEqual(fields['patient_city'],'Cambridge')
+        self.assertEqual(fields['patient_zip'],'02139')
+        self.assertEqual(fields['payer_address'],'100 Summer Street')
+        self.assertEqual(fields['payer_city'],'Boston')
+        self.assertEqual(fields['payer_zip'],'02110')
+
+    def test_labeled_postal_code_not_blocked_by_wide_address(self):
+        text='For correspondence, use street 88 Pine Avenue, city Cambridge, state MA, postal code 02139.'
+        raw=[finding(text, text[text.index('use street'):],'patient_address')]
+        with patch.dict(os.environ,{'CLAIM_CONTEXT_BACKEND':'rules'}),patch(
+            'claim_app.pipeline.extract_information',return_value=raw):
+            result=run_pipeline('Patient: '+text)
+        fields={f.key:f.value for f in result.fields}
+        self.assertEqual(fields['patient_zip'],'02139')
+        self.assertTrue(fields['patient_address'].startswith('88 Pine Avenue'))
+        self.assertNotIn('02139', fields['patient_address'])
+
+    def test_labeled_zip_replaces_fragments(self):
+        text='Insurance zip is 02110.'
+        start=text.index('02110')
+        raw=[finding(text,'02','patient_zip'),
+             Finding('f2','patient_zip','1',[Evidence('t1',text,start+2,start+3)])]
+        with patch.dict(os.environ,{'CLAIM_CONTEXT_BACKEND':'rules'}),patch(
+            'claim_app.pipeline.extract_information',return_value=raw):
+            result=run_pipeline('Patient: '+text)
+        self.assertEqual(next(f.value for f in result.fields if f.key=='payer_zip'),'02110')
+        self.assertEqual(next(f.value for f in result.fields if f.key=='patient_zip'),'')
+
+    def test_labeled_box1_11a_16_17_18_fill_from_source(self):
+        text = (
+            "Insurance type is Group Health Plan. Insured sex is female. "
+            "Insured birth date is March 12, 1985. "
+            "I was unable to work from November 28, 2026 to December 5, 2026. "
+            "The referring provider is Dr. Priya Raman. Referring provider NPI is 1000001234. "
+            "I was hospitalized from November 28, 2026 to December 2, 2026."
+        )
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+            'claim_app.pipeline.extract_information', return_value=[]):
+            result = run_pipeline('Patient: ' + text)
+        fields = {f.key: f.value for f in result.fields}
+        self.assertEqual(fields['insurance_type'], 'Group Health Plan')
+        self.assertEqual(fields['insured_sex'], 'F')
+        self.assertEqual(fields['insured_birth_date'], '1985-03-12')
+        self.assertEqual(fields['unable_work_from'], '2026-11-28')
+        self.assertEqual(fields['unable_work_to'], '2026-12-05')
+        self.assertEqual(fields['referring_provider_name'], 'Dr. Priya Raman')
+        self.assertEqual(fields['referring_provider_npi'], '1000001234')
+        self.assertEqual(fields['hospitalization_from'], '2026-11-28')
+        self.assertEqual(fields['hospitalization_to'], '2026-12-02')
+
+    def test_insurance_type_not_blocked_by_admin_junk(self):
+        text = 'Insurance type is Medicare.'
+        start = text.index('Medicare')
+        raw = [Finding('f1', 'hospitalization_from', 'Medicare',
+                       [Evidence('t1', text, start, start + 8)])]
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+                'claim_app.pipeline.extract_information', return_value=raw):
+            result = run_pipeline('Patient: ' + text)
+        self.assertEqual(next(f.value for f in result.fields if f.key == 'insurance_type'), 'Medicare')
+
+    def test_explicit_phone_fills_patient_phone(self):
+        text='My phone number is 617-555-0148.'
+        with patch.dict(os.environ,{'CLAIM_CONTEXT_BACKEND':'rules'}),patch(
+            'claim_app.pipeline.extract_information',return_value=[]):
+            result=run_pipeline('Patient: '+text)
+        self.assertEqual(next(f.value for f in result.fields if f.key=='patient_phone'),'(617) 555-0148')
+
+    def test_fragmented_ner_phones_are_reassembled(self):
+        text = 'My phone number is (401) 555-1234. The insured phone number is 617-555-9876.'
+        patient = text.index('(401)')
+        insured = text.index('617-555-9876')
+        raw = [
+            Finding('f1', 'patient_phone', '(401)', [Evidence('t1', text, patient, patient + 5)]),
+            Finding('f2', 'insured_phone', '555', [Evidence('t1', text, patient + 7, patient + 10)]),
+            Finding('f3', 'patient_phone', '1234', [Evidence('t1', text, patient + 11, patient + 15)]),
+            Finding('f4', 'insured_phone', '617', [Evidence('t1', text, insured, insured + 3)]),
+            Finding('f5', 'patient_phone', '555', [Evidence('t1', text, insured + 4, insured + 7)]),
+            Finding('f6', 'insured_phone', '9876', [Evidence('t1', text, insured + 8, insured + 12)]),
+        ]
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+                'claim_app.pipeline.extract_information', return_value=raw):
+            result = run_pipeline('Patient: ' + text)
+        fields = {f.key: f.value for f in result.fields}
+        self.assertEqual(fields['patient_phone'], '(401) 555-1234')
+        self.assertEqual(fields['insured_phone'], '(617) 555-9876')
+
+    def test_admin_junk_does_not_blank_insured_or_hospital_to(self):
+        address = 'Insured address is 27 Wickenden Street. Insured city is Providence. Insured state is RI.'
+        insurance = 'Insurance state is MD. Insurance city is Baltimore.'
+        hospital = 'I was hospitalized from November 15, 2026 to November 16, 2026.'
+        visit = 'I received care at urgent care on November 15, 2026.'
+        street = address.index('27 Wickenden Street')
+        city = address.index('Providence')
+        state = address.index('RI')
+        md = insurance.index('MD')
+        baltimore = insurance.index('Baltimore')
+        to_date = hospital.index('November 16, 2026')
+        visit_date = visit.index('November 15, 2026')
+        raw = [
+            Finding('f1', 'insured_address', '27 Wickenden Street',
+                    [Evidence('t1', address, street, street + len('27 Wickenden Street'))]),
+            Finding('f2', 'insured_address', 'Island', [Evidence('t1', address, 0, 6)]),
+            Finding('f3', 'insured_city', 'Providence', [Evidence('t1', address, city, city + 10)]),
+            Finding('f4', 'insured_city', 'Rhode', [Evidence('t1', address, 0, 5)]),
+            Finding('f5', 'insured_state', 'RI', [Evidence('t1', address, state, state + 2)]),
+            Finding('f5b', 'insured_city', 'RI', [Evidence('t1', address, state, state + 2)]),
+            Finding('f6', 'insured_state', 'MD', [Evidence('t2', insurance, md, md + 2)]),
+            Finding('f7', 'insured_city', 'Baltimore', [Evidence('t2', insurance, baltimore, baltimore + 9)]),
+            Finding('f8', 'hospitalization_from', 'November 15, 2026',
+                    [Evidence('t3', hospital, hospital.index('November 15, 2026'), hospital.index('November 15, 2026') + 17)]),
+            Finding('f9', 'hospitalization_to', 'November 16, 2026',
+                    [Evidence('t3', hospital, to_date, to_date + 17)]),
+            Finding('f10', 'hospitalization_to', 'November 15, 2026',
+                    [Evidence('t4', visit, visit_date, visit_date + 17)]),
+        ]
+        transcript = 'Patient: ' + address + '\nPatient: ' + insurance + '\nPatient: ' + hospital + '\nPatient: ' + visit
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}), patch(
+                'claim_app.pipeline.extract_information', return_value=raw):
+            result = run_pipeline(transcript)
+        fields = {f.key: f.value for f in result.fields}
+        self.assertEqual(fields['insured_address'], '27 Wickenden Street')
+        self.assertEqual(fields['insured_city'], 'Providence')
+        self.assertEqual(fields['insured_state'], 'RI')
+        self.assertEqual(fields['payer_state'], 'MD')
+        self.assertEqual(fields['payer_city'], 'Baltimore')
+        self.assertEqual(fields['hospitalization_from'], '2026-11-15')
+        self.assertEqual(fields['hospitalization_to'], '2026-11-16')
+
     def test_money_state_zip_and_phone_formats(self):
         self.assertEqual(normalize_value('$1,250.50','money'),'1250.50')
         self.assertEqual(normalize_value('Massachusetts','state'),'MA')

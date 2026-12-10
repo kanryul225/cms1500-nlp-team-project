@@ -8,6 +8,7 @@ from dataclasses import asdict
 import streamlit as st
 
 os.environ.setdefault('NLP_MODEL_PATH', 'models/bert-robust-v2')
+os.environ.setdefault('NLP_ADMIN_MODEL_PATH', 'models/bert-admin-ner')
 os.environ.setdefault('CLAIM_CONTEXT_BACKEND', 'distilbert')
 os.environ.setdefault('CLAIM_CONTEXT_CHECKPOINT_DIR', 'checkpoints/context')
 
@@ -16,13 +17,8 @@ from claim_app.pipeline import run_pipeline
 from claim_app.editor import apply_edits, draft_issues, normalize_field
 from claim_app.review import summarize_review
 from claim_app.form_fields import FIELD_BY_KEY
-
-SAMPLE = '''Patient: My name is Alex Sample.
-Patient: My birth date is August 24, 1990. I am male.
-Patient: For correspondence, use street 12 Oak Street, city Boston, state MA, postal code 02114.
-Patient: I have a cough, but I do not have a fever.
-Patient: My mother has asthma. I do not have asthma.
-Doctor: We may perform a chest X-ray next week.'''
+from claim_app.suggestions import build_suggestions
+from claim_app.demos import DEMOS
 PATIENT_KEYS = {'patient_name', 'birth_date', 'sex', 'patient_address', 'patient_city',
                 'patient_state', 'patient_zip', 'patient_phone'}
 PATIENT_LABELS = {'patient_name': 'Full name', 'birth_date': 'Date of birth', 'sex': 'Sex',
@@ -136,11 +132,19 @@ div[class*="st-key-claim_field_"]:has(input[value="Leave blank"]) [data-testid="
 .st-key-section_picker [data-testid="stVerticalBlock"] {gap:5px;}
 [data-testid="stPopoverBody"]:has(.st-key-section_picker) {padding:20px 14px; border:1px solid #d8e2ed; box-shadow:0 16px 48px #16365224;}
 @media(max-width:760px) {.st-key-transcript_panel {padding:18px;} [data-testid="stTabs"] [role="tab"] {padding:10px 7px;} [data-testid="stTabs"] [role="tab"] p {white-space:normal; font-size:18px!important;}}
+div[class*="st-key-claim_field_"][class*="_has_suggestion"] [data-testid="stWidgetLabel"] p::after {
+    content:""; display:inline-block; width:8px; height:8px; margin-left:8px; border-radius:50%;
+    background:#d03b31; vertical-align:middle;
+}
 </style>''', unsafe_allow_html=True)
 
 
 def load_sample():
-    st.session_state.conversation = SAMPLE
+    title = st.session_state.get('demo_choice')
+    chosen = next((demo for demo in DEMOS if demo['title'] == title), None)
+    if chosen is None:
+        return
+    st.session_state.conversation = chosen['text']
     st.session_state.pop('result', None)
 
 
@@ -199,16 +203,17 @@ st.markdown('''<section class="page-intro" aria-labelledby="page-title">
 </section>''', unsafe_allow_html=True)
 with st.container(key='transcript_panel'):
     st.subheader('Doctor–patient conversation')
+    st.radio('Example conversations', [demo['title'] for demo in DEMOS], key='demo_choice',
+             index=None, horizontal=True, on_change=load_sample,
+             help='Choose an example to paste it into the conversation.')
     text = st.text_area('Conversation', key='conversation', height=320,
                         label_visibility='collapsed',
                         placeholder='Doctor: What brings you in today?\nPatient: My name is Alex Sample. I have had a cough for five days.\n\nPaste the rest of the conversation here.')
     # Keep the transcript visible and editable throughout the entire workflow.
-    create_col, sample_col = st.columns([1.3, 1])
-    create = create_col.button('Fill in my form', type='primary', use_container_width=True)
-    sample_col.button('Try an example', on_click=load_sample, use_container_width=True)
+    create = st.button('Fill in my form', type='primary', use_container_width=True)
     if create:
         if not text.strip():
-            st.warning('Enter a conversation above, or select Try an example.')
+            st.warning('Enter a conversation above, or choose an example.')
             st.stop()
         st.session_state.pop('result', None)
         try:
@@ -239,7 +244,17 @@ st.subheader('Check your form')
 st.write('Correct any details below. Leave information blank if it was not provided.')
 if pending_rows:
     st.warning(f'{len(pending_rows)} items need checking. Open “Check these details” to see them.')
-form_tab, review_tab, download_tab = st.tabs(['Edit your form', 'Check these details', 'Preview and download'])
+suggestions, code_candidates = build_suggestions(result)
+result.codes = code_candidates
+suggestion_keys = {s.field_key for s in suggestions}
+if suggestions:
+    st.markdown('''<style>
+    [data-testid="stTabs"] [role="tablist"] [role="tab"]:nth-child(2)::after {
+        content:""; width:8px; height:8px; border-radius:50%; background:#d03b31;
+        margin-left:8px; box-shadow:0 0 0 3px #f8d0cc; flex-shrink:0;
+    }
+    </style>''', unsafe_allow_html=True)
+form_tab, suggest_tab, review_tab, download_tab = st.tabs(['Edit your form', 'Suggested entries', 'Check these details', 'Preview and download'])
 
 with form_tab:
     groups = list(dict.fromkeys(section_for(f) for f in result.fields))
@@ -294,7 +309,8 @@ with form_tab:
             help_text = 'Check this value against the conversation.' if item.source_ids or item.status == 'review_required' else 'Enter this information if available, or leave it blank.'
             if item.manual_only:
                 help_text = 'Enter only if you have the required permission.'
-            with st.container(key=f'claim_field_{item.key}'):
+            marker = '_has_suggestion' if item.key in suggestion_keys else ''
+            with st.container(key=f'claim_field_{item.key}{marker}'):
                 if item.key in CHECKS:
                     options = [''] + list(dict.fromkeys(normalize_field(item.key, v) for v in CHECKS[item.key]))
                     if item.value and item.value not in options:
@@ -358,6 +374,56 @@ with form_tab:
                         st.markdown('<ul class="blank-field-list">' + ''.join(rows) + '</ul>', unsafe_allow_html=True)
         if not incomplete_groups:
             st.write('No blank fields remain.')
+
+with suggest_tab:
+    st.write('Nothing here is added automatically. Each idea comes from a simple rule, the conversation, '
+             'or a small local code list. Add only the entries you have confirmed.')
+    if not suggestions:
+        st.write('No suggestions right now. Suggestions appear as the conversation and form provide more detail.')
+    add_all = False
+    if suggestions:
+        add_all = st.button('Add all suggestions', type='primary', use_container_width=True,
+                            key=f'sug_apply_all_{st.session_state.generation}')
+    chosen_values = {}
+    for index, suggestion in enumerate(suggestions):
+        with st.container(border=True):
+            item = FIELD_BY_KEY[suggestion.field_key]
+            label = PATIENT_LABELS.get(suggestion.field_key, item.label)
+            st.subheader(f'{label} (Box {item.box})')
+            st.write(suggestion.reason)
+            chosen = suggestion.value
+            if len(suggestion.options) > 1:
+                labels = dict(suggestion.options)
+                chosen = st.selectbox('Choose the code to add', [value for value, _ in suggestion.options],
+                                      format_func=lambda v, labels=labels: labels[v],
+                                      key=f'sug_opt_{st.session_state.generation}_{suggestion.field_key}')
+            elif len(suggestion.options) == 1:
+                st.write(suggestion.options[0][1])
+            else:
+                st.write(f'Suggested entry: **{chosen}**')
+            if suggestion.evidence:
+                with st.expander('Read the original wording'):
+                    st.write(suggestion.evidence)
+            chosen_values[suggestion.field_key] = chosen
+            if st.button('Add to form', key=f'sug_apply_{st.session_state.generation}_{suggestion.field_key}',
+                         use_container_width=True):
+                try:
+                    result.fields = apply_edits(result.fields, {suggestion.field_key: chosen})
+                except ValueError as exc:
+                    st.error(readable_error(str(exc)))
+                else:
+                    result.issues = [i for i in result.issues if i.target != suggestion.field_key]
+                    st.session_state.edit_revision = st.session_state.get('edit_revision', 0) + 1
+                    st.rerun()
+    if add_all and chosen_values:
+        try:
+            result.fields = apply_edits(result.fields, chosen_values)
+        except ValueError as exc:
+            st.error(readable_error(str(exc)))
+        else:
+            result.issues = [i for i in result.issues if i.target not in chosen_values]
+            st.session_state.edit_revision = st.session_state.get('edit_revision', 0) + 1
+            st.rerun()
 
 with review_tab:
     if not pending_rows:

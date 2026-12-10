@@ -1,0 +1,67 @@
+code,description
+A09,"Infectious gastroenteritis and colitis, unspecified"
+B34.9,"Viral infection, unspecified"
+D64.9,"Anemia, unspecified"
+E03.9,"Hypothyroidism, unspecified"
+E10.9,Type 1 diabetes mellitus without complications
+E11.9,Type 2 diabetes mellitus without complications
+E66.9,"Obesity, unspecified"
+E78.5,"Hyperlipidemia, unspecified"
+E86.0,Dehydration
+F32.9,"Major depressive disorder, single episode, unspecified"
+F41.1,Generalized anxiety disorder
+F41.9,"Anxiety disorder, unspecified"
+G43.909,"Migraine, unspecified, not intractable, without status migrainosus"
+G47.00,"Insomnia, unspecified"
+H10.9,Unspecified conjunctivitis
+H66.90,"Otitis media, unspecified, unspecified ear"
+I10,Essential (primary) hypertension
+I21.9,"Acute myocardial infarction, unspecified"
+I25.10,Atherosclerotic heart disease of native coronary artery without angina pectoris
+I48.91,Unspecified atrial fibrillation
+I50.9,"Heart failure, unspecified"
+J00,Acute nasopharyngitis [common cold]
+J02.9,"Acute pharyngitis, unspecified"
+J03.90,"Acute tonsillitis, unspecified"
+J06.9,"Acute upper respiratory infection, unspecified"
+J11.1,Influenza due to unidentified influenza virus with other respiratory manifestations
+J18.9,"Pneumonia, unspecified organism"
+J20.9,"Acute bronchitis, unspecified"
+J30.9,"Allergic rhinitis, unspecified"
+J44.9,"Chronic obstructive pulmonary disease, unspecified"
+J45.909,"Unspecified asthma, uncomplicated"
+K21.9,Gastro-esophageal reflux disease without esophagitis
+K29.70,"Gastritis, unspecified, without bleeding"
+K52.9,"Noninfective gastroenteritis and colitis, unspecified"
+K59.00,"Constipation, unspecified"
+L30.9,"Dermatitis, unspecified"
+M17.9,"Osteoarthritis of knee, unspecified"
+M19.90,"Unspecified osteoarthritis, unspecified site"
+M25.511,Pain in right shoulder
+M25.512,Pain in left shoulder
+M25.561,Pain in right knee
+M25.562,Pain in left knee
+M54.2,Cervicalgia
+M54.50,"Low back pain, unspecified"
+M79.10,"Myalgia, unspecified site"
+N39.0,"Urinary tract infection, site not specified"
+R05.9,"Cough, unspecified"
+R06.02,Shortness of breath
+R07.9,"Chest pain, unspecified"
+R10.9,Unspecified abdominal pain
+R11.0,Nausea
+R11.10,"Vomiting, unspecified"
+R11.2,"Nausea with vomiting, unspecified"
+R19.7,"Diarrhea, unspecified"
+R21,Rash and other nonspecific skin eruption
+R42,Dizziness and giddiness
+R50.9,"Fever, unspecified"
+R51.9,"Headache, unspecified"
+R53.83,Other fatigue
+R60.9,"Edema, unspecified"
+R63.4,Abnormal weight loss
+R73.9,"Hyperglycemia, unspecified"
+S93.401A,"Sprain of unspecified ligament of right ankle, initial encounter"
+S93.402A,"Sprain of unspecified ligament of left ankle, initial encounter"
+Z00.00,Encounter for general adult medical examination without abnormal findings
+Z23,Encounter for immunization

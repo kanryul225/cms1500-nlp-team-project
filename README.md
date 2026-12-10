@@ -1,6 +1,6 @@
 # Conversation → Claim Draft
 
-A **local team-project demo** for doctor–patient conversation → NLP extraction → editing CMS-1500 fields → PDF export. The field catalog covers all numbered form areas except reserved boxes. Member A uses local fine-tuned BERT NER; no hosted inference API is used. Member B's DistilBERT/rule context and lexical-support validation are integrated. The web demo supports editing all 205 fields and previewing/downloading a draft on the official CMS sample. Medical code retrieval remains unfinished.
+A **local team-project demo** for doctor–patient conversation → NLP extraction → editing CMS-1500 fields → PDF export. The field catalog covers all numbered form areas except reserved boxes. Member A uses local fine-tuned BERT NER; no hosted inference API is used. Member B's DistilBERT/rule context and lexical-support validation are integrated. The web demo supports editing all 205 fields and previewing/downloading a draft on the bundled fillable CMS-1500 template. Medical code retrieval remains unfinished.
 
 ## Getting started
 
@@ -19,11 +19,23 @@ For the ready-to-run local demo, use:
 uv run --with-requirements requirements.txt streamlit run app.py --server.address 127.0.0.1 --server.port 8502
 ```
 
-Open http://127.0.0.1:8502, click **Try an example**, then **Fill in my form**.
+Open http://127.0.0.1:8502, choose an example conversation to paste it in, then click **Fill in my form**.
+Example 2 is an office immunization that includes insurance type, insured date of
+birth and sex (Boxes 1 and 11a), plus spoken procedure and diagnosis codes so
+Boxes 24D and 24E can be suggested. Example 3 is a hospital stay with dates
+unable to work, a referring provider, and hospitalization dates (Boxes 16–18).
+Example 4 is a Medicare auto-accident urgent care visit that uses the remaining
+transcript-generated fields: Box 10 accident details, payer versus patient
+addresses, an ordering provider (Box 17 qualifier DK), facility and rendering
+NPI phrasing, crutches/ankle-sprain codes, and place-of-service 20.
+A red dot appears on **Suggested entries** and on matching form fields when
+suggestions are waiting. **Add all suggestions** writes every listed entry
+through the same manual-edit path as **Add to form**.
 Choose a form section, edit values, and click **Save changes** before
 switching sections. The preview and PDF download use those saved values.
-**Edit your form** contains editable sections; **Check these details** explains
-items to review in plain language; **Preview and download** contains the PDF.
+**Edit your form** contains editable sections; **Suggested entries** lists
+human-confirmed suggestions you can add with one click; **Check these details**
+explains items to review in plain language; **Preview and download** contains the PDF.
 Other file exports and unfilled-field lists are available under expandable controls.
 The workspace has no sidebar or technical header.
 The conversation stays visible and editable after processing. The form editor
@@ -41,8 +53,8 @@ must be installed locally; they are intentionally excluded from Git. Override
 `auto` context mode and explicitly selected `rules` baseline remain available
 for experiments. The app defaults to `distilbert`, so missing B weights fail.
 
-PDF export uses the first page of the bundled official CMS sample and retains
-its SAMPLE watermark. It is a review draft, not an electronic submission or a
+PDF export fills the first page of the bundled `form-cms1500-2.pdf` template.
+It is a review draft, not an electronic submission or a
 submission-ready printed claim. English/ASCII text is supported. Invalid dates,
 checkbox choices, or values that cannot fit produce a correction message and
 hide PDF download until fixed. Manual edits use the same date, currency, state, ZIP, phone, identifier,
@@ -72,7 +84,7 @@ python3 -m unittest discover -s tests -v
 | Model extraction | Local BERT NER implemented; requires a fine-tuned checkpoint |
 | Context resolution and support validation | Integrated: clinical DistilBERT/rules, schema roles, lexical support/conflicts |
 | Validation | Combined schema/offset checks, lexical support and conflicts; complete billing validation remains pending |
-| Actual CMS-1500 document preview and PDF download | Implemented on the official watermarked sample; saved edits are reflected |
+| Actual CMS-1500 document preview and PDF download | Implemented on the bundled fillable template; saved edits are reflected |
 | Medical code suggestions | TODO C; optional and not connected to the pipeline |
 | Quantitative evaluation | A's Synthea NER data, frozen-checkpoint scores, and `scripts/evaluate_ner.py` are integrated; B context labels/training/test Macro-F1 checker implemented; field metrics pending |
 
@@ -96,7 +108,7 @@ claim_app/
   coding.py                 TODO C: code suggestions (optional)
   validation.py             Combined structure, source, offset, support and conflict checks
   mapping.py                Maps validated facts into the full field catalog
-  pdf_export.py             Official CMS sample overlay, fit checks, preview rendering
+  pdf_export.py             Fillable CMS-1500 template, fit checks, preview rendering
   demo.py                   Fixed sample for checking module connections
 evaluation/
   metrics.py                TODO F: evaluation metrics
@@ -395,3 +407,42 @@ Administrative integration now also tracks explicitly named patient/relative/
 insured roles, abstains on unresolved possessive pronouns, excludes explicitly
 rejected dates, and prevents invalid numeric candidates from blocking a valid
 supported field. This is separate from the raw A comparison above.
+
+## Human-confirmed suggestions
+
+The web workspace has a **Suggested entries** tab. Suggestions are computed by
+`claim_app/suggestions.py` from the current draft and conversation; nothing is
+ever written to the form automatically. An accepted suggestion is applied
+through the manual-edit path (`editor.apply_edits`), so it is validated,
+recorded as a user entry, and stays outside extraction validation, matching
+the existing manual-edit policy. Three sources are used:
+
+1. **Deterministic rules.** ICD indicator `0` once diagnoses exist, Box 14
+   qualifier `431` when an illness date is set, one unit for active service
+   lines, relationship `Self` when the insured name matches the patient name,
+   EIN/SSN from the Box 25 number format, and diagnosis pointers at filled
+   slots.
+2. **Conversation patterns.** Phone numbers mentioned by the patient (phone is
+   not an automatic extraction category); insurer/insured identifiers, names,
+   addresses, city/state/ZIP, telephone, plan name, and insured sex when those
+   details are labeled in the conversation; Box 10 employment/auto/other
+   accident answers, including an auto-accident state; explicitly spoken
+   diagnosis or procedure codes; place-of-service keywords for active service
+   lines; the Box 24C emergency indicator when an emergency visit is described;
+   and extracted service dates (Box 24A) that the mapper refused to place
+   because no service row was identified. Values are shown with the original
+   wording for confirmation. The same diagnosis code is not re-suggested into
+   every empty Box 21 slot.
+3. **Local code retrieval.** Lexical candidate lookup over small local
+   catalogs in `data/code_catalogs/` for affirmed, patient-subject,
+   current/historical diagnosis and symptom findings (ICD-10-CM, Box 21) and
+   procedure findings (HCPCS Level II, Box 24D). Candidate lists are also
+   recorded as `CodeCandidate` entries in the exported JSON. ICD-10-CM and
+   HCPCS Level II are public; CPT is AMA-licensed and deliberately not
+   shipped, so many procedures correctly produce no candidates. A complete
+   CMS ICD-10-CM release file can be dropped into `data/code_catalogs/`; see
+   the README there.
+
+Negated, non-patient, planned, or unclear findings never produce code
+suggestions. Candidates come from demo subsets and are not authoritative
+coding; a certified coder must confirm every code before any real use.

@@ -17,9 +17,10 @@ class PDFExportTests(unittest.TestCase):
         before = export_pdf(fields)
         with pymupdf.open(stream=before, filetype='pdf') as document:
             self.assertEqual(len(document), 1)
-            self.assertIn('Alex Sample', document[0].get_text())
-            self.assertIn('99213', document[0].get_text())
-            self.assertIn('08 24 1990', document[0].get_text())
+            text = ' '.join(document[0].get_text().split())
+            self.assertIn('Alex Sample', text)
+            self.assertIn('99213', text)
+            self.assertIn('08 24 1990', text)
             self.assertLess(document[0].search_for('Alex Sample')[0].y0, 180)
         fields[0].value = 'Edited Name'
         with pymupdf.open(stream=export_pdf(fields), filetype='pdf') as document:
@@ -29,7 +30,7 @@ class PDFExportTests(unittest.TestCase):
 
     def test_date_formats_share_validation_and_ambiguous_year_is_rejected(self):
         with pymupdf.open(stream=export_pdf([Field('birth_date','3','DOB','August 24, 1990')]),filetype='pdf') as doc:
-            self.assertIn('08 24 1990',doc[0].get_text())
+            self.assertIn('08 24 1990',' '.join(doc[0].get_text().split()))
         with self.assertRaises(ValueError):
             export_pdf([Field('birth_date','3','DOB','08/24/90')])
 

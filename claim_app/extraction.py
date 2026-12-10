@@ -5,7 +5,7 @@ No hosted inference API is used. Member B owns all contextual interpretation.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -191,6 +191,17 @@ class BertNER:
 @lru_cache(maxsize=2)
 def _load_backend(config: ExtractionConfig) -> BertNER:
     return BertNER(config)
+
+
+def extract_admin_information(turns: list[Turn], *, config: ExtractionConfig | None = None,
+                              backend: Any = None) -> list[Finding]:
+    """Optional second NER head for admin spans; skip when no checkpoint is set."""
+    path = os.environ.get("NLP_ADMIN_MODEL_PATH", "").strip()
+    if backend is None and (not path or not Path(path).is_dir() or not (Path(path) / "config.json").is_file()):
+        return []
+    admin_config = config if config is not None else ExtractionConfig(model_path=path or "models/bert-admin-ner")
+    extra = extract_information(turns, config=admin_config, backend=backend)
+    return [replace(item, id=f"admin_{item.id}") for item in extra]
 
 
 def extract_information(turns: list[Turn], *, config: ExtractionConfig | None = None,
