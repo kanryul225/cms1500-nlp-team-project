@@ -16,3 +16,23 @@ output/handoff/
 output/pdf/contributions.pdf
 *.safetensors
 member_a/
+
+# Local archives and generated experiments
+.local-archive/
+*.zip
+output/*
+!output/context_eval/
+!output/evaluation/
+!output/audit/
+!output/analysis/
+output/context_eval/*
+!output/context_eval/scores_table.json
+!output/context_eval/test_results.json
+!output/context_eval/validation_results.json
+output/evaluation/*
+!output/evaluation/robust-v2-comparison.json
+output/audit/*
+!output/audit/ner_diagnosis_v2.json
+!output/audit/robust-v2-integrated-regressions.json
+output/analysis/*
+!output/analysis/report_controlled_probes.json

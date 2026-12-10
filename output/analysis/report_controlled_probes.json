@@ -1,0 +1,72 @@
+{
+  "model": "models/bert-robust-v2",
+  "scope": "Post-evaluation explanatory probes of frozen raw A. No B, repair, mapping or training. Not an independent test benchmark.",
+  "probes": [
+    {
+      "input": "DOB 1983-07-09. I am female.",
+      "output": [
+        {
+          "category": "birth_date",
+          "value": "-07-09"
+        },
+        {
+          "category": "sex",
+          "value": "female"
+        }
+      ]
+    },
+    {
+      "input": "My date of birth is 1983-07-09. I am female.",
+      "output": [
+        {
+          "category": "birth_date",
+          "value": "1983-07-09"
+        },
+        {
+          "category": "sex",
+          "value": "female"
+        }
+      ]
+    },
+    {
+      "input": "Our policy expires on 2031-10-15. That is an insurance deadline.",
+      "output": [
+        {
+          "category": "service_date",
+          "value": "2031-10-15"
+        }
+      ]
+    },
+    {
+      "input": "My service date is 2031-10-15.",
+      "output": [
+        {
+          "category": "service_date",
+          "value": "2031-10-15"
+        }
+      ]
+    },
+    {
+      "input": "My birth date is July 9th, 1983.",
+      "output": [
+        {
+          "category": "birth_date",
+          "value": "July 9th, 1983"
+        }
+      ]
+    },
+    {
+      "input": "I was born on July 9th, 1983; the last digits of my telephone are 1983.",
+      "output": [
+        {
+          "category": "birth_date",
+          "value": "July 9th, 1983"
+        },
+        {
+          "category": "birth_date",
+          "value": "1983"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Synthea-derived NER training data
 
-This is an automatically generated **synthetic development corpus for Member A**, not a collection of recorded doctor-patient conversations. It does not train or change Member B's models.
+This is a template-generated **synthetic corpus for entity extraction**, rather than a collection of recorded doctor-patient conversations. Context-classifier training uses a separate mention dataset.
 
 ## Files and counts
 
@@ -33,7 +33,7 @@ The generator strips numeric suffixes from synthetic personal names and semantic
 
 `fact_origin=synthea_derived` means the utterance uses source facts. `fact_origin=scripted_augmentation` means symptoms or contexts were deliberately invented for training variety. In particular, absence, uncertainty, family history, historical events, and planned procedures are **not inferred from missing source records**. These scenarios are counterfactual additions and must not be described as original Synthea facts. Selected source-code metadata identifies the anchor encounter, not every augmented mention in the conversation.
 
-No hosted inference API or LLM was used to generate these files. The corpus uses hand-authored sentence patterns with tracked span insertion. It includes positive/negative symptoms, family mentions, uncertainty, past and planned situations, repeated terms in different contexts, missing insurance information, and utterances without target entities.
+Dataset files are produced by a deterministic Python generator using sentence templates and tracked span insertion. No generation model is called when the generator runs. Development of the generator and templates was assisted by OpenAI Codex, as disclosed in the project README. It includes positive/negative symptoms, family mentions, uncertainty, past and planned situations, repeated terms in different contexts, missing insurance information, and utterances without target entities.
 
 ## Training
 
@@ -48,7 +48,7 @@ python -m scripts.train_ner \
   --epochs 3
 ```
 
-The command downloads a base BERT model on first use, fine-tunes locally, and reports validation metrics. It has not been run as part of dataset creation. Keep `ner_test.jsonl` separate until final evaluation. A validation F1 target of 0.80 is a project milestone, not evidence of clinical reliability.
+The command downloads a base BERT model on first use, fine-tunes locally, and reports validation metrics. The saved evaluation results are linked from the project README. Keep test examples out of training and checkpoint selection; synthetic performance does not establish clinical reliability.
 
 ## Quality and limits
 
