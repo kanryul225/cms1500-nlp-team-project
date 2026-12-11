@@ -4,16 +4,16 @@
 
 A local NLP application that converts doctor-patient conversations into partial CMS-1500 claim drafts. BERT extracts mentions, three DistilBERT classifiers assess their context, and validation rules determine which values can populate the form. Users can inspect the evidence, edit the draft, and download a PDF.
 
-The application supports **205 editable fields**. Automatic extraction is limited to **13 entity categories**; missing information remains blank. Evaluation uses synthetic data. PDF export fills the first page of the bundled `assets/form-cms1500-2.pdf` template.
+The application supports **205 editable fields**. The primary BERT extractor uses **13 clinical/identity categories**. An optional second token classifier at `models/bert-admin-ner` adds insurance, identifier, phone, referring-provider, work/hospitalization dates, and spoken billing-code spans. If that checkpoint is absent, those fields stay blank. Evaluation uses synthetic data. PDF export fills the first page of the bundled `assets/form-cms1500-2.pdf` template.
 
 [Installation](#installation) · [Demo](#demo) · [Training](#training) · [Evaluation](#evaluation) · [Human-confirmed suggestions](#human-confirmed-suggestions) · [Implementation](#implementation) · [Sources](#sources-and-reused-code)
 
 ## Pipeline
 
 ```text
-Conversation → Speaker turns → BERT entity extraction → Source span repair
-             → DistilBERT context classification → Validation and field mapping
-             → Editable draft → PDF preview and download
+Conversation → Speaker turns → BERT entity extraction (+ optional admin NER)
+             → Source span repair → DistilBERT context classification
+             → Validation and field mapping → Editable draft → PDF preview and download
 ```
 
 Each extracted mention retains its source quote and character offsets. Context classification assigns assertion, timing, and subject labels. Conflicting, unsupported, or inappropriate candidates are flagged for review. Diagnosis descriptions are not converted into billing codes, and signatures are never inferred from conversation text.
@@ -39,7 +39,8 @@ Main dependencies include PyTorch, Transformers, Tokenizers, scikit-learn, Strea
 The application requires four complete local checkpoints:
 
 ```text
-models/bert-robust-v2/          BERT token classifier
+models/bert-robust-v2/          BERT token classifier (13-label)
+models/bert-admin-ner/          optional second BERT head (admin spans)
 checkpoints/context/
   assertion/                  DistilBERT assertion classifier
   timing/                     DistilBERT timing classifier
@@ -58,9 +59,9 @@ The archive includes the current BERT extractor, the original BERT extractor for
 3. Copy its `models` and `checkpoints` folders into the project root, alongside `app.py`. Merge existing folders if prompted; do not place the outer `cms1500-models` folder inside `models`.
 4. Keep all tokenizer, configuration, weight, and metadata files together. The included `README.txt` provides installation instructions, and `SHA256SUMS.json` records checkpoint checksums.
 
-After copying, the paths should match the structure above, with the additional original checkpoint at `models/bert-synthea/`. No further training is required to run the supplied models. Weights are distributed through Drive rather than Git; the training commands below are provided for reproduction.
+After copying, the paths should match the structure above, with the additional original checkpoint at `models/bert-synthea/`. The Drive archive does not include `models/bert-admin-ner`; train that head locally with the command below, or omit it and the pipeline skips admin spans. No further training is required to run the supplied 13-label and context models. Weights are distributed through Drive rather than Git; the training commands below are provided for reproduction.
 
-Paths and backend settings can be overridden using the environment variables in [.env.example](.env.example). This file documents the settings; `.env` files are not loaded automatically. The web application defaults to `bert-robust-v2` and requires learned context checkpoints.
+Paths and backend settings can be overridden using the environment variables in [.env.example](.env.example). This file documents the settings; `.env` files are not loaded automatically. The web application defaults to `bert-robust-v2` and requires learned context checkpoints. Set `NLP_ADMIN_MODEL_PATH=models/bert-admin-ner` after training the admin head.
 
 ## Demo
 
@@ -105,23 +106,25 @@ Use `--context-backend rules` with a different output path for the rule-based co
 | --- | ---: | ---: | ---: | --- |
 | Synthea-derived utterances | 1,953 | 462 | 465 | Original extraction training |
 | Reinforced extraction corpus | 5,447 | 939 | 478 | Continued extraction training |
+| Combined admin-span corpus | 1,386 | 235 | 120 + 116 | Second NER head (insurance, IDs, phones, codes, dates) |
 | Context mentions | 145 | 38 | 47 | Assertion, timing, and subject classification |
 | Authored challenge | — | — | 38 | Additional extraction diagnostics |
 
-The reinforced train and validation splits include the corresponding original records; its 478 test utterances form a separate set. Counts are utterances or mentions, not independent clinical visits.
+The reinforced train and validation splits include the corresponding original records; its 478 test utterances form a separate set. The admin combined train/validation concatenates original slot-frame records with conversational records; both admin tests stay held out. Counts are utterances or mentions, not independent clinical visits.
 
-- [Original extraction data and provenance](data/synthea_ner/README.md)
-- [Reinforced extraction data and annotation policy](data/robust_ner_v2/README.txt)
+- [Original extraction data](data/synthea_ner/)
+- [Reinforced extraction data](data/robust_ner_v2/)
+- [Conversational admin NER](data/admin_ner/), [original admin NER](data/admin_ner_original/), [combined admin NER](data/bert-admin-ner/)
 - [Context train](data/examples/context_train.jsonl), [validation](data/examples/context_validation.jsonl), and [test](data/examples/context_test.jsonl)
 - [Authored challenge](data/regressions/ner_challenge_v2.jsonl)
 
 NER records contain `id`, `text`, and `entities`; each entity has a category and zero-based, end-exclusive character offsets. The 13 categories are patient name, birth date, sex, street address, city, state, ZIP, service date, diagnosis, procedure, facility name, rendering NPI, and symptom.
 
-Synthea supplies synthetic source facts; Python templates add language and scripted contexts. These are not recorded conversations. Phone numbers, insurance IDs, amounts, and billing codes are outside the trained extraction vocabulary.
+Synthea supplies synthetic source facts; Python templates add language and scripted contexts. These are not recorded conversations. Phone numbers, insurance IDs, and spoken billing codes are labeled only by the optional admin NER head, not by the 13-label model.
 
 ## Training
 
-Run commands from the repository root. Training may download pretrained models from Hugging Face; saved-model inference runs locally. Use new output directories to preserve supplied checkpoints.
+Run commands from the repository root. Training may download pretrained models from Hugging Face; saved-model inference runs locally. Use new output directories to preserve supplied checkpoints. All BERT token classifiers (original, reinforced, and admin) use **3 epochs**. The DistilBERT context classifiers use **12 epochs**.
 
 ### Original BERT extractor
 
@@ -160,6 +163,18 @@ python -m scripts.train_context \
 
 All three classifiers use class-weighted loss and select checkpoints on validation Macro-F1. The rule-based context baseline requires no training.
 
+### Admin-span BERT extractor
+
+This is a second token classifier. It does not replace `models/bert-robust-v2`. Train it from `google-bert/bert-base-uncased` (or continue from robust-v2 with `--expand-labels`) on the **combined** original + conversational splits. Always write the checkpoint to `models/bert-admin-ner`. The trainer will not overwrite an existing directory; move or delete a previous `models/bert-admin-ner` first.
+
+```bash
+python -m scripts.build_admin_ner --output data/admin_ner
+python -m scripts.build_admin_ner --combine-original data/admin_ner_original --combine-conversational data/admin_ner --output data/bert-admin-ner
+python -m scripts.train_ner --train data/bert-admin-ner/ner_train.jsonl --validation data/bert-admin-ner/ner_validation.jsonl --output models/bert-admin-ner --epochs 3 --batch-size 4 --learning-rate 3e-5 --device auto
+```
+
+Then set `NLP_ADMIN_MODEL_PATH=models/bert-admin-ner`. If that path has no `config.json`, `extract_admin_information` is a no-op and the 13-label pipeline still runs.
+
 ## Evaluation
 
 Evaluate a frozen extractor without context classification or form mapping:
@@ -177,6 +192,20 @@ To evaluate the original extractor, substitute `models/bert-synthea` and `data/s
 python -m scripts.compare_ner_models \
   --old models/bert-synthea --new models/bert-robust-v2 \
   --output output/runs/extraction-comparison.json
+```
+
+Score the admin head on the two held-out admin tests (not used in training or model selection):
+
+```bash
+python -m scripts.evaluate_ner \
+  --model-path models/bert-admin-ner \
+  --data data/bert-admin-ner/ner_test_original.jsonl \
+  --output-dir output/runs/admin-original-test
+
+python -m scripts.evaluate_ner \
+  --model-path models/bert-admin-ner \
+  --data data/bert-admin-ner/ner_test.jsonl \
+  --output-dir output/runs/admin-conversational-test
 ```
 
 Evaluate context classifiers on gold mentions, or run the rule-based baseline:
@@ -218,8 +247,8 @@ Administrative integration also tracks explicitly named patient/relative/insured
 The web workspace has a **Suggested entries** tab. Suggestions are computed by `claim_app/suggestions.py` from the current draft and conversation; nothing is ever written to the form automatically. An accepted suggestion is applied through the manual-edit path (`editor.apply_edits`), so it is validated, recorded as a user entry, and stays outside extraction validation, matching the existing manual-edit policy. Three sources are used:
 
 1. **Deterministic rules.** ICD indicator `0` once diagnoses exist, Box 14 qualifier `431` when an illness date is set, one unit for active service lines, relationship `Self` when the insured name matches the patient name, EIN/SSN from the Box 25 number format, and diagnosis pointers at filled slots.
-2. **Conversation patterns.** Phone numbers mentioned by the patient (phone is not an automatic extraction category); insurer/insured identifiers, names, addresses, city/state/ZIP, telephone, plan name, and insured sex when those details are labeled in the conversation; Box 10 employment/auto/other accident answers, including an auto-accident state; explicitly spoken diagnosis or procedure codes; place-of-service keywords for active service lines; the Box 24C emergency indicator when an emergency visit is described; and extracted service dates (Box 24A) that the mapper refused to place because no service row was identified. Values are shown with the original wording for confirmation. The same diagnosis code is not re-suggested into every empty Box 21 slot.
-3. **Local code retrieval.** Lexical candidate lookup over small local catalogs in `data/code_catalogs/` for affirmed, patient-subject, current/historical diagnosis and symptom findings (ICD-10-CM, Box 21) and procedure findings (HCPCS Level II, Box 24D). Candidate lists are also recorded as `CodeCandidate` entries in the exported JSON. ICD-10-CM and HCPCS Level II are public; CPT is AMA-licensed and deliberately not shipped, so many procedures correctly produce no candidates. A complete CMS ICD-10-CM release file can be dropped into `data/code_catalogs/`; see the README there.
+2. **Conversation patterns.** Insurer/insured identifiers, names, addresses, city/state/ZIP, telephone, plan name, insured sex, referring provider, work/hospitalization dates, and spoken billing codes when the admin NER head labeled them; Box 10 employment/auto/other accident answers, including an auto-accident state; place-of-service keywords for active service lines; the Box 24C emergency indicator when an emergency visit is described; and extracted service dates (Box 24A) that the mapper refused to place because no service row was identified. Values are shown with the original wording for confirmation. The same diagnosis code is not re-suggested into every empty Box 21 slot.
+3. **Local code retrieval.** Lexical candidate lookup over small local catalogs in `data/code_catalogs/` for affirmed, patient-subject, current/historical diagnosis and symptom findings (ICD-10-CM, Box 21) and procedure findings (HCPCS Level II, Box 24D). Candidate lists are also recorded as `CodeCandidate` entries in the exported JSON. ICD-10-CM and HCPCS Level II are public; CPT is AMA-licensed and deliberately not shipped, so many procedures correctly produce no candidates. A complete CMS ICD-10-CM release file can be dropped into `data/code_catalogs/`.
 
 Negated, non-patient, planned, or unclear findings never produce code suggestions. Candidates come from demo subsets and are not authoritative coding; a certified coder must confirm every code before any real use.
 
@@ -243,7 +272,7 @@ The following files contain the main project implementations and adaptations. Th
 | --- | --- | --- |
 | `app.py` | `section_for`, `choose_section`, `plain_reason`, form handlers | Conversation entry, review, editing, and downloads |
 | `claim_app/preprocess.py` | `preprocess_transcript` | Speaker-turn segmentation |
-| `claim_app/extraction.py` | `BertNER`, `decode_bio`, `extract_information` | Local BIO extraction with offsets and overlapping windows |
+| `claim_app/extraction.py` | `BertNER`, `decode_bio`, `extract_information`, `extract_admin_information` | Local BIO extraction plus optional admin NER head |
 | `claim_app/ner_data.py` | `load_annotations`, `prepare_features` | Span validation and token-label alignment |
 | `claim_app/context.py` | `resolve_context`, `_mention_text`, `_resolve_with_distilbert`, `_resolve_with_rules` | Mention-local clinical context and rule baseline |
 | `claim_app/distilbert.py` | `DistillBERT`, `DatasetLoader`, `Trainer`, `predict_label_ids` | Adapted training, checkpoint loading, and label prediction |

@@ -9,7 +9,7 @@ from claim_app.extraction import extract_admin_information
 from claim_app.ner_data import load_annotations, make_labels
 from claim_app.pipeline import run_pipeline
 from claim_app.schema import Evidence, Finding, Turn
-from scripts.build_admin_ner import generate
+from scripts.build_admin_ner import combine, generate
 
 
 class AdminNerCorpusTests(unittest.TestCase):
@@ -40,6 +40,51 @@ class AdminNerCorpusTests(unittest.TestCase):
             for entity in record["entities"]:
                 span = record["text"][entity["start"]:entity["end"]]
                 self.assertEqual(span, span.strip())
+
+    def test_examples_include_conversational_context(self):
+        texts = [r["text"].lower() for r in load_annotations(str(self.root / "ner_train.jsonl"))]
+        cues = ("uh ", "wait", "don't", " not ", "used to", "ignore", "wrong", "expired")
+        self.assertGreaterEqual(sum(any(cue in text for cue in cues) for text in texts), 8)
+
+    def test_speaker_asides_are_unlabeled(self):
+        for record in load_annotations(str(self.root / "ner_train.jsonl")):
+            marker = "I go by "
+            if marker not in record["text"]:
+                continue
+            start = record["text"].index(marker) + len(marker)
+            end = record["text"].index(".", start)
+            aside = record["text"][start:end]
+            self.assertTrue(aside)
+            for entity in record["entities"]:
+                self.assertFalse(entity["start"] < end and entity["end"] > start)
+
+
+class CombinedAdminNerTests(unittest.TestCase):
+    def test_combine_keeps_both_tests_out_of_training(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            original = root / "original"
+            conversational = root / "conversational"
+            combined = root / "combined"
+            generate(original, counts=(20, 8, 8), seed=3, quiet=True)
+            generate(conversational, counts=(20, 8, 8), seed=11, quiet=True)
+            combine(original, conversational, combined, quiet=True)
+            train = load_annotations(str(combined / "ner_train.jsonl"))
+            validation = load_annotations(str(combined / "ner_validation.jsonl"))
+            test = load_annotations(str(combined / "ner_test.jsonl"))
+            original_test = load_annotations(str(combined / "ner_test_original.jsonl"))
+            self.assertEqual(len(train), 40)
+            self.assertEqual(len(validation), 16)
+            self.assertEqual(len(test), 8)
+            self.assertEqual(len(original_test), 8)
+            train_ids = {row["id"] for row in train}
+            self.assertTrue(all(row["id"].startswith("slot_") or row["id"].startswith("conv_") for row in train))
+            self.assertFalse(train_ids & {row["id"] for row in test})
+            self.assertFalse(train_ids & {row["id"] for row in original_test})
+            self.assertFalse({row["text"] for row in train} & {row["text"] for row in test})
+            self.assertFalse({row["text"] for row in train} & {row["text"] for row in original_test})
+            combine(original, conversational, combined, quiet=True)
+            self.assertEqual(len(load_annotations(str(combined / "ner_train.jsonl"))), 40)
 
 
 class AdminExtractorTests(unittest.TestCase):

@@ -1,0 +1,79 @@
+{
+  "original": "data/admin_ner_original",
+  "conversational": "data/admin_ner",
+  "splits": {
+    "train": {
+      "records": 1386
+    },
+    "validation": {
+      "records": 235
+    },
+    "test": {
+      "records": 120
+    },
+    "test_original": {
+      "records": 116
+    }
+  },
+  "labels": [
+    "O",
+    "B-diagnosis_code",
+    "I-diagnosis_code",
+    "B-hospitalization_from",
+    "I-hospitalization_from",
+    "B-hospitalization_to",
+    "I-hospitalization_to",
+    "B-insurance_type",
+    "I-insurance_type",
+    "B-insured_address",
+    "I-insured_address",
+    "B-insured_birth_date",
+    "I-insured_birth_date",
+    "B-insured_city",
+    "I-insured_city",
+    "B-insured_id",
+    "I-insured_id",
+    "B-insured_name",
+    "I-insured_name",
+    "B-insured_phone",
+    "I-insured_phone",
+    "B-insured_sex",
+    "I-insured_sex",
+    "B-insured_state",
+    "I-insured_state",
+    "B-insured_zip",
+    "I-insured_zip",
+    "B-patient_phone",
+    "I-patient_phone",
+    "B-payer_address",
+    "I-payer_address",
+    "B-payer_city",
+    "I-payer_city",
+    "B-payer_name",
+    "I-payer_name",
+    "B-payer_state",
+    "I-payer_state",
+    "B-payer_zip",
+    "I-payer_zip",
+    "B-plan_name",
+    "I-plan_name",
+    "B-policy_group_number",
+    "I-policy_group_number",
+    "B-procedure_code",
+    "I-procedure_code",
+    "B-referring_provider_name",
+    "I-referring_provider_name",
+    "B-referring_provider_npi",
+    "I-referring_provider_npi",
+    "B-unable_work_from",
+    "I-unable_work_from",
+    "B-unable_work_to",
+    "I-unable_work_to"
+  ],
+  "scope": "Combined slot-frame and conversational admin-span training, matching robust-v2: original train/val are kept, both tests stay held out.",
+  "annotation_policy": [
+    "Training and validation concatenate original synthetic admin records with conversational records.",
+    "ner_test.jsonl is the conversational held-out set; ner_test_original.jsonl is the original held-out set.",
+    "Neither test split is used for training or model selection."
+  ]
+}
