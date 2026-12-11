@@ -32,6 +32,7 @@ output/context_eval/*
 !output/context_eval/validation_results.json
 output/evaluation/*
 !output/evaluation/robust-v2-comparison.json
+!output/evaluation/admin-ner-test.json
 output/audit/*
 !output/audit/ner_diagnosis_v2.json
 !output/audit/robust-v2-integrated-regressions.json

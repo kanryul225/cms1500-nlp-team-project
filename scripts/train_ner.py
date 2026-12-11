@@ -14,6 +14,8 @@ from evaluation.extraction_metrics import evaluate_extraction
 
 
 def train(args):
+    # Keep programmatic callers compatible with options added for admin NER.
+    args = argparse.Namespace(**{'expand_labels': False, 'freeze_layers': 0, **vars(args)})
     try:
         import torch
         from torch.utils.data import DataLoader

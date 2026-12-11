@@ -16,7 +16,7 @@ Conversation → Speaker turns → BERT entity extraction (+ optional admin NER)
              → Validation and field mapping → Editable draft → PDF preview and download
 ```
 
-Each extracted mention retains its source quote and character offsets. Context classification assigns assertion, timing, and subject labels. Conflicting, unsupported, or inappropriate candidates are flagged for review. Diagnosis descriptions are not converted into billing codes, and signatures are never inferred from conversation text.
+Each extracted mention retains its source quote and character offsets. Context classification assigns assertion, timing, and subject labels. Conflicting, unsupported, or inappropriate candidates are flagged for review. Diagnosis descriptions may produce code candidates in the suggestion interface, but candidates require explicit user confirmation. Signatures are never inferred from conversation text.
 
 ## Installation
 
@@ -36,11 +36,12 @@ Main dependencies include PyTorch, Transformers, Tokenizers, scikit-learn, Strea
 
 ### Trained checkpoints
 
-The application requires four complete local checkpoints:
+The full application uses five checkpoints: two BERT extractors and three DistilBERT context classifiers. The original BERT extractor is also included for the reported comparison:
 
 ```text
-models/bert-robust-v2/          BERT token classifier (13-label)
-models/bert-admin-ner/          optional second BERT head (admin spans)
+models/bert-robust-v2/          Primary BERT extractor (13 categories)
+models/bert-admin-ner/          Administrative BERT extractor (26 categories)
+models/bert-synthea/            Original BERT extractor for comparison
 checkpoints/context/
   assertion/                  DistilBERT assertion classifier
   timing/                     DistilBERT timing classifier
@@ -50,18 +51,18 @@ checkpoints/context/
 
 Retain the weights, model configuration, tokenizer files, and context training summary when transferring checkpoints. The original `models/bert-synthea/` checkpoint is additionally required to reproduce the old/new comparison.
 
-**[Download all trained checkpoints from Google Drive](https://drive.google.com/file/d/1-nWvVmwwZA6KLwNXPGF6CHvxaqLIWsL3/view?usp=sharing)** — `cms1500-models.zip`, approximately 1.45 GiB.
+**[Download all trained checkpoints from Google Drive](https://drive.google.com/file/d/1KBfkcim7U2pznqTdQPVM4b-ObFTiHutR/view?usp=sharing)** — `cms1500-models-v2.zip`, approximately 1.83 GiB.
 
-The archive includes the current BERT extractor, the original BERT extractor for comparison, and all three DistilBERT context classifiers.
+The archive includes all six saved models: the primary extractor, administrative extractor, original comparison extractor, and three context classifiers.
 
-1. Download and extract `cms1500-models.zip`.
+1. Download and extract `cms1500-models-v2.zip`.
 2. Open the extracted `cms1500-models` folder.
 3. Copy its `models` and `checkpoints` folders into the project root, alongside `app.py`. Merge existing folders if prompted; do not place the outer `cms1500-models` folder inside `models`.
 4. Keep all tokenizer, configuration, weight, and metadata files together. The included `README.txt` provides installation instructions, and `SHA256SUMS.json` records checkpoint checksums.
 
-After copying, the paths should match the structure above, with the additional original checkpoint at `models/bert-synthea/`. The Drive archive does not include `models/bert-admin-ner`; train that head locally with the command below, or omit it and the pipeline skips admin spans. No further training is required to run the supplied 13-label and context models. Weights are distributed through Drive rather than Git; the training commands below are provided for reproduction.
+After copying, the paths should match the structure above. No further training is required to use the supplied checkpoints. The web application automatically uses the installed administrative extractor; if that checkpoint is omitted, the optional administrative stage is skipped. Weights are distributed through Drive rather than Git; the training commands below are provided for reproduction.
 
-Paths and backend settings can be overridden using the environment variables in [.env.example](.env.example). This file documents the settings; `.env` files are not loaded automatically. The web application defaults to `bert-robust-v2` and requires learned context checkpoints. Set `NLP_ADMIN_MODEL_PATH=models/bert-admin-ner` after training the admin head.
+Paths and backend settings can be overridden using the environment variables in [.env.example](.env.example). This file documents the settings; `.env` files are not loaded automatically. The web application defaults to `bert-robust-v2` and requires learned context checkpoints. For standalone pipeline commands, set `NLP_ADMIN_MODEL_PATH=models/bert-admin-ner` to enable the administrative extractor; the web app sets this default automatically.
 
 ## Demo
 
@@ -73,7 +74,7 @@ streamlit run app.py --server.address 127.0.0.1 --server.port 8502
 
 Open **http://127.0.0.1:8502**.
 
-1. Select **Try an example**, or paste a conversation with `Doctor:` and `Patient:` speaker labels.
+1. Choose a conversation under **Example conversations**, or paste a conversation with `Doctor:` and `Patient:` speaker labels.
 2. Select **Fill in my form** and inspect the suggested values.
 3. Use **Change section** to navigate. Pink fields are empty, not necessarily required.
 4. Correct values and select **Save changes** before switching sections.
@@ -90,7 +91,7 @@ The conversation remains visible after processing. Changing it requires generati
 For a command-line run using the same processing pipeline:
 
 ```bash
-python -m scripts.check_pipeline \
+NLP_ADMIN_MODEL_PATH=models/bert-admin-ner python -m scripts.check_pipeline \
   --input data/regressions/maria_mixed_conversation.txt \
   --model-path models/bert-robust-v2 \
   --context-dir checkpoints/context \
@@ -230,6 +231,15 @@ Use fresh extraction/comparison output paths. Keep test sets out of training and
 | New synthetic test, 478 utterances | 0.4130 | 0.9734 |
 | Authored challenge, 38 utterances | 0.5000 | 0.8142 |
 
+Administrative extractor results are reported separately because this model uses different categories and data from the primary extractor.
+
+| Administrative extraction split | Utterances | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Validation | 235 | 0.8242 | 0.8841 | 0.8531 |
+| Conversational test | 120 | 0.6445 | 0.7434 | 0.6904 |
+
+[Administrative test results](output/evaluation/admin-ner-test.json) include per-category scores and checkpoint/data checksums. Validation and test scores are distinct; the original 116-utterance administrative test is a separate evaluation set.
+
 | Context task, 47 test mentions | Macro-F1 |
 | --- | ---: |
 | Assertion | 0.8693 |
@@ -260,7 +270,7 @@ NLP_MODEL_PATH=models/bert-robust-v2 CLAIM_CONTEXT_BACKEND=distilbert python -m 
 python -m scripts.analyze_extraction --output output/runs/controlled-probes.json
 ```
 
-The unit and application tests cover contracts, token alignment, long-window inference, normalization, editing, field navigation, and PDF export. Tiny temporary BERT models test training mechanics. `audit_pipeline` and `analyze_extraction` additionally require the project checkpoints.
+The latest local verification passed 168 tests, including checks using the installed administrative checkpoint. The unit and application tests cover contracts, token alignment, long-window inference, normalization, editing, field navigation, and PDF export. Tiny temporary BERT models test training mechanics. `audit_pipeline` and `analyze_extraction` additionally require the project checkpoints.
 
 The [recorded controlled probes](output/analysis/report_controlled_probes.json) and [turn-length diagnostic](output/audit/ner_diagnosis_v2.json) support the report's error analysis. [Integrated scripted outputs](output/audit/robust-v2-integrated-regressions.json) retain the corresponding evidence and review issues.
 
@@ -303,4 +313,4 @@ Application orchestration, dataset generators, validation and mapping rules, the
 
 ## Limitations
 
-Evaluation is synthetic and the context test set is small. Numeric distractors, unfamiliar clinical terms, corrections across turns, and service-row associations remain challenging. The application does not infer missing billing codes, populate signatures from dialogue, verify payer-specific requirements, or submit claims. PDFs are English/ASCII review drafts on the bundled fillable CMS-1500 template, not submission-ready claims.
+Evaluation is synthetic and the context test set is small. Numeric distractors, unfamiliar clinical terms, corrections across turns, and service-row associations remain challenging. The application does not automatically accept suggested billing codes, populate signatures from dialogue, verify payer-specific requirements, or submit claims. PDFs are English/ASCII review drafts on the bundled fillable CMS-1500 template, not submission-ready claims.
