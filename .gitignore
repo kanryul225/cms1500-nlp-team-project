@@ -16,6 +16,7 @@ output/handoff/
 output/pdf/contributions.pdf
 *.safetensors
 member_a/
+synthea_sample_data_csv_latest/
 
 # Local archives and generated experiments
 .local-archive/
