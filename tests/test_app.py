@@ -10,6 +10,7 @@ from claim_app.demos import DEMOS
 from claim_app.mapping import map_to_form
 from claim_app.pdf_export import export_pdf
 from claim_app.schema import Evidence, Finding, PipelineResult, Turn, Issue
+from claim_app.suggestions import build_suggestions
 
 
 class AppInteractionTests(unittest.TestCase):
@@ -187,6 +188,57 @@ class AppInteractionTests(unittest.TestCase):
         self.assertEqual(next(f.value for f in result.fields if f.key=='insured_name'),'Alex Sample')
         self.assertEqual(next(f.status for f in result.fields if f.key=='insured_name'),'user_entered')
         self.assertEqual(next(f.value for f in result.fields if f.key=='employment_related'),'No')
+
+    def test_add_all_includes_reviewed_dependent_suggestions(self):
+        findings = [
+            Finding('f1', 'diagnosis', 'immunization', [Evidence('t1', 'immunization')],
+                    'affirmed', 'current', 'patient'),
+            Finding('f2', 'procedure', 'flu shot', [Evidence('t1', 'flu shot')],
+                    'affirmed', 'current', 'patient'),
+        ]
+        fields, _ = map_to_form([], set())
+        fixture = PipelineResult([Turn('t1', 'Patient', 'It was an office visit.')],
+                                 findings, [], fields, [], 'model')
+        self.app.radio[0].set_value(DEMOS[0]['title']).run()
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}):
+            with patch('claim_app.pipeline.run_pipeline', return_value=deepcopy(fixture)):
+                self.click('Fill in my form')
+            pointer = next(b for b in self.app.button if b.key and b.key.endswith('_diagnosis_pointer'))
+            self.assertTrue(pointer.disabled)
+            self.click('Add all suggestions')
+        values = {f.key: f.value for f in self.app.session_state['result'].fields}
+        self.assertEqual(values['diagnosis_code'], 'Z23')
+        self.assertEqual(values['procedure_code'], 'G0008')
+        self.assertEqual(values['diagnosis_pointer'], 'A')
+        self.assertEqual(values['units'], '1')
+        self.assertEqual(values['place_of_service'], '11')
+        self.assertFalse(build_suggestions(self.app.session_state['result'])[0])
+
+    def test_delete_suggestion_excludes_it_from_add_all(self):
+        fact = Finding('f1', 'patient_name', 'Alex Sample', [Evidence('t1', 'My name is Alex Sample.')],
+                       'affirmed', 'current', 'patient')
+        fields, _ = map_to_form([fact], set())
+        fixture = PipelineResult(
+            [Turn('t1', 'Patient', 'I am the insured. This is not work related.')],
+            [fact], [], fields, [], 'model')
+        self.app.radio[0].set_value(DEMOS[0]['title']).run()
+        with patch.dict(os.environ, {'CLAIM_CONTEXT_BACKEND': 'rules'}):
+            with patch('claim_app.pipeline.run_pipeline', return_value=deepcopy(fixture)):
+                self.click('Fill in my form')
+            next(b for b in self.app.button if b.key and b.key.endswith('sug_delete_1_employment_related')).click().run()
+            self.assertFalse(self.app.exception)
+            self.assertIn('employment_related', self.app.session_state['rejected_suggestions'])
+            with patch('claim_app.pipeline.run_pipeline', return_value=deepcopy(fixture)):
+                self.click('Fill in my form')
+            self.assertEqual(self.app.session_state['rejected_suggestions'], set())
+            next(b for b in self.app.button if b.key and b.key.endswith('sug_delete_2_employment_related')).click().run()
+            self.click('Add all suggestions')
+            result = self.app.session_state['result']
+            self.assertEqual(next(f.value for f in result.fields if f.key == 'employment_related'), '')
+            self.assertEqual(next(f.value for f in result.fields if f.key == 'insured_name'), 'Alex Sample')
+            self.assertNotIn('employment_related', {
+                s.field_key for s in build_suggestions(result, self.app.session_state['rejected_suggestions'])[0]
+            })
 
     def test_changed_text_and_failed_run_hide_old_downloads(self):
         self.create()

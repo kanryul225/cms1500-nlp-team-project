@@ -81,7 +81,7 @@ Open **http://127.0.0.1:8502**.
 6. Review flagged information under **Check these details**.
 7. Open **Preview and download** and select **Download PDF**.
 
-The workspace has **Edit your form**, **Suggested entries**, **Check these details**, and **Preview and download**. A red dot appears on **Suggested entries** and matching form fields when suggestions are waiting. Accepted suggestions use the same manual-edit path as typed corrections; nothing is written to the form automatically.
+The workspace has **Edit your form**, **Suggested entries**, **Check these details**, and **Preview and download**. A red dot appears on **Suggested entries** and matching form fields when suggestions are waiting. Delete a suggestion to remove it from the current draft. Suggestions dependent on other suggestions are shown for review before **Add all suggestions**; add their related entries first to accept them individually. Accepted suggestions use the same manual-edit path as typed corrections; nothing is written to the form automatically.
 
 Example 2 is an office immunization that includes insurance type, insured date of birth and sex (Boxes 1 and 11a), plus spoken procedure and diagnosis codes so Boxes 24D and 24E can be suggested. Example 3 is a hospital stay with dates unable to work, a referring provider, and hospitalization dates (Boxes 16–18). Example 4 is a Medicare auto-accident urgent care visit covering Box 10 accident details, payer versus patient addresses, an ordering provider (Box 17 qualifier DK), facility and rendering NPI phrasing, crutches/ankle-sprain codes, and place-of-service 20.
 

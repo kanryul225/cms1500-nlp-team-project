@@ -161,6 +161,12 @@ class CodeSuggestions(unittest.TestCase):
         self.assertFalse(any(key.startswith("diagnosis_code") and keyed[key].value == "R05.9"
                              for key in keyed))
 
+    def test_selected_procedure_alternative_does_not_create_another_suggestion(self):
+        result = make_result(findings=[finding("f1", "procedure", "flu shot")],
+                             filled={"procedure_code": "G0008"})
+        keyed = by_key(build_suggestions(result)[0])
+        self.assertNotIn("procedure_code_2", keyed)
+
 
 class InsurerAndBox10(unittest.TestCase):
     def test_self_copy_from_patient_not_insurer_spans(self):
@@ -315,6 +321,30 @@ class DemoFourFullTranscript(unittest.TestCase):
 
 
 class ApplyingSuggestions(unittest.TestCase):
+    def test_deleted_suggestion_and_its_dependents_are_not_offered(self):
+        result = make_result(findings=[
+            finding("f1", "diagnosis", "immunization"),
+            finding("f2", "procedure", "flu shot"),
+        ])
+        suggestions, _ = build_suggestions(result, {"diagnosis_code"})
+        keyed = by_key(suggestions)
+        self.assertNotIn("diagnosis_code", keyed)
+        self.assertNotIn("diagnosis_pointer", keyed)
+        self.assertIn("procedure_code", keyed)
+
+    def test_dependent_suggestion_requires_prior_entries_when_added_individually(self):
+        result = make_result(findings=[
+            finding("f1", "diagnosis", "immunization"),
+            finding("f2", "procedure", "flu shot"),
+        ])
+        suggestions = by_key(build_suggestions(result)[0])
+        self.assertTrue(suggestions["diagnosis_pointer"].requires_pending)
+        result.fields = apply_edits(result.fields, {
+            "diagnosis_code": suggestions["diagnosis_code"].value,
+            "procedure_code": suggestions["procedure_code"].value,
+        })
+        self.assertFalse(by_key(build_suggestions(result)[0])["diagnosis_pointer"].requires_pending)
+
     def test_all_suggested_values_pass_manual_edit_validation(self):
         result = make_result(
             turns=[Turn("t1", "Patient", "It was an office visit.")],

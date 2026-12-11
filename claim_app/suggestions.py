@@ -60,6 +60,7 @@ class Suggestion:
     evidence: str = ""
     # Alternative (value, display label) pairs when several codes are possible.
     options: list[tuple[str, str]] = field(default_factory=list)
+    requires_pending: bool = False
 
 
 def _normalize_name(name: str) -> str:
@@ -100,7 +101,9 @@ def _box10_answer(key: str, answer: str, clause: str, speaker: str) -> str | Non
     return answer
 
 
-def build_suggestions(result: PipelineResult) -> tuple[list[Suggestion], list[CodeCandidate]]:
+def build_suggestions(
+    result: PipelineResult, rejected_fields: set[str] | None = None
+) -> tuple[list[Suggestion], list[CodeCandidate]]:
     """Pure computation from the current draft; safe to rebuild on every edit."""
     values = {f.key: f.value.strip() for f in result.fields}
     suggestions: list[Suggestion] = []
@@ -108,7 +111,7 @@ def build_suggestions(result: PipelineResult) -> tuple[list[Suggestion], list[Co
 
     def add(suggestion: Suggestion) -> bool:
         key = suggestion.field_key
-        if key not in values or values[key] or key in taken:
+        if key not in values or values[key] or key in taken or (rejected_fields and key in rejected_fields):
             return False
         taken.add(key)
         suggestions.append(suggestion)
@@ -121,6 +124,15 @@ def build_suggestions(result: PipelineResult) -> tuple[list[Suggestion], list[Co
     proposed = {**values, **{s.field_key: s.value for s in suggestions}}
     candidates = _code_suggestions(clinical, proposed, taken, add)
     _pointer_suggestions(values, add)
+
+    # Preview suggestions that become available when the current ones are accepted.
+    proposed = {**values, **{s.field_key: s.value for s in suggestions}}
+    previous_count = len(suggestions)
+    _rule_suggestions(proposed, add, bool(clinical["diagnosis"]))
+    _conversation_suggestions(result.turns, proposed, taken, add)
+    _pointer_suggestions(proposed, add)
+    for suggestion in suggestions[previous_count:]:
+        suggestion.requires_pending = True
     return suggestions, candidates
 
 
@@ -202,7 +214,7 @@ def _conversation_suggestions(turns: list[Turn], values, taken, add) -> None:
         auto_yes = False
         for key, answer, pattern in _BOX10:
             match = pattern.search(turn.text)
-            if not match:
+            if not match or values[key] or key in taken:
                 continue
             decided = _box10_answer(key, answer, _clause_of(turn.text, match), turn.speaker)
             if not decided:
@@ -292,8 +304,8 @@ def _code_suggestions(clinical, values, taken, add) -> list[CodeCandidate]:
     free_slots = iter(key for _, key in DIAGNOSIS_SLOT_KEYS if not values[key] and key not in taken)
     for finding in clinical["diagnosis"]:
         entries = [e for e in suggest_codes(finding.value, "ICD-10-CM")
-                   if _valid("diagnosis_code", e.code) and e.code not in used_dx]
-        if not entries:
+                   if _valid("diagnosis_code", e.code)]
+        if not entries or any(e.code in used_dx for e in entries):
             continue
         slot = next(free_slots, None)
         if slot is None:
@@ -312,8 +324,8 @@ def _code_suggestions(clinical, values, taken, add) -> list[CodeCandidate]:
                       if not values[f"procedure_code{suffix}"] and f"procedure_code{suffix}" not in taken)
     for finding in clinical["procedure"]:
         entries = [e for e in suggest_codes(finding.value, "HCPCS")
-                   if _valid("procedure_code", e.code) and e.code not in used_px]
-        if not entries:
+                   if _valid("procedure_code", e.code)]
+        if not entries or any(e.code in used_px for e in entries):
             continue
         line = next(free_lines, None)
         if line is None:

@@ -227,6 +227,7 @@ with st.container(key='transcript_panel'):
             st.session_state.result = result
             st.session_state.input_snapshot = text
             st.session_state.generation = st.session_state.get('generation', 0) + 1
+            st.session_state.rejected_suggestions = set()
             st.rerun()
 
 result = st.session_state.get('result')
@@ -244,7 +245,8 @@ st.subheader('Check your form')
 st.write('Correct any details below. Leave information blank if it was not provided.')
 if pending_rows:
     st.warning(f'{len(pending_rows)} items need checking. Open “Check these details” to see them.')
-suggestions, code_candidates = build_suggestions(result)
+rejected_suggestions = st.session_state.get('rejected_suggestions', set())
+suggestions, code_candidates = build_suggestions(result, rejected_suggestions)
 result.codes = code_candidates
 suggestion_keys = {s.field_key for s in suggestions}
 if suggestions:
@@ -404,9 +406,12 @@ with suggest_tab:
             if suggestion.evidence:
                 with st.expander('Read the original wording'):
                     st.write(suggestion.evidence)
+            if suggestion.requires_pending:
+                st.caption('Available after related suggestions are added, or with Add all suggestions.')
             chosen_values[suggestion.field_key] = chosen
-            if st.button('Add to form', key=f'sug_apply_{st.session_state.generation}_{suggestion.field_key}',
-                         use_container_width=True):
+            add_col, delete_col = st.columns(2)
+            if add_col.button('Add to form', key=f'sug_apply_{st.session_state.generation}_{suggestion.field_key}',
+                              use_container_width=True, disabled=suggestion.requires_pending):
                 try:
                     result.fields = apply_edits(result.fields, {suggestion.field_key: chosen})
                 except ValueError as exc:
@@ -415,6 +420,10 @@ with suggest_tab:
                     result.issues = [i for i in result.issues if i.target != suggestion.field_key]
                     st.session_state.edit_revision = st.session_state.get('edit_revision', 0) + 1
                     st.rerun()
+            if delete_col.button('Delete suggestion', key=f'sug_delete_{st.session_state.generation}_{suggestion.field_key}',
+                                 use_container_width=True):
+                st.session_state.rejected_suggestions = rejected_suggestions | {suggestion.field_key}
+                st.rerun()
     if add_all and chosen_values:
         try:
             result.fields = apply_edits(result.fields, chosen_values)
