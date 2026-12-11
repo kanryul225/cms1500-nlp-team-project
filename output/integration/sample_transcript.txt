@@ -1,4 +1,0 @@
-Patient: My name is Alex Sample.
-Patient: I have a cough, but I do not have a fever.
-Patient: My mother has asthma. I do not have asthma.
-Doctor: We may perform a chest X-ray next week.
